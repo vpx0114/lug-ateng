@@ -48,15 +48,16 @@ input,textarea,select{font-family:inherit}
   -webkit-backdrop-filter:saturate(160%) blur(26px);backdrop-filter:saturate(160%) blur(26px);
   box-shadow:0 30px 80px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
 }
-.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.util-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:600;transition:background .25s,transform .3s var(--spring)}
-.util-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
-.util-btn svg{width:16px;height:16px;flex:none}
-.util-btn.auth{background:rgba(255,255,255,.14)}
-.util-btn.auth.on{background:rgba(74,222,128,.16);box-shadow:inset 0 0 0 1px rgba(74,222,128,.35);color:#9bf4be}
-.util-btn.adm-on{background:rgba(255,217,106,.18);box-shadow:inset 0 0 0 1px rgba(255,217,106,.45);color:#ffd96a}
-.util-btn.save-html{background:rgba(106,209,255,.15);box-shadow:inset 0 0 0 1px rgba(106,209,255,.35);color:#9be0ff}
+.more-btn{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:center;z-index:10;transition:background .25s,transform .3s var(--spring)}
+.more-btn:hover{background:rgba(255,255,255,.2)}.more-btn:active{transform:scale(.92)}
+.more-btn svg{width:20px;height:20px}
+.top-menu{position:absolute;top:64px;right:18px;width:225px;padding:8px;border-radius:20px;background:rgba(24,22,64,.95);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);box-shadow:0 22px 50px rgba(0,0,0,.5);z-index:20;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.9) translateY(-6px);transform-origin:top right;transition:transform .3s var(--spring),opacity .22s var(--ease),visibility 0s .3s}
+.top-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:transform .3s var(--spring),opacity .22s var(--ease),visibility 0s}
+.tm-item{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;font-size:14px;font-weight:600;color:#fff;text-align:left;transition:background .2s}
+.tm-item:hover{background:rgba(255,255,255,.1)}
+.tm-item svg{width:17px;height:17px;flex:none;opacity:.85}
+.tm-item.on{color:#9bf4be}
+.tm-item.adm-on{color:#ffd96a}
 
 .lvtitle{text-align:center;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;
   background:linear-gradient(90deg,#fff 30%,#d9c3ff 70%,#ffb8e0);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -324,8 +325,8 @@ input,textarea,select{font-family:inherit}
 @media (max-width:640px){
   #s-vocab{padding:10px}
   .lcard{min-height:calc(100dvh - 20px);padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(32px + env(safe-area-inset-bottom,0px));border-radius:26px}
-  .top-bar{gap:6px;margin-bottom:6px}
-  .util-btn{padding:7px 10px;font-size:12px;min-height:34px}
+  .more-btn{top:14px;right:14px;width:38px;height:38px}
+  .top-menu{top:58px;right:14px}
   .lvtitle{font-size:28px;margin:4px 0 2px}
   .lvsub{font-size:13px;margin:0 0 12px}
   .spbox{padding:14px 12px;border-radius:22px}
@@ -846,6 +847,8 @@ const WI={
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
   save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>',
   user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 };
 
@@ -909,15 +912,12 @@ function renderVocab(keepSearchFocus=false){
   const isAdm=isAdminUser();
 
   root.innerHTML=`<div class="lcard">
-    <div class="top-bar">
-      <div class="top-actions">
-        <button type="button" class="util-btn auth ${ME?'on':''} press" data-act="gmail">${WI.user} <span>${ME?esc(ME.email.split('@')[0])+(isAdm?' ★':''):'Gmail kirish'}</span></button>
-        <button type="button" class="util-btn ${isAdm?'adm-on':''} press" data-act="admin">${WI.gear} <span>Admin</span></button>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="util-btn save-html press" data-act="savehtml" title="So'zlarni HTML faylga saqlash">${WI.save} <span>Faylga</span></button>
-        <button type="button" class="util-btn press" data-act="backup" title="JSON zaxira nusxa"><span>Zaxira</span></button>
-      </div>
+    <button type="button" class="more-btn press" data-act="moremenu" aria-label="Menyu" title="Menyu">${WI.dots}</button>
+    <div class="top-menu" id="topMenu">
+      <button type="button" class="tm-item ${ME?'on':''}" data-act="gmail">${WI.user} <span>${ME?esc(ME.email.split('@')[0])+(isAdm?' ★':''):'Gmail kirish'}</span></button>
+      <button type="button" class="tm-item ${isAdm?'adm-on':''}" data-act="admin">${WI.gear} <span>Admin panel</span></button>
+      <button type="button" class="tm-item" data-act="savehtml">${WI.save} <span>Faylga saqlash</span></button>
+      <button type="button" class="tm-item" data-act="backup">${WI.upload} <span>Zaxira (JSON)</span></button>
     </div>
     <h1 class="lvtitle">Mening lug'atim</h1>
     <p class="lvsub">Inglizcha · O'zbekcha${isAdm?' · Admin rejimi (hammada ko\'rinadi)':''}</p>
@@ -1311,6 +1311,8 @@ function wpOpenRow(r){wpClose(r);r.classList.add('open');snd.pop();if(navigator.
 
 /* ============ Click handlers on #s-vocab ============ */
 document.addEventListener('click',e=>{
+  const tm=$('#topMenu');
+  if(tm&&tm.classList.contains('open')&&!e.target.closest('#topMenu,[data-act="moremenu"]'))tm.classList.remove('open');
   const root=$('#s-vocab');if(!root.contains(e.target))return;
   if(SELECT_MODE&&!e.target.closest('button,[data-flt],[data-act]')){
     const row=e.target.closest('.wdrow');
@@ -1327,6 +1329,8 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(!a)return;
   ctx();
   const act=a.dataset.act;
+  if(act==='moremenu'){if(tm)tm.classList.toggle('open');snd.tap();return}
+  if(tm)tm.classList.remove('open');
   if(act==='wnew')wpForm();
   else if(act==='gmail')openGmailAuthModal();
   else if(act==='admin')openAdminEntry();
