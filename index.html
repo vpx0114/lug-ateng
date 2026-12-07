@@ -368,13 +368,13 @@ input,textarea,select{font-family:inherit}
 <script>
 /* ============ Firebase sozlamalari (loyiha: deutschx-98f06) ============ */
 const FIREBASE_CONFIG={
-  apiKey:"AIzaSyDmmyXBz1aUSHBdTN4qy0LkfNofehdCZfk",
-  authDomain:"deutschx-98f06.firebaseapp.com",
+  apiKey:"AIzaSyD8KUfHOvmKqHkMV7n0rqbxzt_85qXpSnw",
+  authDomain:"englug-at.firebaseapp.com",
   databaseURL:"https://englug-at-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId:"deutschx-98f06",
-  storageBucket:"deutschx-98f06.firebasestorage.app",
-  messagingSenderId:"536338599915",
-  appId:"1:536338599915:web:3111b33d1096a71a4fd3ae"
+  projectId:"englug-at",
+  storageBucket:"englug-at.firebasestorage.app",
+  messagingSenderId:"171107840079",
+  appId:"1:171107840079:web:f81cb0821011e307fcba3a"
 };
 const ADM_CRED={u:'vpx',p:'vpxx'};
 
@@ -561,9 +561,23 @@ function ask(title,text,yes,o={}){
 }
 
 /* ============ Firebase Auth (Gmail) & Real-time Sync ============ */
-const isTgMiniApp=()=>Boolean(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData);
+const isTgMiniApp=()=>Boolean(window.Telegram&&window.Telegram.WebApp&&(window.Telegram.WebApp.initData||window.Telegram.WebApp.platform&&window.Telegram.WebApp.platform!=='unknown'));
 const isTgWebClient=()=>{const p=window.Telegram?.WebApp?.platform||'';return p==='web'||p==='weba'||p==='webk'};
 const tgGoogleFlow=(()=>{try{return new URLSearchParams(location.search).get('tg_google_auth')==='1'}catch(_){return false}})();
+
+function openExternalAuthUrl(){
+  const u=new URL(location.href);
+  u.hash='';
+  u.searchParams.set('tg_google_auth','1');
+  const target=u.toString();
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg&&typeof tg.openLink==='function'){
+    try{tg.openLink(target,{try_instant_view:false});return target}
+    catch(_){try{tg.openLink(target);return target}catch(__){}}
+  }
+  window.open(target,'_blank','noopener');
+  return target;
+}
 
 function initFirebase(){
   if(!window.firebase||!firebase.auth||!firebase.database||!FIREBASE_CONFIG.apiKey)return;
@@ -572,7 +586,6 @@ function initFirebase(){
     FB={auth:firebase.auth(),db:firebase.database()};
     FB.auth.languageCode='uz';
 
-    // Real-time listener: Admin Gmail ro'yxati
     FB.db.ref('en_vocab/adminEmails').on('value',snap=>{
       const v=snap.val();
       if(v&&typeof v==='object'){
@@ -582,7 +595,6 @@ function initFirebase(){
       }
     },()=>{});
 
-    // Real-time listener: Umumiy so'zlar
     FB.db.ref('en_vocab/sharedWords').on('value',snap=>{
       const v=snap.val();
       if(v&&typeof v==='object'){
@@ -598,13 +610,17 @@ function initFirebase(){
       if(res&&res.user){
         if(res.user.email&&!isGmail(res.user.email)){await FB.auth.signOut();toast("Faqat Gmail manzili qabul qilinadi.");return}
         await saveTgGoogleCred(res);
+        if(tgGoogleFlow&&!isTgMiniApp())showTgCodeAfterBrowserLogin(res.user);
       }
-    }).catch(()=>{});
+    }).catch(err=>{
+      if(err&&err.code==='auth/unauthorized-domain')toast("Firebase Authentication → Settings → Authorized domains ga sayt domenini qo'shing.");
+    });
 
     FB.auth.onAuthStateChanged(async u=>{
       if(!u){
         ME=null;
         if($('#s-vocab').classList.contains('active'))wpRepaint();
+        if(tgGoogleFlow&&!isTgMiniApp())openTgBrowserPrompt();
         return;
       }
       if(u.email&&!isGmail(u.email)){await FB.auth.signOut();return}
@@ -641,29 +657,83 @@ function pushUserPersonalToCloud(){
 }
 
 async function saveTgGoogleCred(res){
-  if(!res||!res.credential||!FB||!FB.db)return;
-  const cred=res.credential;
-  if(!cred.idToken&&!cred.accessToken)return;
+  if(!res||!FB||!FB.db)return;
+  const cred=res.credential||(firebase.auth.GoogleAuthProvider.credentialFromResult?firebase.auth.GoogleAuthProvider.credentialFromResult(res):null);
+  if(!cred||(!cred.idToken&&!cred.accessToken))return;
   const code=String(Math.floor(100000+Math.random()*900000));
   const now=Date.now(),exp=now+10*60*1000;
   try{
-    sessionStorage.setItem('tg_en_code',JSON.stringify({code,exp,email:res.user.email}));
-    await FB.db.ref('tg_login_codes/'+code).set({idToken:cred.idToken||'',accessToken:cred.accessToken||'',email:res.user.email||'',ts:now,exp});
+    sessionStorage.setItem('tg_en_code',JSON.stringify({code,exp,email:(res.user&&res.user.email)||''}));
+    await FB.db.ref('tg_login_codes/'+code).set({idToken:cred.idToken||'',accessToken:cred.accessToken||'',email:(res.user&&res.user.email)||'',ts:now,exp});
   }catch(_){}
 }
+
+function openTgBrowserPrompt(){
+  if(document.querySelector('.tg-br-prompt'))return;
+  const w=modal(`<div class="modal-head"><h3>Google bilan kirish</h3><button type="button" class="modal-x" id="tgpX">×</button></div>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5">Telegram Mini App uchun 6 xonali kod olish maqsadida Gmail hisobingiz bilan kiring:</p>
+    <button type="button" class="btn go press" id="tgpGo" style="width:100%">Google (Gmail) bilan kirish</button>
+    <div class="wdmsg" id="tgpMsg"></div>`,{cls:'tg-br-prompt'});
+  w.querySelector('#tgpX').onclick=()=>closeModal(w);
+  w.querySelector('#tgpGo').onclick=()=>runDirectGoogleLogin(t=>{w.querySelector('#tgpMsg').textContent=t},w);
+}
+
 function showTgCodeAfterBrowserLogin(u){
   let info=null;try{info=JSON.parse(sessionStorage.getItem('tg_en_code')||'null')}catch(_){}
-  if(!info||!info.code||info.email!==u.email)return;
-  modal(`<div class="modal-head"><h3>Mini App uchun kod</h3><button type="button" class="modal-x" onclick="closeModal(this.closest('.modal-wrap'))">×</button></div>
-    <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Telegram Mini App'ga qaytib, quyidagi 6 xonali kodni kiriting:</p>
-    <div style="font-size:32px;font-weight:800;letter-spacing:6px;text-align:center;padding:14px;background:#eef3ff;border-radius:16px;color:#2a2f5c">${esc(info.code)}</div>`);
+  if(!info||!info.code||info.email!==u.email||Date.now()>Number(info.exp||0)){
+    // Agar allaqachon brauzerda kirilgan bo'lsa, qayta kirish tugmasini berish
+    const w=modal(`<div class="modal-head"><h3>Mini App uchun kod olish</h3><button type="button" class="modal-x" id="tgcX">×</button></div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:14px">Siz brauzerda <b>${esc(u.email)}</b> bilan kirgansiz. Mini App uchun yangi 6 xonali kod olish uchun pastdagi tugmani bosing:</p>
+      <button type="button" class="btn go press" id="tgcNew" style="width:100%">Kod olish (Google bilan tasdiqlash)</button>
+      <div class="wdmsg" id="tgcMsg"></div>`);
+    w.querySelector('#tgcX').onclick=()=>closeModal(w);
+    w.querySelector('#tgcNew').onclick=()=>runDirectGoogleLogin(t=>{w.querySelector('#tgcMsg').textContent=t},w);
+    return;
+  }
+  const w=modal(`<div class="modal-head"><h3>Mini App uchun kod</h3><button type="button" class="modal-x" id="tgcX">×</button></div>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Telegram Mini App'ga qaytib, quyidagi 6 xonali kodni kiriting (10 daqiqa amal qiladi):</p>
+    <div style="font-size:34px;font-weight:800;letter-spacing:6px;text-align:center;padding:14px;background:#eef3ff;border-radius:16px;color:#2a2f5c;margin-bottom:12px">${esc(info.code)}</div>
+    <button type="button" class="btn go press" id="tgcCopy" style="width:100%">Kodni nusxalash</button>`);
+  w.querySelector('#tgcX').onclick=()=>closeModal(w);
+  w.querySelector('#tgcCopy').onclick=()=>{
+    try{navigator.clipboard.writeText(info.code)}catch(_){
+      const ta=document.createElement('textarea');ta.value=info.code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(__){}ta.remove();
+    }
+    snd.ok();toast("Kod nusxalandi! Endi Telegram'ga qayting.");
+  };
+}
+
+async function runDirectGoogleLogin(amsg,modalWrap){
+  if(location.protocol==='file:')return amsg("Google kirish file:// orqali ishlamaydi. Sayt (GitHub Pages) orqali oching.");
+  if(!FB||!FB.auth)return amsg("Firebase ulanmadi. Internetni tekshiring.");
+  const prov=new firebase.auth.GoogleAuthProvider();
+  prov.setCustomParameters({prompt:'select_account'});
+  try{
+    const res=await FB.auth.signInWithPopup(prov);
+    if(res&&res.user){
+      if(!isGmail(res.user.email)){await FB.auth.signOut();return amsg("Faqat @gmail.com manzili qabul qilinadi.")}
+      await saveTgGoogleCred(res);
+      if(modalWrap)closeModal(modalWrap,true);
+      if(tgGoogleFlow&&!isTgMiniApp())showTgCodeAfterBrowserLogin(res.user);
+      else toast("Xush kelibsiz, "+res.user.email);
+    }
+  }catch(err){
+    const code=err&&err.code;
+    if(code==='auth/unauthorized-domain'){
+      amsg("Domen ruxsat etilmagan: Firebase → Authentication → Settings → Authorized domains ga sayt domenini qo'shing.");
+    }else if(code==='auth/popup-blocked'||code==='auth/operation-not-supported-in-this-environment'){
+      FB.auth.signInWithRedirect(prov);
+    }else if(code!=='auth/popup-closed-by-user'){
+      amsg(err?.message||"Kirishda xatolik yuz berdi.");
+    }
+  }
 }
 
 function openGmailAuthModal(){
   if(ME){
     const isAdm=isAdminUser();
     const w=modal(`<div class="modal-head"><h3>Gmail hisob</h3><button type="button" class="modal-x" id="acX">×</button></div>
-      <div class="role-note ${isAdm?'adm':''}">${isAdm?'★ Siz Admin sifatida kirgansiz. Qo\'shgan va o\'chirgan so\'zlaringiz hammada ko\'rinadi.':'Oddiy foydalanuvchi: siz qo\'shgan va o\'chirgan so\'zlar faqat o\'zingizda saqlanadi.'}</div>
+      <div class="role-note ${isAdm?'adm':''}">${isAdm?"★ Siz Admin sifatida kirgansiz. Qo'shgan va o'chirgan so'zlaringiz hammada ko'rinadi.":"Oddiy foydalanuvchi: siz qo'shgan va o'chirgan so'zlar faqat o'zingizda saqlanadi."}</div>
       <p style="margin:8px 0 16px;font-weight:700;font-size:15px">${esc(ME.email)}</p>
       <div class="acts">
         <button type="button" class="btn ghost press" id="acClose">Yopish</button>
@@ -683,41 +753,32 @@ function openGmailAuthModal(){
     <div class="wdmsg" id="auMsg"></div>`);
   w.querySelector('#auX').onclick=()=>closeModal(w);
   const amsg=t=>{w.querySelector('#auMsg').textContent=t};
-  w.querySelector('#auGoogle').onclick=async()=>{
-    if(location.protocol==='file:')return amsg("Google kirish file:// orqali ishlamaydi. Sayt (GitHub Pages) orqali oching.");
-    if(!FB||!FB.auth)return amsg("Firebase ulanmadi. Internetni tekshiring.");
+  w.querySelector('#auGoogle').onclick=()=>{
     if(isTgMiniApp()&&!isTgWebClient()){
-      const u=new URL(location.href);u.searchParams.set('tg_google_auth','1');
-      const tg=window.Telegram?.WebApp;
-      if(tg&&typeof tg.openLink==='function')tg.openLink(u.toString(),{try_instant_view:false});
-      else window.open(u.toString(),'_blank','noopener');
-      showTgCodeInput(w);
+      const extUrl=openExternalAuthUrl();
+      showTgCodeInput(w,extUrl);
       return;
     }
-    try{
-      const prov=new firebase.auth.GoogleAuthProvider();
-      prov.setCustomParameters({prompt:'select_account'});
-      const res=await FB.auth.signInWithPopup(prov);
-      if(res&&res.user){
-        if(!isGmail(res.user.email)){await FB.auth.signOut();return amsg("Faqat @gmail.com manzili qabul qilinadi.")}
-        closeModal(w,true);toast("Xush kelibsiz, "+res.user.email);
-      }
-    }catch(err){
-      if(err&&(err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment')){
-        FB.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
-      }else amsg(err?.message||"Kirishda xatolik yuz berdi.");
-    }
+    runDirectGoogleLogin(amsg,w);
   };
   const tgBtn=w.querySelector('#auTgCode');
-  if(tgBtn)tgBtn.onclick=()=>showTgCodeInput(w);
+  if(tgBtn)tgBtn.onclick=()=>{
+    const u=new URL(location.href);u.hash='';u.searchParams.set('tg_google_auth','1');
+    showTgCodeInput(w,u.toString());
+  };
 }
 
-function showTgCodeInput(w){
+function showTgCodeInput(w,extUrl){
   w.querySelector('#auBody').innerHTML=`
-    <p style="margin:0;color:var(--muted);font-size:13.5px">Brauzerda Gmail bilan kirgach berilgan 6 xonali kodni kiriting:</p>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.45">Brauzerda Gmail bilan kirgach berilgan 6 xonali kodni kiriting. Agar brauzer ochilmagan bo'lsa, pastdagi havolani bosing:</p>
     <input id="tgC" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="text-align:center;font-size:24px;font-weight:800;letter-spacing:6px">
-    <button type="button" class="btn go press" id="tgCGo">Tasdiqlash</button>`;
+    <button type="button" class="btn go press" id="tgCGo">Tasdiqlash</button>
+    <a href="${esc(extUrl||'#')}" target="_blank" rel="noopener" class="btn ghost press" id="tgOpenExt" style="text-decoration:none">Brauzerda ochish ↗</a>`;
   const inp=w.querySelector('#tgC');
+  w.querySelector('#tgOpenExt').onclick=e=>{
+    const tg=window.Telegram&&window.Telegram.WebApp;
+    if(tg&&typeof tg.openLink==='function'){e.preventDefault();openExternalAuthUrl()}
+  };
   w.querySelector('#tgCGo').onclick=async()=>{
     const code=inp.value.replace(/\D/g,'').trim();
     if(code.length!==6)return w.querySelector('#auMsg').textContent="6 xonali kodni kiriting.";
