@@ -93,27 +93,59 @@ input,textarea,select{font-family:inherit}
 .btn-go-main svg{width:18px;height:18px}
 
 .btn-sel-main{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:13px 16px;border-radius:999px;font-weight:700;font-size:14.5px;color:#fff;
+  flex:none;width:52px;height:52px;padding:0;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;color:#fff;
   background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);
-  transition:transform .2s var(--spring),background .2s;
+  transition:transform .2s var(--spring),background .2s,box-shadow .2s;
 }
-.btn-sel-main:hover{background:rgba(255,255,255,.2)}
+.btn-sel-main:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
 .btn-sel-main.on{background:linear-gradient(135deg,#6ad1ff,#3b82ff);box-shadow:0 4px 0 #2358b8}
+.btn-sel-main svg{width:22px;height:22px}
+
+.btn-bolt-main{
+  flex:none;width:52px;height:52px;padding:0;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;color:#1b2437;
+  background:linear-gradient(145deg,#fde047,#f59e0b);
+  box-shadow:0 4px 0 #b45309,0 12px 24px -8px rgba(245,158,11,.55);
+  transition:transform .2s var(--spring),box-shadow .2s;
+  -webkit-user-select:none;user-select:none;
+}
+.btn-bolt-main:hover{transform:translateY(-2px) scale(1.04)}
+.btn-bolt-main:active{transform:translateY(3px);box-shadow:0 1px 0 #b45309}
+.btn-bolt-main.hold{transform:scale(.9);box-shadow:0 0 0 5px rgba(251,191,36,.42),0 4px 0 #b45309}
+.btn-bolt-main svg{width:23px;height:23px}
 
 /* Select-up-to-8 bar */
 .selbar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:12px 14px;margin:0 0 14px;border-radius:18px;
-  background:rgba(59,130,255,.22);border:1px solid rgba(106,209,255,.45);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:13px 15px;margin:0 0 14px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(59,130,255,.24),rgba(139,77,255,.2));
+  border:1px solid rgba(106,209,255,.42);
+  box-shadow:0 14px 30px -16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);
   animation:spIn .3s var(--spring);
 }
-.selbar-info{font-size:14px;font-weight:700;color:#fff}
-.selbar-info b{color:#ffd96a}
-.selbar-acts{display:flex;gap:8px;align-items:center}
-.sel-go{padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#2dd4bf,#22a86b);color:#fff;font-weight:800;font-size:13.5px;box-shadow:0 3px 0 #167a4d}
-.sel-go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-.sel-no{padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:13.5px}
+.selbar-info{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#fff}
+.selbar-badge{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#ffd96a;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.selbar-acts{display:flex;gap:10px;align-items:center;margin-left:auto}
+.sel-no{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 15px;border-radius:999px;
+  background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+  color:#fff;font-weight:700;font-size:14px;transition:background .2s,transform .15s;
+}
+.sel-no:hover{background:rgba(255,255,255,.2)}
+.sel-no svg{width:15px;height:15px;stroke-width:2.5}
+.sel-go{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 18px;border-radius:999px;
+  background:linear-gradient(135deg,#2dd4bf,#22a86b);
+  color:#fff;font-weight:800;font-size:14.5px;
+  box-shadow:0 4px 0 #167a4d,0 10px 20px -8px rgba(34,168,107,.55),inset 0 1px 0 rgba(255,255,255,.32);
+  transition:transform .15s,box-shadow .15s,opacity .2s;
+}
+.sel-go:active{transform:translateY(3px);box-shadow:0 1px 0 #167a4d}
+.sel-go:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
+.sel-go svg{width:15px;height:15px}
 
 /* Search & Filter */
 .wdtools{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
@@ -232,6 +264,14 @@ input,textarea,select{font-family:inherit}
 .wpword.uz{margin-top:12px;font-size:clamp(24px,6vw,34px)}
 .wpsay{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(106,209,255,.18);color:#6ad1ff;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--spring)}
 .wpsay svg{width:22px;height:22px}
+.wplisten{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:112px;padding:4px 2px}
+.wpqq{display:flex;align-items:flex-end;user-select:none;line-height:1}
+.wpqq svg{width:96px;height:96px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+.wpsay-blue{flex:none;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#38bdf8,#1d9bf0);color:#fff;display:flex;align-items:center;justify-content:center;align-self:flex-end;box-shadow:0 5px 0 #1378b8,0 14px 26px -8px rgba(29,155,240,.65);transition:transform .15s,box-shadow .15s}
+.wpsay-blue:hover{transform:translateY(-2px)}
+.wpsay-blue:active{transform:translateY(3px);box-shadow:0 2px 0 #1378b8}
+.wpsay-blue svg{width:26px;height:26px}
+.wpbig:disabled{background:rgba(255,255,255,.12);color:rgba(255,255,255,.42);box-shadow:none;cursor:not-allowed;transform:none}
 .wpex{margin-top:12px;font-size:16px;font-style:italic;color:rgba(255,255,255,.78)}
 .wpcard .wdsent q{font-size:19px}.wpcard .wdsent small{font-size:15.5px}
 .wpfoot{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));width:100%;max-width:640px;margin:0 auto}
@@ -332,7 +372,7 @@ input,textarea,select{font-family:inherit}
   .spbox{padding:14px 12px;border-radius:22px}
   .wdbar{gap:8px;margin:0 0 12px;flex-wrap:nowrap}
   .btn-go-main{flex:1;padding:12px 12px;font-size:14.5px;white-space:nowrap}
-  .btn-sel-main{flex:none;padding:12px 12px;font-size:13.5px;white-space:nowrap}
+  .btn-sel-main,.btn-bolt-main{flex:none;width:48px;height:48px;padding:0}
   .btn-add-main{flex:none;width:48px;height:48px;padding:0}
   .wdsearch{font-size:16px;padding:11px 36px 11px 38px}
   .wdfilters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -910,6 +950,8 @@ const WI={
   user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
   upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
+  sel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 };
 
@@ -986,14 +1028,15 @@ function renderVocab(keepSearchFocus=false){
       <div class="wdcount-line">${all.length} ta so'z · bugun mashq: ${dueN} ta</div>
       <div class="wdbar">
         ${all.length?`<button type="button" class="btn-go-main press ${dueN?'':'nodue'}" data-act="wpstart">${WI.play} <span>Mashq${dueN?' ('+dueN+')':''}</span></button>`:''}
-        ${all.length?`<button type="button" class="btn-sel-main press ${SELECT_MODE?'on':''}" data-act="togglesel">☑ <span>Tanlash</span></button>`:''}
+        ${all.length?`<button type="button" class="btn-sel-main press ${SELECT_MODE?'on':''}" data-act="togglesel" aria-label="So'zlarni belgilash" title="So'zlarni belgilash">${WI.sel}</button>`:''}
+        ${all.length?`<button type="button" class="btn-bolt-main press" data-act="rand8" aria-label="Tasodifiy 8 ta mashq" title="Tasodifiy 8 ta (ezib tursangiz — darhol mashq)">${WI.bolt}</button>`:''}
         <button type="button" class="btn-add-main press" data-act="wnew" aria-label="Yangi so'z qo'shish" title="Yangi so'z qo'shish">${WI.plus}</button>
       </div>
       ${SELECT_MODE?`<div class="selbar">
-        <div class="selbar-info">Tanlandi: <b>${SELECTED_IDS.size} / ${MAX_CUSTOM_SEL}</b></div>
+        <div class="selbar-info"><span>Tanlandi</span><span class="selbar-badge">${SELECTED_IDS.size} / ${MAX_CUSTOM_SEL}</span></div>
         <div class="selbar-acts">
-          <button type="button" class="sel-no press" data-act="cancelsel">Bekor</button>
-          <button type="button" class="sel-go press" data-act="startsel" ${SELECTED_IDS.size?'':'disabled'}>▶ Boshlash (${SELECTED_IDS.size})</button>
+          <button type="button" class="sel-no press" data-act="cancelsel">${WI.no} <span>Bekor</span></button>
+          <button type="button" class="sel-go press" data-act="startsel" ${SELECTED_IDS.size?'':'disabled'}>${WI.play} <span>Boshlash (${SELECTED_IDS.size})</span></button>
         </div>
       </div>`:''}
       ${all.length?`
@@ -1397,6 +1440,7 @@ document.addEventListener('click',e=>{
   else if(act==='admin')openAdminEntry();
   else if(act==='wpstart')wpOpen();
   else if(act==='togglesel'){SELECT_MODE=!SELECT_MODE;if(!SELECT_MODE)SELECTED_IDS.clear();snd.pop();wpRepaint()}
+  else if(act==='rand8'){if(randLongFired){randLongFired=false;return}snd.pop();startRandom8(false)}
   else if(act==='cancelsel'){SELECT_MODE=false;SELECTED_IDS.clear();snd.close();wpRepaint()}
   else if(act==='startsel'){
     const chosen=getAllWords().filter(w=>SELECTED_IDS.has(w.id)).slice(0,MAX_CUSTOM_SEL);
@@ -1446,15 +1490,42 @@ let WP=null,wpLock=false;
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
 }
+let randTimer=null,randLongFired=false;
+function startRandom8(skipLearn){
+  const all=getAllWords();
+  if(!all.length)return;
+  const chosen=wpShuf(all).slice(0,MAX_CUSTOM_SEL);
+  SELECT_MODE=false;SELECTED_IDS.clear();
+  wpOpen(chosen,{custom:true,skipLearn:Boolean(skipLearn)});
+}
+(()=>{
+  const root=$('#s-vocab');
+  const clearRand=()=>{clearTimeout(randTimer);randTimer=null;const b=root.querySelector('.btn-bolt-main');if(b)b.classList.remove('hold')};
+  root.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('[data-act="rand8"]');
+    if(!b||e.button)return;
+    randLongFired=false;b.classList.add('hold');
+    clearTimeout(randTimer);
+    randTimer=setTimeout(()=>{
+      randLongFired=true;clearRand();
+      if(navigator.vibrate)try{navigator.vibrate(20)}catch(_){}
+      snd.ok();startRandom8(true);
+    },480);
+  });
+  root.addEventListener('pointerup',clearRand);
+  root.addEventListener('pointercancel',clearRand);
+  root.addEventListener('pointerleave',e=>{if(e.target.closest&&e.target.closest('[data-act="rand8"]'))clearRand()},true);
+  root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act="rand8"]'))e.preventDefault()});
+})();
 function wpOpen(customList,opts={}){
   const list=Array.isArray(customList)&&customList.length?customList:getAllWords().filter(wpDue);
   if(!list.length){
     const rest=getAllWords().map(wpDueIn).filter(x=>x!==Infinity&&x>0);
     const n=$('#wdNote');
-    if(n)n.textContent=rest.length?"Bugun mashq yo'q (keyingisi "+Math.min(...rest)+" kundan keyin). Qo'shimcha mashq uchun «Tanlash» tugmasini bosing.":"Hamma so'zlar o'zlashtirilgan! Qo'shimcha mashq uchun «Tanlash» tugmasini bosing.";
+    if(n)n.textContent=rest.length?"Bugun mashq yo'q (keyingisi "+Math.min(...rest)+" kundan keyin). Qo'shimcha mashq uchun belgilash yoki ⚡ tugmasini bosing.":"Hamma so'zlar o'zlashtirilgan! Qo'shimcha mashq uchun belgilash yoki ⚡ tugmasini bosing.";
     snd.err();return false;
   }
-  WP={list:wpShuf(list),phase:'learn',i:0,res:{},cur:null,custom:Boolean(opts.custom)};
+  WP={list:wpShuf(list),phase:opts.skipLearn?'construct':'learn',i:0,res:{},cur:null,custom:Boolean(opts.custom)};
   list.forEach(w=>WP.res[w.id]={c:{n:0,ok:null},w:{n:0,ok:null},pass:false});
   wpLock=false;showScreen('s-wp');wpRender();return true;
 }
@@ -1489,12 +1560,17 @@ function wpRender(){
     const w=WP.list[WP.i],t=w.en;
     if(!WP.cur||WP.cur.id!==w.id){
       const ch=[...t];
-      WP.cur={id:w.id,t:ch,ans:ch.map(c=>c===' '?' ':null),tiles:wpShuf(ch.filter(c=>c!==' ')).map(c=>({c,used:false})),st:null};
+      WP.cur={id:w.id,t:ch,ans:ch.map(c=>c===' '?' ':null),tiles:wpShuf(ch.filter(c=>c!==' ')).map(c=>({c,used:false})),st:null,spoken:false};
     }
     head=wpHead("So'z terish",(WP.i+1)+' / '+n);
-    main=`<div class="wpcard"><div class="wpprompt"><span class="wplbl">Harflardan inglizchasini tering</span><div class="wpword uz" style="margin-top:6px"><span class="wpflag uz"></span><span>${esc(w.uz||'—')}</span></div></div></div>
-      <div class="wpcard"><div class="wpans" id="wpAns"></div><div class="wptiles" id="wpTiles"></div><div class="wpmsg" id="wpMsg"></div>
+    main=`<div class="wpcard"><div class="wplisten">
+      <div class="wpqq" aria-hidden="true"><svg viewBox="0 0 110 100" fill="none"><defs><linearGradient id="qg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a594c9" stop-opacity=".75"/><stop offset="100%" stop-color="#6b5c8e" stop-opacity=".7"/></linearGradient><linearGradient id="qg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e5d4ff"/><stop offset="100%" stop-color="#b99aff"/></linearGradient></defs><text x="4" y="76" font-family="Inter,sans-serif" font-size="76" font-weight="800" fill="url(#qg1)">?</text><text x="34" y="88" font-family="Inter,sans-serif" font-size="94" font-weight="800" fill="url(#qg2)">?</text></svg></div>
+      <button type="button" class="wpsay-blue" data-wp="say" aria-label="So'zni eshitish" title="Yana eshitish">${WI.spk}</button>
+    </div></div>
+      <div class="wpcard"><div class="wpans" id="wpAns"></div></div>
+      <div class="wpcard"><div class="wptiles" id="wpTiles"></div><div class="wpmsg" id="wpMsg"></div>
       <div class="wpacts"><button type="button" class="wpmini" data-wp="undo">⌫ O'chirish</button><button type="button" class="wpmini" data-wp="skip">Bilmayman</button></div></div>`;
+    foot=`<button type="button" class="wpbig" id="wpCheckCon" data-wp="concheck" disabled>Tekshirish</button>`;
   }else if(WP.phase==='write'){
     const w=WP.list[WP.i];
     head=wpHead("So'z yozish",(WP.i+1)+' / '+n);
@@ -1511,7 +1587,14 @@ function wpRender(){
   }
   root.innerHTML=`${head}<div class="wpmain" id="wpMain">${main}</div>${foot?`<div class="wpfoot">${foot}</div>`:''}`;
   const m=$('#wpMain');if(m)m.scrollTop=0;
-  if(WP.phase==='construct')wpPaint();
+  if(WP.phase==='construct'){
+    wpPaint();
+    if(WP.cur&&!WP.cur.spoken){
+      WP.cur.spoken=true;
+      const wSpeak=WP.list[WP.i];
+      setTimeout(()=>{if(WP&&WP.phase==='construct'&&WP.list[WP.i]?.id===wSpeak.id)enSpeak(wSpeak.en)},180);
+    }
+  }
   if(WP.phase==='write')setTimeout(()=>{const f=$('#wpIn');if(f)f.focus()},250);
 }
 function wpPaint(){
@@ -1519,13 +1602,14 @@ function wpPaint(){
   $('#wpAns').className='wpans'+(c.st==='ok'?' ok':c.st==='bad'?' bad':'');
   $('#wpAns').innerHTML=c.ans.map((a,k)=>a===' '?'<span class="wpslot sp"></span>':`<span class="wpslot ${a?'fill':''}" data-wp="rm" data-k="${k}">${a?esc(a.c):''}</span>`).join('');
   $('#wpTiles').innerHTML=c.tiles.map((t,k)=>`<button type="button" class="wptile" data-wp="tile" data-k="${k}" ${t.used||c.st?'disabled':''}>${esc(t.c)}</button>`).join('');
+  const chk=$('#wpCheckCon');
+  if(chk)chk.disabled=c.ans.findIndex(a=>a===null)>=0||Boolean(c.st)||wpLock;
 }
 function wpTile(k){
   const c=WP.cur;if(!c||c.st||wpLock)return;
   const t=c.tiles[k];if(!t||t.used)return;
   const slot=c.ans.findIndex(a=>a===null);if(slot<0)return;
   c.ans[slot]={c:t.c,k};t.used=true;snd.tap();wpPaint();
-  if(c.ans.findIndex(a=>a===null)<0)wpConCheck();
 }
 function wpRm(k){
   const c=WP.cur;if(!c||c.st||wpLock)return;
@@ -1620,6 +1704,7 @@ document.addEventListener('click',e=>{
   else if(act==='rm')wpRm(+a.dataset.k);
   else if(act==='undo')wpUndo();
   else if(act==='skip')wpSkip();
+  else if(act==='concheck')wpConCheck();
   else if(act==='check')wpWriteCheck();
   else if(act==='tgl'){const c=a.closest('.wprc');if(c)c.classList.toggle('col')}
 });
