@@ -85,8 +85,10 @@ input,textarea,select{font-family:inherit}
   background:linear-gradient(135deg,#2dd4bf,#22a86b);
   box-shadow:0 4px 0 #167a4d,0 14px 28px -10px rgba(34,168,107,.55),inset 0 1px 0 rgba(255,255,255,.35);
   transition:transform .2s var(--spring),box-shadow .2s;
+  -webkit-user-select:none;user-select:none;
 }
 .btn-go-main:hover{transform:translateY(-2px)}
+.btn-go-main.hold{transform:scale(.95);box-shadow:0 0 0 5px rgba(45,212,191,.38),0 4px 0 #167a4d}
 .btn-go-main:active{transform:translateY(3px);box-shadow:0 1px 0 #167a4d}
 .btn-go-main.nodue{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:rgba(255,255,255,.88)}
 .btn-go-main.nodue:active{transform:scale(.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
@@ -1042,7 +1044,7 @@ function renderVocab(keepSearchFocus=false){
     <div class="spbox">
       <div class="wdcount-line">${all.length} ta so'z · bugun mashq: ${dueN} ta</div>
       <div class="wdbar">
-        ${all.length?`<button type="button" class="btn-go-main press ${dueN?'':'nodue'}" data-act="wpstart">${WI.play} <span>Mashq${dueN?' ('+dueN+')':''}</span></button>`:''}
+        ${all.length?`<button type="button" class="btn-go-main press ${dueN?'':'nodue'}" data-act="wpstart" title="Mashq (ezib tursangiz — darhol mashq)">${WI.play} <span>Mashq${dueN?' ('+dueN+')':''}</span></button>`:''}
         ${all.length?`<button type="button" class="btn-sel-main press ${SELECT_MODE?'on':''}" data-act="togglesel" aria-label="So'zlarni belgilash" title="So'zlarni belgilash">${WI.sel}</button>`:''}
         ${all.length?`<button type="button" class="btn-bolt-main press" data-act="rand8" aria-label="Tasodifiy 8 ta mashq" title="Tasodifiy 8 ta (ezib tursangiz — darhol mashq)">${WI.bolt}</button>`:''}
         <button type="button" class="btn-add-main press" data-act="wnew" aria-label="Yangi so'z qo'shish" title="Yangi so'z qo'shish">${WI.plus}</button>
@@ -1453,7 +1455,7 @@ document.addEventListener('click',e=>{
   if(act==='wnew')wpForm();
   else if(act==='gmail')openGmailAuthModal();
   else if(act==='admin')openAdminEntry();
-  else if(act==='wpstart')wpOpen();
+  else if(act==='wpstart'){if(wpLongFired){wpLongFired=false;return}wpOpen()}
   else if(act==='togglesel'){SELECT_MODE=!SELECT_MODE;if(!SELECT_MODE)SELECTED_IDS.clear();snd.pop();wpRepaint()}
   else if(act==='rand8'){if(randLongFired){randLongFired=false;return}if(startRandom8(false))snd.pop()}
   else if(act==='cancelsel'){SELECT_MODE=false;SELECTED_IDS.clear();snd.close();wpRepaint()}
@@ -1535,7 +1537,7 @@ function formatBoltWait(ms){
   if(h)return `${h} soatdan`;
   return `${rem} daqiqadan`;
 }
-let randTimer=null,randLongFired=false;
+let randTimer=null,randLongFired=false,wpHoldTimer=null,wpLongFired=false;
 function startRandom8(skipLearn){
   const all=getAllWords();
   if(!all.length)return false;
@@ -1581,6 +1583,23 @@ function startRandom8(skipLearn){
   root.addEventListener('pointercancel',clearRand);
   root.addEventListener('pointerleave',e=>{if(e.target.closest&&e.target.closest('[data-act="rand8"]'))clearRand()},true);
   root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act="rand8"]'))e.preventDefault()});
+
+  const clearWpHold=()=>{clearTimeout(wpHoldTimer);wpHoldTimer=null;const b=root.querySelector('.btn-go-main');if(b)b.classList.remove('hold')};
+  root.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('[data-act="wpstart"]');
+    if(!b||e.button)return;
+    wpLongFired=false;b.classList.add('hold');
+    clearTimeout(wpHoldTimer);
+    wpHoldTimer=setTimeout(()=>{
+      wpLongFired=true;clearWpHold();
+      if(navigator.vibrate)try{navigator.vibrate(20)}catch(_){}
+      if(wpOpen(null,{skipLearn:true}))snd.ok();
+    },480);
+  });
+  root.addEventListener('pointerup',clearWpHold);
+  root.addEventListener('pointercancel',clearWpHold);
+  root.addEventListener('pointerleave',e=>{if(e.target.closest&&e.target.closest('[data-act="wpstart"]'))clearWpHold()},true);
+  root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act="wpstart"]'))e.preventDefault()});
 })();
 function wpOpen(customList,opts={}){
   const list=Array.isArray(customList)&&customList.length?customList:getAllWords().filter(wpDue);
