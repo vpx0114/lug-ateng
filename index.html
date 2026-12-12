@@ -426,6 +426,8 @@ const K_PERSONAL='en_vocab_personal_v1';
 const K_HIDDEN='en_vocab_hidden_v1';
 const K_PROG='en_vocab_prog_v1';
 const K_ADMINS='en_vocab_admins_v1';
+const K_BOLT_HIST='en_vocab_bolt_24h_v1';
+const BOLT_TTL=24*60*60*1000;
 const POS_LIST=['Ot',"Fe'l",'Sifat','Ravish','Ibora'];
 const WP_DAYS=[0,2,6,29];
 const WP_LBL=[1,3,7,30];
@@ -533,6 +535,8 @@ let PROG=lsGet(K_PROG,{});
 if(!PROG||typeof PROG!=='object')PROG={};
 let ADMIN_EMAILS=lsGet(K_ADMINS,[]);
 if(!Array.isArray(ADMIN_EMAILS))ADMIN_EMAILS=[];
+let BOLT_HIST=lsGet(K_BOLT_HIST,{});
+if(!BOLT_HIST||typeof BOLT_HIST!=='object'||Array.isArray(BOLT_HIST))BOLT_HIST={};
 
 let ME=null; // {uid, email, name}
 let FB=null; // {auth, db}
@@ -563,6 +567,7 @@ function saveLocalAll(){
   lsSet(K_HIDDEN,HIDDEN_IDS);
   lsSet(K_PROG,PROG);
   lsSet(K_ADMINS,ADMIN_EMAILS);
+  lsSet(K_BOLT_HIST,BOLT_HIST);
 }
 
 /* ============ Toast & Modal ============ */
@@ -681,6 +686,15 @@ async function syncUserPersonalFromCloud(uidVal){
       if(Array.isArray(val.personal)){PERSONAL_WORDS=val.personal;lsSet(K_PERSONAL,PERSONAL_WORDS)}
       if(Array.isArray(val.hidden)){HIDDEN_IDS=val.hidden;lsSet(K_HIDDEN,HIDDEN_IDS)}
       if(val.progress&&typeof val.progress==='object'){PROG=Object.assign({},PROG,val.progress);lsSet(K_PROG,PROG)}
+      if(val.bolt24h&&typeof val.bolt24h==='object'){
+        const now=Date.now();
+        for(const [k,v] of Object.entries(val.bolt24h)){
+          const ts=Number(v);
+          if(Number.isFinite(ts)&&(now-ts)<BOLT_TTL)BOLT_HIST[k]=Math.max(Number(BOLT_HIST[k])||0,ts);
+        }
+        pruneBoltHist(now);
+        lsSet(K_BOLT_HIST,BOLT_HIST);
+      }
     }
   }catch(_){}
 }
@@ -692,7 +706,8 @@ function pushUserPersonalToCloud(){
     email:ME.email,
     personal:PERSONAL_WORDS,
     hidden:HIDDEN_IDS,
-    progress:PROG
+    progress:PROG,
+    bolt24h:BOLT_HIST
   }).catch(()=>{});
 }
 
@@ -1440,7 +1455,7 @@ document.addEventListener('click',e=>{
   else if(act==='admin')openAdminEntry();
   else if(act==='wpstart')wpOpen();
   else if(act==='togglesel'){SELECT_MODE=!SELECT_MODE;if(!SELECT_MODE)SELECTED_IDS.clear();snd.pop();wpRepaint()}
-  else if(act==='rand8'){if(randLongFired){randLongFired=false;return}snd.pop();startRandom8(false)}
+  else if(act==='rand8'){if(randLongFired){randLongFired=false;return}if(startRandom8(false))snd.pop()}
   else if(act==='cancelsel'){SELECT_MODE=false;SELECTED_IDS.clear();snd.close();wpRepaint()}
   else if(act==='startsel'){
     const chosen=getAllWords().filter(w=>SELECTED_IDS.has(w.id)).slice(0,MAX_CUSTOM_SEL);
@@ -1490,13 +1505,63 @@ let WP=null,wpLock=false;
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
 }
+function pruneBoltHist(now=Date.now()){
+  let changed=false;
+  for(const k of Object.keys(BOLT_HIST)){
+    const ts=Number(BOLT_HIST[k]);
+    if(!Number.isFinite(ts)||(now-ts)>=BOLT_TTL){
+      delete BOLT_HIST[k];
+      changed=true;
+    }
+  }
+  if(changed)lsSet(K_BOLT_HIST,BOLT_HIST);
+}
+function isBoltAvailable(w,now=Date.now()){
+  const ts=Number(BOLT_HIST[w.id]);
+  return !Number.isFinite(ts)||(now-ts)>=BOLT_TTL;
+}
+function saveBoltShown(words,now=Date.now()){
+  pruneBoltHist(now);
+  words.forEach(w=>{BOLT_HIST[w.id]=now});
+  lsSet(K_BOLT_HIST,BOLT_HIST);
+  if(FB&&FB.db&&ME&&ME.uid){
+    FB.db.ref('en_vocab/users/'+ME.uid+'/bolt24h').set(BOLT_HIST).catch(()=>{});
+  }
+}
+function formatBoltWait(ms){
+  const m=Math.max(1,Math.ceil(ms/60000));
+  const h=Math.floor(m/60),rem=m%60;
+  if(h&&rem)return `${h} soat ${rem} daqiqadan`;
+  if(h)return `${h} soatdan`;
+  return `${rem} daqiqadan`;
+}
 let randTimer=null,randLongFired=false;
 function startRandom8(skipLearn){
   const all=getAllWords();
-  if(!all.length)return;
-  const chosen=wpShuf(all).slice(0,MAX_CUSTOM_SEL);
+  if(!all.length)return false;
+  const now=Date.now();
+  pruneBoltHist(now);
+  const avail=all.filter(w=>isBoltAvailable(w,now));
+  if(!avail.length){
+    const earliest=Math.min(...all.map(w=>Number(BOLT_HIST[w.id])).filter(Number.isFinite));
+    const waitMs=Number.isFinite(earliest)?Math.max(0,(earliest+BOLT_TTL)-now):BOLT_TTL;
+    const nextDt=new Date(now+waitMs);
+    const hh=String(nextDt.getHours()).padStart(2,'0');
+    const mm=String(nextDt.getMinutes()).padStart(2,'0');
+    const msg=`Barcha so'zlar oxirgi 24 soat ichida chiqib bo'lgan. Keyingi so'z ${formatBoltWait(waitMs)} keyin (${hh}:${mm} da) ochiladi.`;
+    const n=$('#wdNote');
+    if(n)n.textContent=msg;
+    toast(msg);
+    snd.err();
+    return false;
+  }
+  const chosen=wpShuf(avail).slice(0,MAX_CUSTOM_SEL);
   SELECT_MODE=false;SELECTED_IDS.clear();
-  wpOpen(chosen,{custom:true,skipLearn:Boolean(skipLearn)});
+  if(wpOpen(chosen,{custom:true,skipLearn:Boolean(skipLearn)})){
+    saveBoltShown(chosen,now);
+    return true;
+  }
+  return false;
 }
 (()=>{
   const root=$('#s-vocab');
@@ -1509,7 +1574,7 @@ function startRandom8(skipLearn){
     randTimer=setTimeout(()=>{
       randLongFired=true;clearRand();
       if(navigator.vibrate)try{navigator.vibrate(20)}catch(_){}
-      snd.ok();startRandom8(true);
+      if(startRandom8(true))snd.ok();
     },480);
   });
   root.addEventListener('pointerup',clearRand);
