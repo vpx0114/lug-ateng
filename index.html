@@ -105,7 +105,7 @@ input,textarea,select{font-family:inherit}
 .btn-sel-main svg{width:22px;height:22px}
 
 .btn-bolt-main{
-  flex:none;width:52px;height:52px;padding:0;border-radius:50%;
+  position:relative;flex:none;width:52px;height:52px;padding:0;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;color:#1b2437;
   background:linear-gradient(145deg,#fde047,#f59e0b);
   box-shadow:0 4px 0 #b45309,0 12px 24px -8px rgba(245,158,11,.55);
@@ -116,6 +116,13 @@ input,textarea,select{font-family:inherit}
 .btn-bolt-main:active{transform:translateY(3px);box-shadow:0 1px 0 #b45309}
 .btn-bolt-main.hold{transform:scale(.9);box-shadow:0 0 0 5px rgba(251,191,36,.42),0 4px 0 #b45309}
 .btn-bolt-main svg{width:23px;height:23px}
+.bolt-badge{
+  position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 6px;
+  border-radius:999px;background:linear-gradient(145deg,#ff4d6d,#e0345a);
+  color:#fff;font-size:11.5px;font-weight:800;line-height:19px;text-align:center;
+  border:2px solid #201d52;box-shadow:0 4px 10px rgba(224,52,90,.55);
+  pointer-events:none;font-variant-numeric:tabular-nums;
+}
 
 /* Select-up-to-8 bar */
 .selbar{
@@ -159,15 +166,53 @@ input,textarea,select{font-family:inherit}
 .wdsearch-clr{position:absolute;right:10px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:14px;display:none;align-items:center;justify-content:center}
 .wdsearch-clr.show{display:flex}
 .wdfilters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.wdfchip{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.82);font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .25s,transform .25s var(--spring)}
+.wdfchip{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.82);font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .25s,transform .25s var(--spring)}
+.wdfchip svg{width:14px;height:14px;flex:none}
 .wdfchip:hover{background:rgba(255,255,255,.16)}
 .wdfchip.on{background:linear-gradient(135deg,#6ad1ff,#3b82ff);color:#fff;box-shadow:0 8px 18px -8px #3b82ff}
+.wdfchip.mistake{color:#ffb3c0}
+.wdfchip.mistake.on{background:linear-gradient(135deg,#ff6b81,#e0345a);color:#fff;box-shadow:0 8px 18px -8px #e0345a}
+.mistake-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 15px;margin:0 0 14px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,107,129,.22),rgba(224,52,90,.16));
+  border:1px solid rgba(255,107,129,.42);
+  box-shadow:0 12px 26px -14px rgba(224,52,90,.45),inset 0 1px 0 rgba(255,255,255,.15);
+  animation:spIn .3s var(--spring);
+}
+.mistake-info{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#ffd5dc;flex:1;min-width:180px}
+.mistake-info svg{width:18px;height:18px;flex:none;color:#ff8fa0}
+.btn-mistake-go{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 18px;border-radius:999px;margin-left:auto;
+  background:linear-gradient(135deg,#ff6b81,#e0345a);
+  color:#fff;font-weight:800;font-size:14px;
+  box-shadow:0 4px 0 #a31d3b,0 10px 20px -8px rgba(224,52,90,.55),inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .15s,box-shadow .15s;
+  -webkit-user-select:none;user-select:none;
+}
+.btn-mistake-go:active{transform:translateY(3px);box-shadow:0 1px 0 #a31d3b}
+.btn-mistake-go.hold{transform:scale(.95);box-shadow:0 0 0 5px rgba(255,107,129,.4),0 4px 0 #a31d3b}
+.btn-mistake-go svg{width:15px;height:15px}
+.mistake-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-mistake-bolt{
+  flex:none;width:42px;height:42px;padding:0;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;color:#1b2437;
+  background:linear-gradient(145deg,#fde047,#f59e0b);
+  box-shadow:0 4px 0 #b45309,0 10px 20px -8px rgba(245,158,11,.5);
+  transition:transform .2s var(--spring),box-shadow .2s;
+  -webkit-user-select:none;user-select:none;
+}
+.btn-mistake-bolt:active{transform:translateY(3px);box-shadow:0 1px 0 #b45309}
+.btn-mistake-bolt.hold{transform:scale(.9);box-shadow:0 0 0 5px rgba(251,191,36,.42),0 4px 0 #b45309}
+.btn-mistake-bolt svg{width:19px;height:19px}
 
 .wdnote{min-height:18px;margin:0 0 10px;font-size:13.5px;font-weight:600;color:#ffc56e;text-align:center}
 .spempty{text-align:center;color:rgba(255,255,255,.68);padding:34px 16px;font-size:15px;line-height:1.6}
 
 /* Word cards & swipe row */
-.ftcard{--i:0;display:flex;gap:14px;align-items:center;padding:16px 18px;margin-bottom:12px;border-radius:22px;background:rgba(255,255,255,.09);color:#fff;line-height:1.45;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);animation:spIn .5s var(--spring) backwards;animation-delay:calc(var(--i)*45ms);transition:transform .45s var(--spring),background .3s,box-shadow .25s}
+.ftcard{--i:0;display:flex;gap:14px;align-items:center;padding:16px 18px;margin-bottom:12px;border-radius:22px;background:rgba(255,255,255,.09);color:#fff;line-height:1.45;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);animation:spIn .36s var(--spring) backwards;animation-delay:calc(var(--i)*25ms);transition:transform .45s var(--spring),background .3s,box-shadow .25s}
+#wdList.no-anim .ftcard{animation:none!important}
 @keyframes spIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
 .wdcard{display:block;padding:16px 16px 14px;position:relative}
 .wdrow.sel-mode .wdcard{cursor:pointer}
@@ -208,6 +253,8 @@ input,textarea,select{font-family:inherit}
 .wdchip{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)}
 .wdchip.due{background:rgba(74,222,128,.2);color:#7be8a8}
 .wdchip.done{background:rgba(255,217,106,.2);color:#ffd96a}
+.wdchip.err{display:inline-flex;align-items:center;gap:4px;background:rgba(255,107,129,.22);color:#ff9eb0}
+.wdchip.err svg{width:12px;height:12px}
 
 /* Swipe / long-press actions */
 .wdrow{position:relative;margin-bottom:12px;border-radius:22px;overflow:hidden}
@@ -377,7 +424,7 @@ input,textarea,select{font-family:inherit}
   .btn-sel-main,.btn-bolt-main{flex:none;width:48px;height:48px;padding:0}
   .btn-add-main{flex:none;width:48px;height:48px;padding:0}
   .wdsearch{font-size:16px;padding:11px 36px 11px 38px}
-  .wdfilters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .wdfilters{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
   .wdfchip{padding:8px 4px;font-size:12.5px;text-align:center;white-space:nowrap}
   .ftcard{padding:14px 14px 12px;border-radius:20px}
   .ftde{font-size:20px}
@@ -429,6 +476,9 @@ const K_HIDDEN='en_vocab_hidden_v1';
 const K_PROG='en_vocab_prog_v1';
 const K_ADMINS='en_vocab_admins_v1';
 const K_BOLT_HIST='en_vocab_bolt_24h_v1';
+const K_BOLT_COUNT='en_vocab_bolt_count_v1';
+const K_MISTAKES='en_vocab_mistakes_v1';
+const K_MISTAKES_24H='en_vocab_mistakes_24h_v1';
 const BOLT_TTL=24*60*60*1000;
 const POS_LIST=['Ot',"Fe'l",'Sifat','Ravish','Ibora'];
 const WP_DAYS=[0,2,6,29];
@@ -539,6 +589,22 @@ let ADMIN_EMAILS=lsGet(K_ADMINS,[]);
 if(!Array.isArray(ADMIN_EMAILS))ADMIN_EMAILS=[];
 let BOLT_HIST=lsGet(K_BOLT_HIST,{});
 if(!BOLT_HIST||typeof BOLT_HIST!=='object'||Array.isArray(BOLT_HIST))BOLT_HIST={};
+let MISTAKES=lsGet(K_MISTAKES,{});
+if(!MISTAKES||typeof MISTAKES!=='object'||Array.isArray(MISTAKES))MISTAKES={};
+let MISTAKES_24H=lsGet(K_MISTAKES_24H,{});
+if(!MISTAKES_24H||typeof MISTAKES_24H!=='object'||Array.isArray(MISTAKES_24H))MISTAKES_24H={};
+let BOLT_DAILY=lsGet(K_BOLT_COUNT,null);
+if(!BOLT_DAILY||typeof BOLT_DAILY!=='object'||Array.isArray(BOLT_DAILY)){
+  BOLT_DAILY={day:wpToday(),count:0};
+}
+function syncBoltDay(){
+  const t=wpToday();
+  if(BOLT_DAILY.day!==t){
+    BOLT_DAILY={day:t,count:0};
+    lsSet(K_BOLT_COUNT,BOLT_DAILY);
+  }
+  return Math.max(0,BOLT_DAILY.count|0);
+}
 
 let ME=null; // {uid, email, name}
 let FB=null; // {auth, db}
@@ -570,6 +636,9 @@ function saveLocalAll(){
   lsSet(K_PROG,PROG);
   lsSet(K_ADMINS,ADMIN_EMAILS);
   lsSet(K_BOLT_HIST,BOLT_HIST);
+  lsSet(K_BOLT_COUNT,BOLT_DAILY);
+  lsSet(K_MISTAKES,MISTAKES);
+  lsSet(K_MISTAKES_24H,MISTAKES_24H);
 }
 
 /* ============ Toast & Modal ============ */
@@ -636,9 +705,12 @@ function initFirebase(){
     FB.db.ref('en_vocab/adminEmails').on('value',snap=>{
       const v=snap.val();
       if(v&&typeof v==='object'){
-        ADMIN_EMAILS=Object.values(v).map(x=>String(x||'').trim().toLowerCase()).filter(Boolean);
-        lsSet(K_ADMINS,ADMIN_EMAILS);
-        if($('#s-vocab').classList.contains('active'))wpRepaint();
+        const nextAdmins=Object.values(v).map(x=>String(x||'').trim().toLowerCase()).filter(Boolean);
+        if(JSON.stringify(nextAdmins)!==JSON.stringify(ADMIN_EMAILS)){
+          ADMIN_EMAILS=nextAdmins;
+          lsSet(K_ADMINS,ADMIN_EMAILS);
+          if($('#s-vocab').classList.contains('active'))wpRepaint();
+        }
       }
     },()=>{});
 
@@ -647,9 +719,11 @@ function initFirebase(){
       if(v&&typeof v==='object'){
         const arr=Object.keys(v).map(k=>Object.assign({id:k},v[k],{scope:'shared'}));
         arr.sort((a,b)=>(b.ts||0)-(a.ts||0));
-        SHARED_WORDS=arr;
-        lsSet(K_SHARED,SHARED_WORDS);
-        if($('#s-vocab').classList.contains('active'))wpRepaint();
+        if(JSON.stringify(arr)!==JSON.stringify(SHARED_WORDS)){
+          SHARED_WORDS=arr;
+          lsSet(K_SHARED,SHARED_WORDS);
+          if($('#s-vocab').classList.contains('active'))wpRepaint();
+        }
       }
     },()=>{});
 
@@ -665,8 +739,9 @@ function initFirebase(){
 
     FB.auth.onAuthStateChanged(async u=>{
       if(!u){
+        const wasIn=Boolean(ME);
         ME=null;
-        if($('#s-vocab').classList.contains('active'))wpRepaint();
+        if(wasIn&&$('#s-vocab').classList.contains('active'))wpRepaint();
         if(tgGoogleFlow&&!isTgMiniApp())openTgBrowserPrompt();
         return;
       }
@@ -697,6 +772,24 @@ async function syncUserPersonalFromCloud(uidVal){
         pruneBoltHist(now);
         lsSet(K_BOLT_HIST,BOLT_HIST);
       }
+      if(val.mistakes&&typeof val.mistakes==='object'&&!Array.isArray(val.mistakes)){
+        MISTAKES=Object.assign({},MISTAKES,val.mistakes);
+        lsSet(K_MISTAKES,MISTAKES);
+      }
+      if(val.mistakes24h&&typeof val.mistakes24h==='object'){
+        const now=Date.now();
+        for(const [k,v] of Object.entries(val.mistakes24h)){
+          const ts=Number(v);
+          if(Number.isFinite(ts)&&(now-ts)<BOLT_TTL)MISTAKES_24H[k]=Math.max(Number(MISTAKES_24H[k])||0,ts);
+        }
+        pruneMistake24h(now);
+        lsSet(K_MISTAKES_24H,MISTAKES_24H);
+      }
+      if(val.boltDaily&&typeof val.boltDaily==='object'&&val.boltDaily.day===wpToday()){
+        syncBoltDay();
+        BOLT_DAILY.count=Math.max(BOLT_DAILY.count|0,Number(val.boltDaily.count)||0);
+        lsSet(K_BOLT_COUNT,BOLT_DAILY);
+      }
     }
   }catch(_){}
 }
@@ -709,7 +802,10 @@ function pushUserPersonalToCloud(){
     personal:PERSONAL_WORDS,
     hidden:HIDDEN_IDS,
     progress:PROG,
-    bolt24h:BOLT_HIST
+    bolt24h:BOLT_HIST,
+    boltDaily:BOLT_DAILY,
+    mistakes:MISTAKES,
+    mistakes24h:MISTAKES_24H
   }).catch(()=>{});
 }
 
@@ -969,6 +1065,7 @@ const WI={
   upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
   sel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>',
   bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18.1A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 };
 
@@ -978,6 +1075,68 @@ let FILTER='all', QUERY='', wpDay='', SELECT_MODE=false, SELECTED_IDS=new Set();
 const wpSentHTML=w=>`<div class="wdsent"><div><q lang="en">${esc(w.ex)}</q>${w.exUz?`<small>${esc(w.exUz)}</small>`:''}</div>${w.exUz?`<button type="button" class="wdtrbtn" data-act="wtr" aria-label="Misol tarjimasi" title="Tarjimasini ko'rish">${WI.tr}</button>`:''}</div>`;
 const wpExHTML=w=>w.ex?wpSentHTML(w):`<button type="button" class="wdaddex" data-act="wex" data-id="${esc(w.id)}">+ Misol gap qo'shish</button>`;
 
+function getMistakeInfo(id){
+  const m=MISTAKES[id];
+  return m&&typeof m==='object'?m:{errStreak:0,active:false,okStreak:0};
+}
+function isMistakeWord(w){
+  return Boolean(MISTAKES[w.id]&&MISTAKES[w.id].active);
+}
+function pruneMistake24h(now=Date.now()){
+  let changed=false;
+  for(const k of Object.keys(MISTAKES_24H)){
+    const ts=Number(MISTAKES_24H[k]);
+    if(!Number.isFinite(ts)||(now-ts)>=BOLT_TTL){
+      delete MISTAKES_24H[k];
+      changed=true;
+    }
+  }
+  if(changed)lsSet(K_MISTAKES_24H,MISTAKES_24H);
+}
+function isMistake24hAvail(w,now=Date.now()){
+  const ts=Number(MISTAKES_24H[w.id]);
+  return !Number.isFinite(ts)||(now-ts)>=BOLT_TTL;
+}
+function saveMistake24hShown(words,now=Date.now()){
+  pruneMistake24h(now);
+  words.forEach(w=>{MISTAKES_24H[w.id]=now});
+  lsSet(K_MISTAKES_24H,MISTAKES_24H);
+  if(FB&&FB.db&&ME&&ME.uid){
+    FB.db.ref('en_vocab/users/'+ME.uid+'/mistakes24h').set(MISTAKES_24H).catch(()=>{});
+  }
+}
+function recordWordAttempt(w,r){
+  const perfect=Boolean(r.c.ok===true&&r.c.n===1&&r.w.ok===true&&r.w.n===1);
+  const completedBoth=Boolean(r.c.ok===true&&r.w.ok===true);
+  const m=Object.assign({errStreak:0,active:false,okStreak:0},MISTAKES[w.id]||{});
+  if(WP&&WP.mistakes){
+    if(completedBoth){
+      m.okStreak=(m.okStreak|0)+1;
+      if(m.okStreak>=3){
+        m.active=false;
+        m.okStreak=0;
+        m.errStreak=0;
+      }
+    }else{
+      m.okStreak=0;
+    }
+  }else{
+    if(perfect){
+      m.errStreak=0;
+    }else{
+      m.errStreak=(m.errStreak|0)+1;
+      if(m.errStreak>=2){
+        m.active=true;
+        m.okStreak=0;
+      }
+    }
+  }
+  MISTAKES[w.id]=m;
+  lsSet(K_MISTAKES,MISTAKES);
+  if(FB&&FB.db&&ME&&ME.uid){
+    FB.db.ref('en_vocab/users/'+ME.uid+'/mistakes').set(MISTAKES).catch(()=>{});
+  }
+}
 function wpCardHTML(w,i){
   const st=wpSt(w),id=esc(w.id),d=wpDueIn(w);
   const lad=WP_LBL.map((n,k)=>`<i class="${k===3?'d30 ':''}${st>k?'on':st===k?'next':''}">${n}</i>`).join('');
@@ -1004,6 +1163,7 @@ function wpCardHTML(w,i){
       <div class="wdbot">
         ${w.note?`<div class="wdex">${esc(w.note)}</div>`:'<span></span>'}
         <div class="wdchips">
+          ${isMistakeWord(w)?`<span class="wdchip err">${WI.warn} ${getMistakeInfo(w.id).okStreak|0}/3</span>`:''}
           <span class="wdchip ${d===Infinity?'done':d<=0?'due':''}">${d===Infinity?"✓ Tayyor":d<=0?'Bugun':d+' kundan keyin'}</span>
         </div>
       </div>
@@ -1015,6 +1175,7 @@ function getFilteredWords(){
   let list=getAllWords();
   if(FILTER==='due')list=list.filter(wpDue);
   else if(FILTER==='done')list=list.filter(w=>wpSt(w)>=4);
+  else if(FILTER==='mistakes')list=list.filter(isMistakeWord);
   if(QUERY){
     const q=QUERY.toLowerCase();
     list=list.filter(w=>(w.en||'').toLowerCase().includes(q)||(w.uz||'').toLowerCase().includes(q)||(w.pos||'').toLowerCase().includes(q));
@@ -1022,12 +1183,39 @@ function getFilteredWords(){
   return list;
 }
 
+let _vocabAnimatedOnce=false,_listRenderTok=0;
+function paintWordList(list,totalCount){
+  const listEl=$('#wdList');if(!listEl)return;
+  const tok=++_listRenderTok;
+  if(!totalCount){
+    listEl.innerHTML='<div class="spempty">Hali so\'z yo\'q. <b>+</b> tugmasini bosib birinchi inglizcha so\'zingizni qo\'shing!</div>';
+    return;
+  }
+  if(!list.length){
+    listEl.innerHTML='<div class="spempty">Qidiruv yoki filtr bo\'yicha so\'z topilmadi.</div>';
+    return;
+  }
+  const FIRST_BATCH=40,CHUNK=40;
+  listEl.innerHTML=list.slice(0,FIRST_BATCH).map((w,i)=>wpCardHTML(w,i)).join('');
+  if(list.length<=FIRST_BATCH)return;
+  let idx=FIRST_BATCH;
+  const pump=()=>{
+    if(tok!==_listRenderTok)return;
+    const el=$('#wdList');if(!el)return;
+    el.insertAdjacentHTML('beforeend',list.slice(idx,idx+CHUNK).map((w,i)=>wpCardHTML(w,idx+i)).join(''));
+    idx+=CHUNK;
+    if(idx<list.length)requestAnimationFrame(pump);
+  };
+  requestAnimationFrame(pump);
+}
 function renderVocab(keepSearchFocus=false){
   const root=$('#s-vocab');
   const all=getAllWords();
   const dueN=all.filter(wpDue).length;
   const doneN=all.filter(w=>wpSt(w)>=4).length;
+  const mistakesN=all.filter(isMistakeWord).length;
   wpDay=wpToday();
+  const boltN=syncBoltDay();
   const list=getFilteredWords();
   const isAdm=isAdminUser();
 
@@ -1046,7 +1234,7 @@ function renderVocab(keepSearchFocus=false){
       <div class="wdbar">
         ${all.length?`<button type="button" class="btn-go-main press ${dueN?'':'nodue'}" data-act="wpstart" title="Mashq (ezib tursangiz — darhol mashq)">${WI.play} <span>Mashq${dueN?' ('+dueN+')':''}</span></button>`:''}
         ${all.length?`<button type="button" class="btn-sel-main press ${SELECT_MODE?'on':''}" data-act="togglesel" aria-label="So'zlarni belgilash" title="So'zlarni belgilash">${WI.sel}</button>`:''}
-        ${all.length?`<button type="button" class="btn-bolt-main press" data-act="rand8" aria-label="Tasodifiy 8 ta mashq" title="Tasodifiy 8 ta (ezib tursangiz — darhol mashq)">${WI.bolt}</button>`:''}
+        ${all.length?`<button type="button" class="btn-bolt-main press" data-act="rand8" aria-label="Tasodifiy 8 ta mashq" title="Tasodifiy 8 ta (ezib tursangiz — darhol mashq)">${WI.bolt}${boltN?`<span class="bolt-badge">${boltN}</span>`:''}</button>`:''}
         <button type="button" class="btn-add-main press" data-act="wnew" aria-label="Yangi so'z qo'shish" title="Yangi so'z qo'shish">${WI.plus}</button>
       </div>
       ${SELECT_MODE?`<div class="selbar">
@@ -1067,14 +1255,22 @@ function renderVocab(keepSearchFocus=false){
           <button type="button" class="wdfchip ${FILTER==='all'?'on':''}" data-flt="all">Barchasi (${all.length})</button>
           <button type="button" class="wdfchip ${FILTER==='due'?'on':''}" data-flt="due">Bugun (${dueN})</button>
           <button type="button" class="wdfchip ${FILTER==='done'?'on':''}" data-flt="done">Tayyor (${doneN})</button>
+          <button type="button" class="wdfchip mistake ${FILTER==='mistakes'?'on':''}" data-flt="mistakes">${WI.warn} <span>Xatolarim (${mistakesN})</span></button>
+        </div>
+      </div>`:''}
+      ${FILTER==='mistakes'&&mistakesN?`<div class="mistake-bar">
+        <div class="mistake-info">${WI.warn}<span>Ikkala qismni 3 marta ketma-ket to'g'ri bajarsangiz ro'yxatdan chiqadi</span></div>
+        <div class="mistake-acts">
+          <button type="button" class="btn-mistake-go press" data-act="startmistakes" title="Xatolarni mashq qilish (ezib tursangiz — darhol mashq)">${WI.play} <span>Mashq (${mistakesN})</span></button>
+          <button type="button" class="btn-mistake-bolt press" data-act="mistakesbolt" aria-label="Xatolarim chaqmoq mashqi" title="Xatolarim chaqmoq (ezib tursangiz — darhol mashq)">${WI.bolt}</button>
         </div>
       </div>`:''}
       <div class="wdnote" id="wdNote"></div>
-      <div id="wdList">
-        ${all.length?(list.length?list.map((w,i)=>wpCardHTML(w,i)).join(''):'<div class="spempty">Qidiruv yoki filtr bo\'yicha so\'z topilmadi.</div>'):'<div class="spempty">Hali so\'z yo\'q. <b>+</b> tugmasini bosib birinchi inglizcha so\'zingizni qo\'shing!</div>'}
-      </div>
+      <div id="wdList" class="${_vocabAnimatedOnce?'no-anim':''}"></div>
     </div>
   </div>`;
+  _vocabAnimatedOnce=true;
+  paintWordList(list,all.length);
 
   const sInp=$('#wdSearch');
   if(sInp){
@@ -1093,8 +1289,8 @@ function renderVocab(keepSearchFocus=false){
 
 function updateListOnly(){
   const listEl=$('#wdList');if(!listEl)return;
-  const list=getFilteredWords();
-  listEl.innerHTML=getAllWords().length?(list.length?list.map((w,i)=>wpCardHTML(w,i)).join(''):'<div class="spempty">Qidiruv yoki filtr bo\'yicha so\'z topilmadi.</div>'):'<div class="spempty">Hali so\'z yo\'q.</div>';
+  listEl.classList.add('no-anim');
+  paintWordList(getFilteredWords(),getAllWords().length);
 }
 
 function wpRepaint(){
@@ -1458,6 +1654,8 @@ document.addEventListener('click',e=>{
   else if(act==='wpstart'){if(wpLongFired){wpLongFired=false;return}wpOpen()}
   else if(act==='togglesel'){SELECT_MODE=!SELECT_MODE;if(!SELECT_MODE)SELECTED_IDS.clear();snd.pop();wpRepaint()}
   else if(act==='rand8'){if(randLongFired){randLongFired=false;return}if(startRandom8(false))snd.pop()}
+  else if(act==='startmistakes'){if(mistakeLongFired){mistakeLongFired=false;return}if(startMistakesPractice(false))snd.pop()}
+  else if(act==='mistakesbolt'){if(mistakeBoltLongFired){mistakeBoltLongFired=false;return}if(startMistakesBolt(false))snd.pop()}
   else if(act==='cancelsel'){SELECT_MODE=false;SELECTED_IDS.clear();snd.close();wpRepaint()}
   else if(act==='startsel'){
     const chosen=getAllWords().filter(w=>SELECTED_IDS.has(w.id)).slice(0,MAX_CUSTOM_SEL);
@@ -1530,6 +1728,14 @@ function saveBoltShown(words,now=Date.now()){
     FB.db.ref('en_vocab/users/'+ME.uid+'/bolt24h').set(BOLT_HIST).catch(()=>{});
   }
 }
+function incrementBoltCount(){
+  syncBoltDay();
+  BOLT_DAILY.count=Math.max(0,BOLT_DAILY.count|0)+1;
+  lsSet(K_BOLT_COUNT,BOLT_DAILY);
+  if(FB&&FB.db&&ME&&ME.uid){
+    FB.db.ref('en_vocab/users/'+ME.uid+'/boltDaily').set(BOLT_DAILY).catch(()=>{});
+  }
+}
 function formatBoltWait(ms){
   const m=Math.max(1,Math.ceil(ms/60000));
   const h=Math.floor(m/60),rem=m%60;
@@ -1537,7 +1743,46 @@ function formatBoltWait(ms){
   if(h)return `${h} soatdan`;
   return `${rem} daqiqadan`;
 }
-let randTimer=null,randLongFired=false,wpHoldTimer=null,wpLongFired=false;
+let randTimer=null,randLongFired=false,wpHoldTimer=null,wpLongFired=false,mistakeHoldTimer=null,mistakeLongFired=false,mistakeBoltTimer=null,mistakeBoltLongFired=false;
+function startMistakesPractice(skipLearn){
+  const list=getAllWords().filter(isMistakeWord);
+  if(!list.length){toast("Xatolarim bo'limida so'z yo'q.");snd.err();return false}
+  const now=Date.now();
+  pruneMistake24h(now);
+  const avail=list.filter(w=>isMistake24hAvail(w,now));
+  if(!avail.length){
+    const earliest=Math.min(...list.map(w=>Number(MISTAKES_24H[w.id])).filter(Number.isFinite));
+    const waitMs=Number.isFinite(earliest)?Math.max(0,(earliest+BOLT_TTL)-now):BOLT_TTL;
+    const msg=`Xatolarim bo'limidagi so'zlar oxirgi 24 soat ichida mashq qilingan (${formatBoltWait(waitMs)} keyin ochiladi). Takrorlash uchun ⚡ tugmasini bosing.`;
+    const n=$('#wdNote');if(n)n.textContent=msg;
+    toast(msg);snd.err();return false;
+  }
+  SELECT_MODE=false;SELECTED_IDS.clear();
+  if(wpOpen(avail,{custom:true,mistakes:true,skipLearn:Boolean(skipLearn)})){
+    saveMistake24hShown(avail,now);
+    return true;
+  }
+  return false;
+}
+function startMistakesBolt(skipLearn){
+  const list=getAllWords().filter(isMistakeWord);
+  if(!list.length){toast("Xatolarim bo'limida so'z yo'q.");snd.err();return false}
+  const now=Date.now();
+  pruneMistake24h(now);
+  const avail=list.filter(w=>isMistake24hAvail(w,now));
+  let chosen;
+  if(avail.length){
+    chosen=wpShuf(avail).slice(0,MAX_CUSTOM_SEL);
+  }else{
+    chosen=wpShuf(list).sort((a,b)=>(Number(MISTAKES_24H[a.id])||0)-(Number(MISTAKES_24H[b.id])||0)).slice(0,MAX_CUSTOM_SEL);
+  }
+  SELECT_MODE=false;SELECTED_IDS.clear();
+  if(wpOpen(chosen,{custom:true,mistakes:true,skipLearn:Boolean(skipLearn)})){
+    saveMistake24hShown(chosen,now);
+    return true;
+  }
+  return false;
+}
 function startRandom8(skipLearn){
   const all=getAllWords();
   if(!all.length)return false;
@@ -1559,7 +1804,7 @@ function startRandom8(skipLearn){
   }
   const chosen=wpShuf(avail).slice(0,MAX_CUSTOM_SEL);
   SELECT_MODE=false;SELECTED_IDS.clear();
-  if(wpOpen(chosen,{custom:true,skipLearn:Boolean(skipLearn)})){
+  if(wpOpen(chosen,{custom:true,skipLearn:Boolean(skipLearn),bolt:true})){
     saveBoltShown(chosen,now);
     return true;
   }
@@ -1600,6 +1845,40 @@ function startRandom8(skipLearn){
   root.addEventListener('pointercancel',clearWpHold);
   root.addEventListener('pointerleave',e=>{if(e.target.closest&&e.target.closest('[data-act="wpstart"]'))clearWpHold()},true);
   root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act="wpstart"]'))e.preventDefault()});
+
+  const clearMistakeHold=()=>{clearTimeout(mistakeHoldTimer);mistakeHoldTimer=null;const b=root.querySelector('.btn-mistake-go');if(b)b.classList.remove('hold')};
+  root.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('[data-act="startmistakes"]');
+    if(!b||e.button)return;
+    mistakeLongFired=false;b.classList.add('hold');
+    clearTimeout(mistakeHoldTimer);
+    mistakeHoldTimer=setTimeout(()=>{
+      mistakeLongFired=true;clearMistakeHold();
+      if(navigator.vibrate)try{navigator.vibrate(20)}catch(_){}
+      if(startMistakesPractice(true))snd.ok();
+    },480);
+  });
+  root.addEventListener('pointerup',clearMistakeHold);
+  root.addEventListener('pointercancel',clearMistakeHold);
+  root.addEventListener('pointerleave',e=>{if(e.target.closest&&e.target.closest('[data-act="startmistakes"]'))clearMistakeHold()},true);
+  root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act="startmistakes"]'))e.preventDefault()});
+
+  const clearMistakeBolt=()=>{clearTimeout(mistakeBoltTimer);mistakeBoltTimer=null;const b=root.querySelector('.btn-mistake-bolt');if(b)b.classList.remove('hold')};
+  root.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('[data-act="mistakesbolt"]');
+    if(!b||e.button)return;
+    mistakeBoltLongFired=false;b.classList.add('hold');
+    clearTimeout(mistakeBoltTimer);
+    mistakeBoltTimer=setTimeout(()=>{
+      mistakeBoltLongFired=true;clearMistakeBolt();
+      if(navigator.vibrate)try{navigator.vibrate(20)}catch(_){}
+      if(startMistakesBolt(true))snd.ok();
+    },480);
+  });
+  root.addEventListener('pointerup',clearMistakeBolt);
+  root.addEventListener('pointercancel',clearMistakeBolt);
+  root.addEventListener('pointerleave',e=>{if(e.target.closest&&e.target.closest('[data-act="mistakesbolt"]'))clearMistakeBolt()},true);
+  root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act="mistakesbolt"]'))e.preventDefault()});
 })();
 function wpOpen(customList,opts={}){
   const list=Array.isArray(customList)&&customList.length?customList:getAllWords().filter(wpDue);
@@ -1609,7 +1888,7 @@ function wpOpen(customList,opts={}){
     if(n)n.textContent=rest.length?"Bugun mashq yo'q (keyingisi "+Math.min(...rest)+" kundan keyin). Qo'shimcha mashq uchun belgilash yoki ⚡ tugmasini bosing.":"Hamma so'zlar o'zlashtirilgan! Qo'shimcha mashq uchun belgilash yoki ⚡ tugmasini bosing.";
     snd.err();return false;
   }
-  WP={list:wpShuf(list),phase:opts.skipLearn?'construct':'learn',i:0,res:{},cur:null,custom:Boolean(opts.custom)};
+  WP={list:wpShuf(list),phase:opts.skipLearn?'construct':'learn',i:0,res:{},cur:null,custom:Boolean(opts.custom),bolt:Boolean(opts.bolt),mistakes:Boolean(opts.mistakes)};
   list.forEach(w=>WP.res[w.id]={c:{n:0,ok:null},w:{n:0,ok:null},pass:false});
   wpLock=false;showScreen('s-wp');wpRender();return true;
 }
@@ -1666,7 +1945,7 @@ function wpRender(){
     head=wpHead('Natijalar',pass+' / '+n);
     const row=(lbl,x)=>`<div class="wprx"><div>${lbl}${x.ok===false?`<small>O'tkazildi</small>`:x.n>1?`<small>${x.n}-urinish</small>`:''}</div><span class="wpbd ${x.ok?'':'bad'}">${x.ok?WI.ok:WI.no}</span></div>`;
     main=`<div class="wpsum">${pass===n?"Ajoyib! Hamma so'z to'g'ri bajarildi":pass+" ta so'z to'liq bajarildi"}</div>`+rs.map((x,i)=>`<div class="wprc" style="--i:${Math.min(i,10)}"><div class="wprh" data-wp="tgl"><span class="wpchev">${WI.chev}</span><b>${esc(x.w.en)}</b><span class="wpbd ${x.r.pass?'':'bad'}">${x.r.pass?WI.ok:WI.no}</span></div>
-      <div class="wprdet"><div class="wprt">${esc(x.w.uz||'')}</div><div class="wprn">${x.r.pass?'Keyingi mashq: '+wpNextTxt(x.w):"Bu so'z keyingi mashqda yana chiqadi"}</div>${row("SO'Z TERISH",x.r.c)}${row("SO'Z YOZISH",x.r.w)}</div></div>`).join('');
+      <div class="wprdet"><div class="wprt">${esc(x.w.uz||'')}</div><div class="wprn">${WP.mistakes?(isMistakeWord(x.w)?`Xatolarim: ${getMistakeInfo(x.w.id).okStreak|0} / 3 ketma-ket to'g'ri`:"✓ Xatolarim bo'limidan chiqdi!"):(x.r.pass?'Keyingi mashq: '+wpNextTxt(x.w):"Bu so'z keyingi mashqda yana chiqadi")}</div>${row("SO'Z TERISH",x.r.c)}${row("SO'Z YOZISH",x.r.w)}</div></div>`).join('');
     foot=`<button type="button" class="wpbig" data-wp="exit">Lug'atga qaytish</button>`;
   }
   root.innerHTML=`${head}<div class="wpmain" id="wpMain">${main}</div>${foot?`<div class="wpfoot">${foot}</div>`:''}`;
@@ -1756,8 +2035,13 @@ function wpWriteCheck(){
 function wpWriteDone(w){
   if(!WP||WP.phase!=='write')return;
   const r=WP.res[w.id];
+  recordWordAttempt(w,r);
   if(r.c.ok&&r.w.ok){r.pass=true;wpAdvanceStage(w)}
-  WP.i++;if(WP.i>=WP.list.length)WP.phase='result';
+  WP.i++;
+  if(WP.i>=WP.list.length){
+    WP.phase='result';
+    if(WP.bolt)incrementBoltCount();
+  }
   wpRender();
 }
 function wpAdvanceStage(w){
