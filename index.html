@@ -739,6 +739,7 @@ input,textarea,select{font-family:inherit}
   <section class="screen" id="s-grammar"></section>
   <section class="screen" id="s-gr-stages"></section>
 <section class="screen" id="s-gr-lesson"></section>
+<section class="screen" id="s-gr-daily"></section>
   <section class="screen" id="s-wp"></section>
   <section class="screen" id="s-gp"></section>
 </div>
@@ -2498,19 +2499,25 @@ const K_GRAM_BOLT_COUNT='en_vocab_gram_bolt_v1';
 const K_GRAM_CUSTOM='en_vocab_gram_custom_v1';
 const K_GRAM_DAILY_PLAN='en_vocab_gram_daily_plan_v1';
 const K_GRAM_CYCLE_SEEN='en_vocab_gram_cycle_seen_v1';
+const K_GRAM_CYCLE_DONE='en_vocab_gram_cycle_done_v1';
 const GRAM_DAILY_TARGET=3;
 let GRAM_PROG=lsGet(K_GRAM_PROG,{});
 let GRAM_DAILY_PLAN=lsGet(K_GRAM_DAILY_PLAN,null);
 if(!GRAM_DAILY_PLAN||typeof GRAM_DAILY_PLAN!=='object'||Array.isArray(GRAM_DAILY_PLAN))GRAM_DAILY_PLAN={day:'',topicIds:[],doneIds:[]};
 let GRAM_CYCLE_SEEN=lsGet(K_GRAM_CYCLE_SEEN,{});
 if(!GRAM_CYCLE_SEEN||typeof GRAM_CYCLE_SEEN!=='object'||Array.isArray(GRAM_CYCLE_SEEN))GRAM_CYCLE_SEEN={};
+let GRAM_CYCLE_DONE=lsGet(K_GRAM_CYCLE_DONE,{});
+if(!GRAM_CYCLE_DONE||typeof GRAM_CYCLE_DONE!=='object'||Array.isArray(GRAM_CYCLE_DONE))GRAM_CYCLE_DONE={};
+let GRAM_STAGES_FROM='s-grammar';
 
 function saveGramDailyState(){
   lsSet(K_GRAM_DAILY_PLAN,GRAM_DAILY_PLAN);
   lsSet(K_GRAM_CYCLE_SEEN,GRAM_CYCLE_SEEN);
+  lsSet(K_GRAM_CYCLE_DONE,GRAM_CYCLE_DONE);
   if(FB&&FB.db&&ME&&ME.uid){
     FB.db.ref('en_vocab/users/'+ME.uid+'/gramDailyPlan').set(GRAM_DAILY_PLAN).catch(()=>{});
     FB.db.ref('en_vocab/users/'+ME.uid+'/gramCycleSeen').set(GRAM_CYCLE_SEEN).catch(()=>{});
+    FB.db.ref('en_vocab/users/'+ME.uid+'/gramCycleDone').set(GRAM_CYCLE_DONE).catch(()=>{});
   }
 }
 
@@ -2519,40 +2526,51 @@ function ensureGramDailyPlan(){
   const allTopics=getAllGrammarTopics();
   if(!allTopics.length)return GRAM_DAILY_PLAN;
   const validSet=new Set(allTopics.map(t=>String(t.id)));
-  const count=Math.min(GRAM_DAILY_TARGET,allTopics.length);
-  if(GRAM_DAILY_PLAN&&GRAM_DAILY_PLAN.day===today&&Array.isArray(GRAM_DAILY_PLAN.topicIds)){
-    const validIds=GRAM_DAILY_PLAN.topicIds.map(String).filter(id=>validSet.has(id));
-    if(validIds.length===count){
-      GRAM_DAILY_PLAN.topicIds=validIds;
-      GRAM_DAILY_PLAN.doneIds=(Array.isArray(GRAM_DAILY_PLAN.doneIds)?GRAM_DAILY_PLAN.doneIds:[]).map(String).filter(id=>validIds.includes(id));
-      return GRAM_DAILY_PLAN;
-    }
-  }
-  // Eski o'chirilgan mavzularni seen ro'yxatidan tozalash
-  Object.keys(GRAM_CYCLE_SEEN).forEach(k=>{if(!validSet.has(String(k)))delete GRAM_CYCLE_SEEN[k]});
+  const target=Math.min(GRAM_DAILY_TARGET,allTopics.length);
 
-  const chosen=[];
-  const chosenSet=new Set();
-  // Avval hali chiqmagan barcha mavzulardan olish
-  let avail=wpShuf(allTopics.filter(t=>!GRAM_CYCLE_SEEN[String(t.id)]));
-  for(const t of avail){
-    if(chosen.length>=count)break;
-    const id=String(t.id);
-    chosen.push(id);chosenSet.add(id);
-    GRAM_CYCLE_SEEN[id]=1;
+  // O'chirilgan mavzularni tozalash
+  Object.keys(GRAM_CYCLE_SEEN).forEach(k=>{if(!validSet.has(String(k)))delete GRAM_CYCLE_SEEN[k]});
+  Object.keys(GRAM_CYCLE_DONE).forEach(k=>{if(!validSet.has(String(k)))delete GRAM_CYCLE_DONE[k]});
+
+  const prevIds=(Array.isArray(GRAM_DAILY_PLAN.topicIds)?GRAM_DAILY_PLAN.topicIds:[]).map(String).filter(id=>validSet.has(id));
+  const prevDoneSet=new Set((Array.isArray(GRAM_DAILY_PLAN.doneIds)?GRAM_DAILY_PLAN.doneIds:[]).map(String).filter(id=>prevIds.includes(id)));
+
+  // Shu kun davomida reja mavjud va to'liq bo'lsa — o'zgarishsiz qaytarish
+  if(GRAM_DAILY_PLAN.day===today&&prevIds.length===target){
+    GRAM_DAILY_PLAN.topicIds=prevIds;
+    GRAM_DAILY_PLAN.doneIds=prevIds.filter(id=>prevDoneSet.has(id));
+    return GRAM_DAILY_PLAN;
   }
-  // Agar qolgan unseen mavzular 3 tadan kam bo'lsa, tsiklni yangilab qolgan joyni to'ldirish
-  if(chosen.length<count){
-    Object.keys(GRAM_CYCLE_SEEN).forEach(k=>delete GRAM_CYCLE_SEEN[k]);
-    chosen.forEach(id=>{GRAM_CYCLE_SEEN[id]=1});
-    const refill=wpShuf(allTopics.filter(t=>!chosenSet.has(String(t.id))));
-    for(const t of refill){
-      if(chosen.length>=count)break;
+
+  // Kun almashgan bo'lsa: oldingi kundan qolgan bajarilmagan mavzularni saqlab qolamiz
+  const leftover=GRAM_DAILY_PLAN.day!==today
+    ? prevIds.filter(id=>!prevDoneSet.has(id)).slice(0,target)
+    : prevIds.slice(0,target);
+
+  const chosen=[...leftover];
+  const chosenSet=new Set(chosen);
+  chosen.forEach(id=>{GRAM_CYCLE_SEEN[id]=1});
+
+  // 3 taga yetmagan joyni hali chiqmagan random mavzular bilan to'ldiramiz
+  const fillRandom=()=>{
+    const avail=wpShuf(allTopics.filter(t=>!chosenSet.has(String(t.id))&&!GRAM_CYCLE_SEEN[String(t.id)]));
+    for(const t of avail){
+      if(chosen.length>=target)break;
       const id=String(t.id);
       chosen.push(id);chosenSet.add(id);
       GRAM_CYCLE_SEEN[id]=1;
     }
+  };
+  fillRandom();
+
+  // Agar yangi mavzular 3 taga yetmasa — tsiklni yangilab, qolgan joyni to'ldiramiz
+  if(chosen.length<target){
+    GRAM_CYCLE_SEEN={};
+    GRAM_CYCLE_DONE={};
+    chosen.forEach(id=>{GRAM_CYCLE_SEEN[id]=1});
+    fillRandom();
   }
+
   GRAM_DAILY_PLAN={day:today,topicIds:chosen,doneIds:[]};
   saveGramDailyState();
   return GRAM_DAILY_PLAN;
@@ -2562,40 +2580,72 @@ function getGramDailyStatus(){
   const plan=ensureGramDailyPlan();
   const doneSet=new Set((plan.doneIds||[]).map(String));
   const pending=plan.topicIds.filter(id=>!doneSet.has(String(id)));
-  return{plan,doneSet,pending,remaining:pending.length,total:plan.topicIds.length};
+  return{plan,doneSet,pending,remaining:pending.length,doneCount:plan.topicIds.length-pending.length,total:plan.topicIds.length};
 }
 
 function markGramDailyDone(topicId){
   const id=String(topicId);
+  const allTopics=getAllGrammarTopics();
   const plan=ensureGramDailyPlan();
-  if(!plan.topicIds.map(String).includes(id))return;
-  if(!Array.isArray(plan.doneIds))plan.doneIds=[];
-  if(!plan.doneIds.map(String).includes(id)){
-    plan.doneIds.push(id);
-    saveGramDailyState();
+  let changed=false;
+
+  if(plan.topicIds.map(String).includes(id)){
+    if(!Array.isArray(plan.doneIds))plan.doneIds=[];
+    if(!plan.doneIds.map(String).includes(id)){
+      plan.doneIds.push(id);
+      changed=true;
+    }
   }
+  if(!GRAM_CYCLE_DONE[id]){
+    GRAM_CYCLE_DONE[id]=1;
+    changed=true;
+  }
+  // Hamma mavzu shu random tsiklda bajarilib bo'lsa — galochkalar o'chadi va yangi tsikl boshlanadi!
+  if(allTopics.length&&allTopics.every(t=>Boolean(GRAM_CYCLE_DONE[String(t.id)]))){
+    GRAM_CYCLE_DONE={};
+    GRAM_CYCLE_SEEN={};
+    changed=true;
+    if(typeof toast==='function')toast("Barcha mavzular randomda tugadi! Yangi tsikl boshlandi 🎉");
+  }
+  if(changed)saveGramDailyState();
+}
+
+function renderGramDaily(){
+  const root=$('#s-gr-daily');if(!root)return;
+  const allTopics=getAllGrammarTopics();
+  const daily=getGramDailyStatus();
+  const cycleDoneCount=allTopics.filter(t=>Boolean(GRAM_CYCLE_DONE[String(t.id)])).length;
+  const topics=daily.plan.topicIds.map(id=>allTopics.find(t=>String(t.id)===String(id))).filter(Boolean);
+  root.innerHTML=`<div class="lcard">
+    <button type="button" class="home-back-btn press" data-grd="back" aria-label="Orqaga">${WI.left}</button>
+    <h1 class="lvtitle">Bugungi mashqlar</h1>
+    <p class="lvsub">${daily.doneCount}/${daily.total} bajarildi · Random tsikl: ${cycleDoneCount}/${allTopics.length}</p>
+    <div class="gr-list" style="margin-top:14px">
+      ${topics.map((t,idx)=>{
+        const isDone=daily.doneSet.has(String(t.id));
+        const realIdx=allTopics.findIndex(x=>String(x.id)===String(t.id));
+        const dispNum=realIdx>=0?realIdx+1:idx+1;
+        return `<div class="gr-card ${isDone?'all-done':''}" data-grd="stages" data-id="${esc(String(t.id))}" role="button" tabindex="0">
+          <div class="gr-top">
+            <div class="gr-num">${isDone?`<span class="ico">${WI.ok}</span>`:dispNum}</div>
+            <div class="gr-info">
+              <h2 class="gr-title">${esc(t.title)}</h2>
+              <div class="gr-sub">${esc(t.sub)}</div>
+            </div>
+            <button type="button" class="gr-lesson-btn press" data-grd="lesson" data-id="${esc(String(t.id))}"><span class="ico">${WI.book}</span><span>Darslik</span></button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
 }
 
 function startGramDailyPractice(){
   const allTopics=getAllGrammarTopics();
   if(!allTopics.length){toast("Mavzular topilmadi.");snd.err();return}
-  const st=getGramDailyStatus();
-  if(!st.pending.length){
-    // Bugungi 3 ta tugagan bo'lsa ham, yangi tsikl bo'yicha 3 ta ro'yxatni ko'rsatish
-    toast("Bugungi 3 ta tasodifiy mashq bajarildi! 🎉");
-    const names=st.plan.topicIds.map((id,i)=>{
-      const t=allTopics.find(x=>String(x.id)===String(id));
-      return t?`<div class="gr-st-row done" data-gram-pick="${esc(String(id))}" style="margin-bottom:8px;cursor:pointer"><div class="gr-st-left"><div class="gr-st-num"><span class="ico">${WI.ok}</span></div><div><div class="gr-st-name">${esc(t.title)}</div><div class="gr-st-meta">Bugungi ${i+1}-mavzu</div></div></div><span class="gr-st-pill"><span class="ico">${WI.play}</span> Takrorlash</span></div>`:'';
-    }).join('');
-    const w=modal(`<div class="modal-head" style="margin-bottom:8px"><h3>Bugungi 3 ta mashq</h3><button type="button" class="modal-x" data-x="1" aria-label="Yopish">×</button></div><p style="margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.45">Barchasi bajarildi! Xohlagan mavzuni qayta mashq qilishingiz mumkin.</p><div>${names}</div><div class="acts" style="grid-template-columns:1fr"><button type="button" class="btn ghost press" data-x="1" style="min-height:46px;font-size:15px">Yopish</button></div>`);
-    w.querySelectorAll('[data-x="1"]').forEach(x=>x.onclick=()=>closeModal(w));
-    w.querySelectorAll('[data-gram-pick]').forEach(b=>{
-      b.onclick=()=>{closeModal(w);gpOpen(b.dataset.gramPick,4)};
-    });
-    return;
-  }
-  const nextId=st.pending[0];
-  gpOpen(nextId,4);
+  renderGramDaily();
+  showScreen('s-gr-daily');
+  window.scrollTo(0,0);
 }
 if(!GRAM_PROG||typeof GRAM_PROG!=='object'||Array.isArray(GRAM_PROG))GRAM_PROG={};
 let GRAM_DAILY=lsGet(K_GRAM_DAILY,null);
@@ -3343,13 +3393,13 @@ function renderHome(){
 function renderGrammar(){
   const root=$('#s-grammar');if(!root)return;
   const allTopics=getAllGrammarTopics();
-  const doneTopics=allTopics.filter(t=>{const p=GRAM_PROG[t.id]||{};return p[1]&&p[2]&&p[3]&&p[4]}).length;
+  const cycleDoneCount=allTopics.filter(t=>Boolean(GRAM_CYCLE_DONE[String(t.id)])).length;
   const gramBoltN=syncGramBoltDay();
   const daily=getGramDailyStatus();
   root.innerHTML=`<div class="lcard">
     <button type="button" class="home-back-btn press" data-gram="back" aria-label="Bosh sahifa">${WI.left}</button>
     <h1 class="lvtitle">Grammatika</h1>
-    <p class="lvsub">${allTopics.length} ta mavzu · ${doneTopics} ta to'liq o'tilgan · bugun mashq: ${daily.remaining} ta</p>
+    <p class="lvsub">${allTopics.length} ta mavzu · random: ${cycleDoneCount}/${allTopics.length} · bugun: ${daily.doneCount}/${daily.total}</p>
     <div class="wdbar" style="margin-bottom:16px">
       ${allTopics.length?`<button type="button" class="btn-go-main press ${daily.remaining?'':'nodue'}" data-gram="daily" title="Bugungi 3 ta tasodifiy mavzu">${WI.play} <span>Mashq${daily.remaining?' ('+daily.remaining+')':''}</span></button>`:''}
       <button type="button" class="btn-bolt-main press" data-gram="bolt" aria-label="Aralash 20 ta savol" title="Aralash 20 ta savol (ezib tursangiz — darslarni tanlash)">${WI.bolt}${gramBoltN?`<span class="bolt-badge">${gramBoltN}</span>`:''}</button>
@@ -3357,8 +3407,7 @@ function renderGrammar(){
     </div>
     <div class="gr-list">
       ${allTopics.map((t,idx)=>{
-        const p=GRAM_PROG[t.id]||{};
-        const allDone=Boolean(p[1]&&p[2]&&p[3]&&p[4]);
+        const allDone=Boolean(GRAM_CYCLE_DONE[String(t.id)]);
         const dispNum=idx+1;
         return `<div class="gr-card ${allDone?'all-done':''}" data-gram="stages" data-id="${esc(String(t.id))}" role="button" tabindex="0">
           <div class="gr-top">
@@ -3376,7 +3425,13 @@ function renderGrammar(){
 }
 
 let ACTIVE_GRAM_TOPIC_ID=null;
-function openGrammarStages(topicId){
+function openGrammarStages(topicId,fromScreen){
+  if(fromScreen)GRAM_STAGES_FROM=fromScreen;
+  else{
+    const cur=document.querySelector('.screen.active');
+    if(cur&&cur.id==='s-gr-daily')GRAM_STAGES_FROM='s-gr-daily';
+    else if(cur&&cur.id==='s-grammar')GRAM_STAGES_FROM='s-grammar';
+  }
   const allTopics=getAllGrammarTopics();
   const idx=allTopics.findIndex(x=>String(x.id)===String(topicId));
   const t=allTopics[idx];if(!t)return;
@@ -3541,7 +3596,7 @@ function openGrammarLesson(topicId,fromScreen){
   const idx=allTopics.findIndex(x=>String(x.id)===String(topicId));
   const t=allTopics[idx];if(!t)return;
   const activeEl=document.querySelector('.screen.active');
-  GRAM_LESSON_FROM=fromScreen||(activeEl&&activeEl.id==='s-gr-stages'?'s-gr-stages':'s-grammar');
+  GRAM_LESSON_FROM=fromScreen||(activeEl&&(activeEl.id==='s-gr-stages'||activeEl.id==='s-gr-daily')?activeEl.id:'s-grammar');
   ACTIVE_GRAM_TOPIC_ID=t.id;
   const root=$('#s-gr-lesson');if(!root)return;
   root.innerHTML=`<div class="lcard">
@@ -4115,11 +4170,21 @@ document.addEventListener('click',e=>{
     if(act==='back'){
       snd.tap();
       if(GRAM_LESSON_FROM==='s-gr-stages'&&ACTIVE_GRAM_TOPIC_ID!==null)openGrammarStages(ACTIVE_GRAM_TOPIC_ID);
+      else if(GRAM_LESSON_FROM==='s-gr-daily'){renderGramDaily();showScreen('s-gr-daily')}
       else{renderGrammar();showScreen('s-grammar')}
     }else if(act==='start'){
       snd.pop();
       if(grlBtn.dataset.id)openGrammarStages(grlBtn.dataset.id);
     }
+    return;
+  }
+
+  const grdBtn=e.target.closest('[data-grd]');
+  if(grdBtn&&$('#s-gr-daily')&&$('#s-gr-daily').contains(grdBtn)){
+    ctx();const act=grdBtn.dataset.grd;
+    if(act==='back'){snd.tap();if(GRAM_STAGES_FROM==='s-gr-daily'){renderGramDaily();showScreen('s-gr-daily')}else{renderGrammar();showScreen('s-grammar')}}
+    else if(act==='lesson'){e.stopPropagation();snd.pop();openGrammarLesson(grdBtn.dataset.id,'s-gr-daily')}
+    else if(act==='stages'){snd.pop();openGrammarStages(grdBtn.dataset.id,'s-gr-daily')}
     return;
   }
 
