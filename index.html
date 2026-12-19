@@ -314,7 +314,7 @@ input,textarea,select{font-family:inherit}
 .wdq-t{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#fff}
 .wdq-t svg{width:38px;height:38px;padding:9px;border-radius:50%;background:rgba(255,107,129,.2);color:#ff8fa0}
 .wdq-b{display:flex;gap:10px}
-.wdq-b button{min-width:92px;padding:11px 18px;border-radius:999px;border:0;font-size:15px;font-weight:700;color:#fff}
+.wdq-b button{min-width:86px;height:40px;padding:0 16px;border-radius:13px;border:0;font-size:14.5px;font-weight:700;color:#fff}
 .wdq-no{background:rgba(255,255,255,.14);--rim:rgba(255,255,255,.18)}
 .wdq-yes{background:linear-gradient(145deg,#ff6b81,#e0345a);--rim:rgba(255,255,255,.22)}
 
@@ -364,8 +364,11 @@ input,textarea,select{font-family:inherit}
 .wptiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 4px}
 .wptile{min-width:48px;height:52px;padding:0 14px;border-radius:14px;background:#fff;color:#2a2f5c;font-size:22px;font-weight:800;--rim:rgba(42,47,92,.14)}
 .wptile:disabled{opacity:.18;box-shadow:none!important;transform:none!important}
-.wpacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.wpmini{padding:10px 16px;border-radius:999px;background:#46509a;color:#fff;font-weight:600;font-size:14px;--rim:rgba(255,255,255,.18)}
+.wpacts{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:nowrap;margin-top:10px}
+.wpmini{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#f3f4ff;font-weight:700;font-size:14.5px;letter-spacing:-.01em;--rim:rgba(255,255,255,.14);flex:1;max-width:190px;transition:transform .12s ease,opacity .15s ease,background .15s ease}
+.wpmini:active:not(:disabled){transform:scale(.96)}
+.wpmini:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+.wpmini .ico svg{width:17px;height:17px}
 .wpmsg{min-height:24px;text-align:center;font-weight:700;font-size:16px;margin-top:6px}
 .wpmsg.s{color:#7be8a8}.wpmsg.e{color:#ffc56e}
 .spg{font:600 18px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:0;border-bottom:2.5px solid rgba(255,255,255,.55);border-radius:10px 10px 0 0;padding:12px 14px;outline:none;max-width:100%;text-align:center;transition:background .25s,border-color .25s}
@@ -419,7 +422,7 @@ input,textarea,select{font-family:inherit}
 .opt-fields.show{display:block}
 .wdmsg{min-height:20px;margin:10px 0 6px;font-size:13.5px;font-weight:600;color:var(--bad);text-align:center}
 .wdmsg.ok{color:var(--ok)}
-.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .btn{padding:12px 18px;border-radius:14px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;--rim:rgba(255,255,255,.2)}
 .btn.ghost{background:#eef0fb;color:#312e81;border:1px solid #d9dcf6;--rim:rgba(49,46,129,.12)}
 .btn.go{background:#2cc3a0;color:#fff;--rim:rgba(255,255,255,.2)}
@@ -677,17 +680,35 @@ input,textarea,select{font-family:inherit}
   .modal{width:100%;max-height:90dvh;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(40px)}
   .wdform input,.adm-box input,.modal input{font-size:16px;padding:13px 14px}
   .wdart button{padding:10px 14px;min-height:40px;font-size:14px}
-  .acts{flex-direction:column-reverse;gap:8px}
-  .acts .btn{width:100%;min-height:48px;font-size:15.5px}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .acts .btn{width:100%;min-height:46px;padding:0 14px;border-radius:14px;font-size:15px;font-weight:700}
   .wphd{padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px}
   .wpmain{padding:14px 12px 20px}
   .wptile{min-width:44px;height:48px;font-size:20px;padding:0 11px}
   .wpslot{min-width:32px;height:44px;font-size:20px}
   .wpin{font-size:19px}
-  .wpmini{min-height:42px;padding:10px 16px}
-  .wpbig{min-height:52px;font-size:17px}
+  .wpmini{min-height:44px;padding:0 16px;font-size:14.5px}
+  .wpbig{min-height:50px;font-size:16.5px;padding:13px 18px;border-radius:16px}
 }
 @media (prefers-reduced-motion:reduce){.wdrow *{transition:none!important}}
+
+.gp-word-slot{height:auto;min-height:48px;padding:10px 16px;font-size:17.5px;font-weight:700;border-radius:16px;line-height:1.2;word-break:break-word;transition:transform .12s ease}
+.gp-word-slot:active:not(:disabled){transform:scale(.95)}
+.gp-word-slot.ok{background:rgba(74,222,128,.22)!important;box-shadow:inset 0 0 0 2px #4ade80!important;color:#c9f8da!important}
+.gp-word-slot.bad{background:rgba(255,107,129,.22)!important;box-shadow:inset 0 0 0 2px #ff6b81!important;color:#ffd5db!important}
+.gp-word-tile{height:auto;min-height:50px;padding:11px 18px;font-size:17.5px;font-weight:800;border-radius:16px;line-height:1.2;transition:transform .12s ease,opacity .15s ease}
+.gp-word-tile:active:not(:disabled){transform:scale(.94)}
+.gp-ans-box{min-height:112px;padding:14px;gap:9px!important;border-radius:20px;background:rgba(255,255,255,.04);border:2px dashed rgba(255,255,255,.22);align-content:flex-start}
+.gp-ans-box.ok{border-color:rgba(74,222,128,.65)}
+.gp-ans-box.bad{border-color:rgba(255,107,129,.65)}
+#gpBank{gap:11px!important;margin-top:14px!important}
+.gp-mistake-banner{margin-bottom:12px;padding:10px 14px;border-radius:14px;background:rgba(255,107,129,.16);box-shadow:inset 0 0 0 1px rgba(255,107,129,.45);color:#ffd5db;font-size:13px;font-weight:700;text-align:center}
+.gp-listen-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.gp-no-anim{animation:none!important}
+#s-gr-lesson .gp-lesson-box{color:rgba(243,244,255,.92)}
+#s-gr-lesson .gp-lesson-box p{color:rgba(243,244,255,.94);font-size:15.5px;line-height:1.6}
+#s-gr-lesson .gp-lesson-box p b,#s-gr-lesson .gp-lesson-box p strong{color:#fff}
+@media(max-width:480px){.gp-word-tile{min-height:48px;padding:10px 16px;font-size:17px}.gp-word-slot{min-height:46px;padding:9px 14px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -696,6 +717,7 @@ input,textarea,select{font-family:inherit}
   <section class="screen" id="s-vocab"></section>
   <section class="screen" id="s-grammar"></section>
   <section class="screen" id="s-gr-stages"></section>
+<section class="screen" id="s-gr-lesson"></section>
   <section class="screen" id="s-wp"></section>
   <section class="screen" id="s-gp"></section>
 </div>
@@ -781,8 +803,43 @@ function sayStop(){
   if(sayAu){try{sayAu.onended=null;sayAu.onerror=null;sayAu.pause()}catch(_){}sayAu=null}
   if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(_){}
 }
-function sayOnline(text){
+function pickBestEnglishVoice(){
+  try{
+    const sy=window.speechSynthesis;
+    if(!sy)return null;
+    const voices=(sy.getVoices()||[]).filter(v=>/^en([-_]|$)/i.test(v.lang||''));
+    if(!voices.length)return null;
+    const score=v=>{
+      const n=(v.name||'').toLowerCase();
+      const l=(v.lang||'').toLowerCase();
+      let s=0;
+      if(/^en[-_]us/.test(l))s+=25;
+      else if(/^en[-_]gb/.test(l))s+=20;
+      if(/natural|neural|online|wavenet|aria|jenny|guy|samantha|ava|allison|serena|daniel|karen|moira|tessa/.test(n))s+=50;
+      if(/google us english|google uk english/.test(n))s+=60;
+      if(/enhanced|premium/.test(n))s+=35;
+      if(/espeak|festival|flite|compact|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|junior|kathy|organ|pipe|princess|ralph|trinoids|whisper|wobble|zarvox/.test(n))s-=100;
+      return s;
+    };
+    return voices.slice().sort((a,b)=>score(b)-score(a))[0]||null;
+  }catch(_){return null}
+}
+function sayFallbackSynth(text,rate=0.95){
   const no=sayNo;
+  const safeRate=Math.max(0.55,Math.min(1.4,Number(rate)||0.95));
+  const sy=window.speechSynthesis;
+  if(!sy){toast("Ovoz chiqmadi. Internetni tekshiring yoki Chrome brauzerida oching.");return}
+  const voice=pickBestEnglishVoice();
+  const u=new SpeechSynthesisUtterance(text);
+  if(voice){u.voice=voice;u.lang=voice.lang||'en-US'}else{u.lang='en-US'}
+  u.rate=safeRate;
+  u.pitch=1;
+  u.onerror=e=>{if(no===sayNo&&e.error!=='canceled'&&e.error!=='interrupted')toast("Ovoz chiqmadi. Internetni tekshiring.")};
+  try{sy.speak(u)}catch(_){toast("Ovozni ijro etib bo'lmadi.")}
+}
+function sayOnline(text,rate=0.95,allowSynthFallback=true){
+  const no=sayNo;
+  const safeRate=Math.max(0.55,Math.min(1.4,Number(rate)||0.95));
   try{
     if(!sayFrame){
       sayFrame=document.createElement('iframe');
@@ -793,32 +850,40 @@ function sayOnline(text){
     }
     const parts=String(text).match(/\S[\s\S]{0,179}(?=\s|$)|\S{1,180}/g)||[];
     const au=sayAu=sayFrame.contentDocument.createElement('audio');
+    au.preload='auto';
+    au.defaultPlaybackRate=safeRate;
+    au.playbackRate=safeRate;
+    const applyRate=()=>{try{au.playbackRate=safeRate}catch(_){}};
+    au.onloadedmetadata=applyRate;
+    au.onplay=applyRate;
     let i=0,failed=false;
     const fail=()=>{
       if(failed||no!==sayNo)return;
       failed=true;
-      toast("Ovoz chiqmadi. Internetni tekshiring yoki Chrome brauzerida oching.");
+      if(allowSynthFallback)sayFallbackSynth(text,safeRate);
+      else toast("Ovoz chiqmadi. Internetni tekshiring yoki Chrome brauzerida oching.");
     };
     const next=()=>{
       if(no!==sayNo||i>=parts.length)return;
-      au.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(parts[i++]);
+      au.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q='+encodeURIComponent(parts[i++]);
+      applyRate();
       const pr=au.play();
       if(pr&&pr.catch)pr.catch(fail);
     };
     au.onended=next;au.onerror=fail;next();
-  }catch(_){toast("Ovozni ijro etib bo'lmadi.")}
+  }catch(_){
+    if(allowSynthFallback)sayFallbackSynth(text,safeRate);
+    else toast("Ovozni ijro etib bo'lmadi.");
+  }
 }
-function enSpeak(text){
+function enSpeak(text,rate=0.95){
   if(!text)return;
+  const clean=String(text).replace(/['’`ʻʼ]/g,"'").replace(/\s+/g,' ').trim();
+  if(!clean)return;
   sayStop();
-  const sy=window.speechSynthesis;
-  const voices=sy?sy.getVoices():[];
-  const voice=voices.find(v=>/^en[-_](US|GB)/i.test(v.lang))||voices.find(v=>/^en([-_]|$)/i.test(v.lang));
-  if(!voice)return sayOnline(text);
-  const no=sayNo,u=new SpeechSynthesisUtterance(text);
-  u.voice=voice;u.lang=voice.lang||'en-US';u.rate=0.9;
-  u.onerror=e=>{if(no===sayNo&&e.error!=='canceled'&&e.error!=='interrupted')sayOnline(text)};
-  sy.speak(u);
+  const safeRate=Math.max(0.55,Math.min(1.4,Number(rate)||0.95));
+  // Tabiiy va toza inglizcha aksent uchun avval Google TTS (en-US), internet bo'lmasa sifatli zaxira ovoz
+  sayOnline(clean,safeRate,true);
 }
 if(window.speechSynthesis)try{speechSynthesis.getVoices()}catch(_){}
 
@@ -923,9 +988,9 @@ function closeModal(w,fast){
   setTimeout(()=>w.remove(),fast?0:320);
 }
 function ask(title,text,yes,o={}){
-  const w=modal(`<div class="modal-head"><h3>${esc(title)}</h3><button type="button" class="modal-x" id="qX" aria-label="Yopish">×</button></div>
-    <p style="margin:0 0 20px;color:var(--muted);line-height:1.5">${esc(text)}</p>
-    <div class="acts"><button type="button" class="btn ghost press" id="qNo">Yo'q</button><button type="button" class="btn ${o.red?'red':'go'} press" id="qYes">Ha</button></div>`);
+  const w=modal(`<div class="modal-head" style="margin-bottom:8px"><h3>${esc(title)}</h3><button type="button" class="modal-x" id="qX" aria-label="Yopish">×</button></div>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.45">${esc(text)}</p>
+    <div class="acts"><button type="button" class="btn ghost press" id="qNo" style="min-height:46px;font-size:15px">${esc(o.noText||"Yo'q")}</button><button type="button" class="btn ${o.red?'red':'go'} press" id="qYes" style="min-height:46px;font-size:15px">${esc(o.yesText||"Ha")}</button></div>`);
   w.querySelector('#qX').onclick=()=>closeModal(w);
   w.querySelector('#qNo').onclick=()=>closeModal(w);
   w.querySelector('#qYes').onclick=()=>{closeModal(w,true);yes()};
@@ -2410,7 +2475,107 @@ const K_GRAM_PROG='en_vocab_gram_prog_v1';
 const K_GRAM_DAILY='en_vocab_gram_daily_v1';
 const K_GRAM_BOLT_COUNT='en_vocab_gram_bolt_v1';
 const K_GRAM_CUSTOM='en_vocab_gram_custom_v1';
+const K_GRAM_DAILY_PLAN='en_vocab_gram_daily_plan_v1';
+const K_GRAM_CYCLE_SEEN='en_vocab_gram_cycle_seen_v1';
+const GRAM_DAILY_TARGET=3;
 let GRAM_PROG=lsGet(K_GRAM_PROG,{});
+let GRAM_DAILY_PLAN=lsGet(K_GRAM_DAILY_PLAN,null);
+if(!GRAM_DAILY_PLAN||typeof GRAM_DAILY_PLAN!=='object'||Array.isArray(GRAM_DAILY_PLAN))GRAM_DAILY_PLAN={day:'',topicIds:[],doneIds:[]};
+let GRAM_CYCLE_SEEN=lsGet(K_GRAM_CYCLE_SEEN,{});
+if(!GRAM_CYCLE_SEEN||typeof GRAM_CYCLE_SEEN!=='object'||Array.isArray(GRAM_CYCLE_SEEN))GRAM_CYCLE_SEEN={};
+
+function saveGramDailyState(){
+  lsSet(K_GRAM_DAILY_PLAN,GRAM_DAILY_PLAN);
+  lsSet(K_GRAM_CYCLE_SEEN,GRAM_CYCLE_SEEN);
+  if(FB&&FB.db&&ME&&ME.uid){
+    FB.db.ref('en_vocab/users/'+ME.uid+'/gramDailyPlan').set(GRAM_DAILY_PLAN).catch(()=>{});
+    FB.db.ref('en_vocab/users/'+ME.uid+'/gramCycleSeen').set(GRAM_CYCLE_SEEN).catch(()=>{});
+  }
+}
+
+function ensureGramDailyPlan(){
+  const today=wpToday();
+  const allTopics=getAllGrammarTopics();
+  if(!allTopics.length)return GRAM_DAILY_PLAN;
+  const validSet=new Set(allTopics.map(t=>String(t.id)));
+  const count=Math.min(GRAM_DAILY_TARGET,allTopics.length);
+  if(GRAM_DAILY_PLAN&&GRAM_DAILY_PLAN.day===today&&Array.isArray(GRAM_DAILY_PLAN.topicIds)){
+    const validIds=GRAM_DAILY_PLAN.topicIds.map(String).filter(id=>validSet.has(id));
+    if(validIds.length===count){
+      GRAM_DAILY_PLAN.topicIds=validIds;
+      GRAM_DAILY_PLAN.doneIds=(Array.isArray(GRAM_DAILY_PLAN.doneIds)?GRAM_DAILY_PLAN.doneIds:[]).map(String).filter(id=>validIds.includes(id));
+      return GRAM_DAILY_PLAN;
+    }
+  }
+  // Eski o'chirilgan mavzularni seen ro'yxatidan tozalash
+  Object.keys(GRAM_CYCLE_SEEN).forEach(k=>{if(!validSet.has(String(k)))delete GRAM_CYCLE_SEEN[k]});
+
+  const chosen=[];
+  const chosenSet=new Set();
+  // Avval hali chiqmagan barcha mavzulardan olish
+  let avail=wpShuf(allTopics.filter(t=>!GRAM_CYCLE_SEEN[String(t.id)]));
+  for(const t of avail){
+    if(chosen.length>=count)break;
+    const id=String(t.id);
+    chosen.push(id);chosenSet.add(id);
+    GRAM_CYCLE_SEEN[id]=1;
+  }
+  // Agar qolgan unseen mavzular 3 tadan kam bo'lsa, tsiklni yangilab qolgan joyni to'ldirish
+  if(chosen.length<count){
+    Object.keys(GRAM_CYCLE_SEEN).forEach(k=>delete GRAM_CYCLE_SEEN[k]);
+    chosen.forEach(id=>{GRAM_CYCLE_SEEN[id]=1});
+    const refill=wpShuf(allTopics.filter(t=>!chosenSet.has(String(t.id))));
+    for(const t of refill){
+      if(chosen.length>=count)break;
+      const id=String(t.id);
+      chosen.push(id);chosenSet.add(id);
+      GRAM_CYCLE_SEEN[id]=1;
+    }
+  }
+  GRAM_DAILY_PLAN={day:today,topicIds:chosen,doneIds:[]};
+  saveGramDailyState();
+  return GRAM_DAILY_PLAN;
+}
+
+function getGramDailyStatus(){
+  const plan=ensureGramDailyPlan();
+  const doneSet=new Set((plan.doneIds||[]).map(String));
+  const pending=plan.topicIds.filter(id=>!doneSet.has(String(id)));
+  return{plan,doneSet,pending,remaining:pending.length,total:plan.topicIds.length};
+}
+
+function markGramDailyDone(topicId){
+  const id=String(topicId);
+  const plan=ensureGramDailyPlan();
+  if(!plan.topicIds.map(String).includes(id))return;
+  if(!Array.isArray(plan.doneIds))plan.doneIds=[];
+  if(!plan.doneIds.map(String).includes(id)){
+    plan.doneIds.push(id);
+    saveGramDailyState();
+  }
+}
+
+function startGramDailyPractice(){
+  const allTopics=getAllGrammarTopics();
+  if(!allTopics.length){toast("Mavzular topilmadi.");snd.err();return}
+  const st=getGramDailyStatus();
+  if(!st.pending.length){
+    // Bugungi 3 ta tugagan bo'lsa ham, yangi tsikl bo'yicha 3 ta ro'yxatni ko'rsatish
+    toast("Bugungi 3 ta tasodifiy mashq bajarildi! 🎉");
+    const names=st.plan.topicIds.map((id,i)=>{
+      const t=allTopics.find(x=>String(x.id)===String(id));
+      return t?`<div class="gr-st-row done" data-gram-pick="${esc(String(id))}" style="margin-bottom:8px;cursor:pointer"><div class="gr-st-left"><div class="gr-st-num"><span class="ico">${WI.ok}</span></div><div><div class="gr-st-name">${esc(t.title)}</div><div class="gr-st-meta">Bugungi ${i+1}-mavzu</div></div></div><span class="gr-st-pill"><span class="ico">${WI.play}</span> Takrorlash</span></div>`:'';
+    }).join('');
+    const w=modal(`<div class="modal-head" style="margin-bottom:8px"><h3>Bugungi 3 ta mashq</h3><button type="button" class="modal-x" data-x="1" aria-label="Yopish">×</button></div><p style="margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.45">Barchasi bajarildi! Xohlagan mavzuni qayta mashq qilishingiz mumkin.</p><div>${names}</div><div class="acts" style="grid-template-columns:1fr"><button type="button" class="btn ghost press" data-x="1" style="min-height:46px;font-size:15px">Yopish</button></div>`);
+    w.querySelectorAll('[data-x="1"]').forEach(x=>x.onclick=()=>closeModal(w));
+    w.querySelectorAll('[data-gram-pick]').forEach(b=>{
+      b.onclick=()=>{closeModal(w);gpOpen(b.dataset.gramPick,4)};
+    });
+    return;
+  }
+  const nextId=st.pending[0];
+  gpOpen(nextId,4);
+}
 if(!GRAM_PROG||typeof GRAM_PROG!=='object'||Array.isArray(GRAM_PROG))GRAM_PROG={};
 let GRAM_DAILY=lsGet(K_GRAM_DAILY,null);
 if(!GRAM_DAILY||typeof GRAM_DAILY!=='object'||Array.isArray(GRAM_DAILY))GRAM_DAILY={day:wpToday(),count:0};
@@ -3159,11 +3324,13 @@ function renderGrammar(){
   const allTopics=getAllGrammarTopics();
   const doneTopics=allTopics.filter(t=>{const p=GRAM_PROG[t.id]||{};return p[1]&&p[2]&&p[3]&&p[4]}).length;
   const gramBoltN=syncGramBoltDay();
+  const daily=getGramDailyStatus();
   root.innerHTML=`<div class="lcard">
     <button type="button" class="home-back-btn press" data-gram="back" aria-label="Bosh sahifa">${WI.left}</button>
     <h1 class="lvtitle">Grammatika</h1>
-    <p class="lvsub">${allTopics.length} ta mavzu · ${doneTopics} ta to'liq o'tilgan</p>
+    <p class="lvsub">${allTopics.length} ta mavzu · ${doneTopics} ta to'liq o'tilgan · bugun mashq: ${daily.remaining} ta</p>
     <div class="wdbar" style="margin-bottom:16px">
+      ${allTopics.length?`<button type="button" class="btn-go-main press ${daily.remaining?'':'nodue'}" data-gram="daily" title="Bugungi 3 ta tasodifiy mavzu">${WI.play} <span>Mashq${daily.remaining?' ('+daily.remaining+')':''}</span></button>`:''}
       <button type="button" class="btn-bolt-main press" data-gram="bolt" aria-label="Aralash 20 ta savol" title="Aralash 20 ta savol (ezib tursangiz — darslarni tanlash)">${WI.bolt}${gramBoltN?`<span class="bolt-badge">${gramBoltN}</span>`:''}</button>
       <button type="button" class="btn-add-main press" data-gram="add" aria-label="AI bilan dars qo'shish" title="AI bilan yangi dars qo'shish">${WI.plus}</button>
     </div>
@@ -3347,38 +3514,275 @@ Faqat JSON obyekt qaytaring:
   setTimeout(()=>{const inp=q('#ga_title');if(inp)inp.focus()},120);
 }
 
-function openGrammarLesson(topicId){
+let GRAM_LESSON_FROM='s-grammar';
+function openGrammarLesson(topicId,fromScreen){
   const allTopics=getAllGrammarTopics();
   const idx=allTopics.findIndex(x=>String(x.id)===String(topicId));
   const t=allTopics[idx];if(!t)return;
-  const w=modal(`<div class="modal-head"><h3>${idx+1}. ${esc(t.title)}</h3><button type="button" class="modal-x" id="glX">×</button></div>
-    <div class="gp-lesson-box">
+  const activeEl=document.querySelector('.screen.active');
+  GRAM_LESSON_FROM=fromScreen||(activeEl&&activeEl.id==='s-gr-stages'?'s-gr-stages':'s-grammar');
+  ACTIVE_GRAM_TOPIC_ID=t.id;
+  const root=$('#s-gr-lesson');if(!root)return;
+  root.innerHTML=`<div class="lcard">
+    <button type="button" class="home-back-btn press" data-grl="back" aria-label="Orqaga">${WI.left}</button>
+    <h1 class="lvtitle">${idx+1}. ${esc(t.title)}</h1>
+    <p class="lvsub">${esc(t.sub||'Darslik qoidasi va misollar')}</p>
+    <div class="gp-lesson-box" style="margin-top:12px">
       <p>${t.rule}</p>
       <div class="gp-formula">${t.formula}</div>
       <div class="gp-ex-list">
         ${(t.examples||[]).map(([en,uz])=>`<div class="gp-ex-item"><b>${esc(en)}</b><span>${esc(uz)}</span></div>`).join('')}
       </div>
     </div>
-    <div class="acts" style="margin-top:16px">
-      <button type="button" class="btn ghost press" id="glClose">Yopish</button>
-      <button type="button" class="btn go press" id="glStart">Mashqni boshlash</button>
-    </div>`);
-  w.querySelector('#glX').onclick=()=>closeModal(w);
-  w.querySelector('#glClose').onclick=()=>closeModal(w);
-  w.querySelector('#glStart').onclick=()=>{
-    closeModal(w,true);
-    openGrammarStages(t.id);
+    <div class="wdbar" style="margin-top:18px">
+      <button type="button" class="btn-go-main press" data-grl="start" data-id="${esc(String(t.id))}"><span class="ico">${WI.play}</span> <span>Mashqni boshlash</span></button>
+    </div>
+  </div>`;
+  showScreen('s-gr-lesson');
+  window.scrollTo(0,0);
+}
+
+/* ============ So'z terish + Chalkashlikka qarshi tizim (index.html 5- va 7-qism tizimi) ============ */
+const GP_EQUIV_GROUPS=[
+  ["'d","would","had"],
+  ["i'd","i would","i had"],
+  ["you'd","you would","you had"],
+  ["he'd","he would","he had"],
+  ["she'd","she would","she had"],
+  ["we'd","we would","we had"],
+  ["they'd","they would","they had"],
+  ["can't","cannot","can not","cant"],
+  ["won't","will not","wont"],
+  ["don't","do not","dont"],
+  ["doesn't","does not","doesnt"],
+  ["didn't","did not","didnt"],
+  ["isn't","is not","isnt"],
+  ["aren't","are not","arent"],
+  ["wasn't","was not","wasnt"],
+  ["weren't","were not","werent"],
+  ["hasn't","has not","hasnt"],
+  ["haven't","have not","havent"],
+  ["hadn't","had not","hadnt"],
+  ["i'm","i am","im"],
+  ["you're","you are","youre"],
+  ["we're","we are"],
+  ["they're","they are","theyre"],
+  ["it's","it is","its"],
+  ["he's","he is"],
+  ["she's","she is"],
+  ["that's","that is","thats"],
+  ["there's","there is","theres"],
+  ["i'll","i will"],
+  ["you'll","you will","youll"],
+  ["he'll","he will"],
+  ["she'll","she will"],
+  ["we'll","we will"],
+  ["they'll","they will"],
+  ["i've","i have","ive"],
+  ["you've","you have","youve"],
+  ["we've","we have","weve"],
+  ["they've","they have","theyve"],
+  ["'m","am"],
+  ["'re","are"],
+  ["'ve","have"],
+  ["'ll","will"],
+  ["n't","not"]
+];
+
+const GP_CONTR_PARTS={
+  "i'd":["i","'d","would","had"],
+  "you'd":["you","'d","would","had"],
+  "he'd":["he","'d","would","had"],
+  "she'd":["she","'d","would","had"],
+  "we'd":["we","'d","would","had"],
+  "they'd":["they","'d","would","had"],
+  "can't":["can","cannot","not","n't"],
+  "cannot":["can","can't","not","n't"],
+  "won't":["will","not","n't"],
+  "don't":["do","not","n't"],
+  "doesn't":["does","not","n't"],
+  "didn't":["did","not","n't"],
+  "isn't":["is","not","n't"],
+  "aren't":["are","not","n't"],
+  "wasn't":["was","not","n't"],
+  "weren't":["were","not","n't"],
+  "hasn't":["has","not","n't"],
+  "haven't":["have","not","n't"],
+  "hadn't":["had","not","n't"],
+  "i'm":["i","am","'m"],
+  "you're":["you","are","'re"],
+  "we're":["we","are","'re"],
+  "they're":["they","are","'re"],
+  "it's":["it","is","'s"],
+  "he's":["he","is","'s"],
+  "she's":["she","is","'s"],
+  "that's":["that","is","'s"],
+  "there's":["there","is","'s"],
+  "i'll":["i","will","'ll"],
+  "you'll":["you","will","'ll"],
+  "he'll":["he","will","'ll"],
+  "she'll":["she","will","'ll"],
+  "we'll":["we","will","'ll"],
+  "they'll":["they","will","'ll"],
+  "i've":["i","have","'ve"],
+  "you've":["you","have","'ve"],
+  "we've":["we","have","'ve"],
+  "they've":["they","have","'ve"]
+};
+
+function gpNormTok(t){
+  return String(t||'')
+    .replace(/['’`ʻʼ]/g,"'")
+    .replace(/^[.,;:()"“”«»]+|[.,;:()"“”«»]+$/g,'')
+    .trim()
+    .toLowerCase();
+}
+
+function gpSplitSentence(s){
+  const clean=String(s||'').replace(/['’`ʻʼ]/g,"'").replace(/\s+/g,' ').trim();
+  if(!clean)return [];
+  const raw=clean.split(' ').filter(Boolean);
+  return raw.map(tok=>{
+    // Oxiridagi oddiy nuqtani olib tashlash ("?" va "!" qoladi — index.html qoidasi)
+    return tok.replace(/\.+$/,'').replace(/^[.,;:()"“”«»]+|[.,;:()"“”«»]+$/g,'').trim();
+  }).filter(Boolean);
+}
+
+function gpAddConflictKeys(set,tok){
+  const n=gpNormTok(tok);
+  if(!n)return;
+  set.add(n);
+  // Apostrofni olib tashlangan shakl
+  const noAp=n.replace(/'/g,'');
+  if(noAp)set.add(noAp);
+  // Qisqartma / to'liq shakl tenglik guruhlari ('d <-> would / had va h.k.)
+  for(const grp of GP_EQUIV_GROUPS){
+    if(grp.includes(n)||grp.includes(noAp)){
+      for(const g of grp){
+        set.add(g);
+        set.add(g.replace(/'/g,''));
+        g.split(' ').forEach(p=>{if(p&&p.length>1)set.add(p)});
+      }
+    }
+  }
+  if(GP_CONTR_PARTS[n]){
+    for(const p of GP_CONTR_PARTS[n]){
+      set.add(p);
+      set.add(p.replace(/'/g,''));
+    }
+  }
+  // Agar so'z "'d" bilan tugasa (masalan I'd, Ali'd), "'d", "would", "had" ni ham bloklash
+  if(n.endsWith("'d")){
+    set.add("'d");set.add("would");set.add("had");
+  }
+  if(n==="would"||n==="had"){
+    set.add("'d");
+    ["i'd","you'd","he'd","she'd","we'd","they'd"].forEach(k=>set.add(k));
+  }
+  if(n==="cannot"||n==="can't"){
+    set.add("can");set.add("not");set.add("n't");set.add("can't");set.add("cannot");
+  }
+  if(n.endsWith("n't")){
+    set.add("not");set.add("n't");
+  }
+}
+
+function gpTokensConflict(candTok,blockedSet){
+  const n=gpNormTok(candTok);
+  if(!n)return true;
+  if(blockedSet.has(n)||blockedSet.has(n.replace(/'/g,'')))return true;
+  // Nomzodning o'zi qisqartma bo'lsa, uning tarkibiy/teng shakllari blockedSet da bormi?
+  if(n.endsWith("'d")&&(blockedSet.has("'d")||blockedSet.has("would")||blockedSet.has("had")))return true;
+  if((n==="would"||n==="had")&&(blockedSet.has("'d")||blockedSet.has("would")))return true;
+  if(GP_CONTR_PARTS[n]){
+    for(const p of GP_CONTR_PARTS[n]){
+      if(blockedSet.has(p))return true;
+    }
+  }
+  for(const grp of GP_EQUIV_GROUPS){
+    if(grp.includes(n)){
+      for(const g of grp){
+        if(blockedSet.has(g))return true;
+      }
+    }
+  }
+  return false;
+}
+
+function gpPickDistractors(targetTokens,samePoolTexts,globalPoolTexts,wantCount=3){
+  // index.html dagi dlPickMcqOptions prinsipi: avval shu mavzu, keyin umumiy baza; bir xil/chalkash variantlar kirmaydi
+  const blocked=new Set();
+  targetTokens.forEach(t=>gpAddConflictKeys(blocked,t));
+
+  const collectFrom=(texts)=>{
+    const toks=[];
+    for(const s of texts){
+      gpSplitSentence(s).forEach(t=>toks.push(t));
+    }
+    return wpShuf(toks);
   };
+
+  const out=[];
+  const candidates=[...collectFrom(samePoolTexts),...collectFrom(globalPoolTexts)];
+  for(const cand of candidates){
+    if(out.length>=wantCount)break;
+    if(gpTokensConflict(cand,blocked))continue;
+    out.push(cand);
+    gpAddConflictKeys(blocked,cand);
+  }
+  return out;
+}
+
+function gpGetPoolTexts(topicId,isUz){
+  const allTopics=getAllGrammarTopics();
+  const sameTexts=[],globalTexts=[];
+  allTopics.forEach(t=>{
+    const bank=getTopicBank(t.id)||[];
+    bank.forEach(it=>{
+      const val=isUz?it.uz:it.en;
+      if(!val)return;
+      if(topicId!==null&&String(t.id)===String(topicId))sameTexts.push(val);
+      else globalTexts.push(val);
+    });
+  });
+  return {sameTexts,globalTexts};
 }
 
 let GP=null,gpLock=false;
+function gpSetupCurrent(){
+  if(!GP)return;
+  const q=GP.qs[GP.i];if(!q)return;
+  GP.checkedStatus=null;
+  const isUz=q.mode==='en2uz';
+  const targetStr=isUz?q.uz:q.en;
+  const expectedTokens=gpSplitSentence(targetStr);
+  const {sameTexts,globalTexts}=gpGetPoolTexts(q.topicId!==undefined?q.topicId:(GP.topic?GP.topic.id:null),isUz);
+  const distCount=expectedTokens.length<=3?2:(expectedTokens.length<=5?3:4);
+  const distractors=gpPickDistractors(expectedTokens,sameTexts,globalTexts,distCount);
+  const allWords=wpShuf([...expectedTokens,...distractors]);
+  GP.expectedTokens=expectedTokens;
+  GP.bankTiles=allWords.map((text,id)=>({id,text,used:false}));
+  GP.answerTiles=[];
+  if(q.mode==='listen'||q.mode==='en2uz'){
+    setTimeout(()=>{if(GP&&!GP.done&&GP.qs[GP.i]===q)enSpeak(q.en,0.92)},200);
+  }
+}
+
 function gpOpen(topicId,stage=1){
   const allTopics=getAllGrammarTopics();
   const idx=allTopics.findIndex(t=>String(t.id)===String(topicId));
   const topic=allTopics[idx];if(!topic)return;
   const qs=buildGrammarQuestions(topicId,stage);
-  GP={topic,topicNum:idx+1,stage,qs,i:0,res:qs.map(()=>({ok:null,n:0})),done:false,isBolt:false};
+  GP={
+    topic,topicNum:idx+1,stage,qs,i:0,
+    res:qs.map(()=>({ok:null,n:0})),
+    done:false,isBolt:false,
+    mistakesQueue:[],isMistakeReview:false,
+    checkedStatus:null,bankTiles:[],answerTiles:[],expectedTokens:[],
+    totalInitialSteps:qs.length,completedSteps:0
+  };
   gpLock=false;
+  gpSetupCurrent();
   showScreen('s-gp');
   gpRender();
 }
@@ -3386,8 +3790,17 @@ function gpOpen(topicId,stage=1){
 function gpOpenBolt(selectedIds=null){
   const qs=buildGrammarBoltQuestions(selectedIds);
   if(!qs.length){toast("Savollar topilmadi.");snd.err();return false}
-  GP={topic:null,stage:4,qs,i:0,res:qs.map(()=>({ok:null,n:0})),done:false,isBolt:true,selectedIds:Array.isArray(selectedIds)&&selectedIds.length?selectedIds:null};
+  GP={
+    topic:null,stage:4,qs,i:0,
+    res:qs.map(()=>({ok:null,n:0})),
+    done:false,isBolt:true,
+    selectedIds:Array.isArray(selectedIds)&&selectedIds.length?selectedIds:null,
+    mistakesQueue:[],isMistakeReview:false,
+    checkedStatus:null,bankTiles:[],answerTiles:[],expectedTokens:[],
+    totalInitialSteps:qs.length,completedSteps:0
+  };
   gpLock=false;
+  gpSetupCurrent();
   showScreen('s-gp');
   gpRender();
   return true;
@@ -3401,58 +3814,163 @@ function gpExit(){
     if(tid!==null)openGrammarStages(tid);
     else{renderGrammar();showScreen('s-grammar')}
   };
-  if(GP&&!GP.done&&GP.i>0)ask("Mashqni to'xtatish","Mashqdan chiqasizmi?",bk,{red:true});
+  if(GP&&!GP.done&&(GP.i>0||GP.isMistakeReview))ask("Mashqni to'xtatish","Mashqdan chiqasizmi?",bk,{red:true});
   else bk();
+}
+
+function gpUpdateTilesDOM(){
+  if(!GP||GP.done)return;
+  const ansBox=$('#gpAns');
+  const bankBox=$('#gpBank');
+  if(!ansBox||!bankBox){gpRender();return}
+  ansBox.className='wpans gp-ans-box'+(GP.checkedStatus==='correct'?' ok':(GP.checkedStatus==='wrong'?' bad':''));
+  ansBox.innerHTML=GP.answerTiles.map((tile,idx)=>{
+    let tileCls='';
+    if(GP.checkedStatus==='correct')tileCls='ok';
+    else if(GP.checkedStatus==='wrong'){
+      tileCls=(gpNormTok(GP.expectedTokens[idx])===gpNormTok(tile.text))?'ok':'bad';
+    }
+    return `<button type="button" class="wpslot fill gp-word-slot ${tileCls}" data-gp="ans" data-idx="${idx}" ${GP.checkedStatus!==null?'disabled':''}>${esc(tile.text)}</button>`;
+  }).join('');
+  // Bankdagi mavjud tugmalarni qayta yaratmasdan faqat disabled holatini yangilash (0 pir-pirash!)
+  GP.bankTiles.forEach(tile=>{
+    const btn=bankBox.querySelector(`[data-gp="tile"][data-id="${tile.id}"]`);
+    if(btn)btn.disabled=Boolean(tile.used||GP.checkedStatus!==null);
+  });
+  const isEmpty=GP.answerTiles.length===0;
+  const chkBtn=document.querySelector('#s-gp [data-gp="check"]');
+  if(chkBtn)chkBtn.disabled=isEmpty;
+  const undoBtn=document.querySelector('#s-gp [data-gp="undo"]');
+  if(undoBtn)undoBtn.disabled=isEmpty;
+}
+
+function gpTapBankTile(tileId){
+  if(!GP||GP.done||GP.checkedStatus!==null)return;
+  const tile=GP.bankTiles.find(t=>t.id===tileId);
+  if(!tile||tile.used)return;
+  tile.used=true;
+  GP.answerTiles.push({bankId:tile.id,text:tile.text});
+  snd.tap();
+  gpUpdateTilesDOM();
+}
+
+function gpTapAnswerTile(answerIdx){
+  if(!GP||GP.done||GP.checkedStatus!==null)return;
+  const removed=GP.answerTiles.splice(answerIdx,1)[0];
+  if(!removed)return;
+  const bankTile=GP.bankTiles.find(t=>t.id===removed.bankId);
+  if(bankTile)bankTile.used=false;
+  snd.tap();
+  gpUpdateTilesDOM();
+}
+
+function gpApplyCheckedDOM(){
+  if(!GP||GP.done)return;
+  const q=GP.qs[GP.i];
+  const targetText=q.mode==='en2uz'?q.uz:q.en;
+  gpUpdateTilesDOM();
+  const msgEl=$('#gpMsg');
+  if(msgEl){
+    if(GP.checkedStatus==='correct'){
+      msgEl.className='wpmsg s';
+      msgEl.textContent="To'g'ri! "+targetText;
+    }else{
+      msgEl.className='wpmsg e';
+      msgEl.textContent="To'g'ri javob: "+targetText;
+    }
+  }
+  const acts=$('#gpActions')||$('#s-gp .wpacts');
+  if(acts){
+    acts.innerHTML=`<button type="button" class="wpbig" data-gp="next" style="min-height:50px;padding:13px 18px;font-size:17px;margin-top:10px">Davom etish</button>`;
+  }
+  const pgBar=document.querySelector('#s-gp .wppg i');
+  if(pgBar){
+    const pg=GP.isMistakeReview?0.95:GP.completedSteps/Math.max(1,GP.totalInitialSteps||GP.qs.length);
+    pgBar.style.width=Math.round(pg*100)+'%';
+  }
 }
 
 function gpRender(){
   const root=$('#s-gp');if(!root||!GP)return;
-  const n=GP.qs.length,pg=GP.done?1:GP.i/n;
+  const total=GP.qs.length;
+  const pg=GP.done?1:(GP.isMistakeReview?0.95:GP.completedSteps/Math.max(1,GP.totalInitialSteps||total));
   const q=GP.qs[GP.i];
   const stLabel=GP.isBolt?(q&&q.topicTitle?q.topicTitle:'Aralash'):`${GP.stage}-bosqich: ${GRAM_STAGE_NAMES[GP.stage-1]}`;
   const headTitle=GP.isBolt?(GP.selectedIds?`Tanlangan darslar (${GP.selectedIds.length})`:'Aralash mashq (20)'):`${GP.topicNum}. ${GP.topic.title}`;
-  const head=`<div class="wphd"><button type="button" class="wpback" data-gp="exit" aria-label="Orqaga">${WI.left}</button><h1>${esc(headTitle)}</h1><span class="wpcnt">${GP.done?n+'/'+n:(GP.i+1)+' / '+n}</span></div><div class="wppg"><i style="width:${Math.round(pg*100)}%"></i></div>`;
+  const head=`<div class="wphd"><button type="button" class="wpback" data-gp="exit" aria-label="Orqaga">${WI.left}</button><h1>${esc(headTitle)}</h1><span class="wpcnt">${GP.done?total+'/'+total:(GP.i+1)+' / '+total}</span></div><div class="wppg"><i style="width:${Math.round(pg*100)}%"></i></div>`;
 
   if(!GP.done){
-    const q=GP.qs[GP.i];
+    const mistakeBanner=GP.isMistakeReview
+      ?`<div class="gp-mistake-banner">Xatolar ustida ishlash (${GP.i+1} / ${GP.qs.length})</div>`
+      :'';
     let promptCard='';
     if(q.mode==='uz2en'){
-      promptCard=`<div class="wpcard"><span class="gp-tag">${esc(stLabel)} · O'zbekcha → Inglizcha</span><div class="wpkind"><span class="wpflag uz"></span><span>Inglizchasini yozing</span></div><div class="gp-qtext">${esc(q.uz)}</div></div>`;
+      promptCard=`<div class="wpcard"><span class="gp-tag">${esc(stLabel)} · O'zbekcha → Inglizcha</span><div class="wpkind"><span class="wpflag uz"></span><span>Inglizcha gapni tuzing</span></div><div class="gp-qtext">${esc(q.uz)}</div></div>`;
     }else if(q.mode==='en2uz'){
-      promptCard=`<div class="wpcard"><span class="gp-tag">${esc(stLabel)} · Inglizcha → O'zbekcha</span><div class="wpkind"><span class="wpflag en"></span><span>O'zbekchaga tarjima qiling</span><button type="button" class="wdsp" style="margin-left:auto" data-gp="say" aria-label="Eshitish">${WI.spk}</button></div><div class="gp-qtext">${esc(q.en)}</div></div>`;
+      promptCard=`<div class="wpcard"><span class="gp-tag">${esc(stLabel)} · Inglizcha → O'zbekcha</span><div class="wpkind"><span class="wpflag en"></span><span>O'zbekcha tarjimasini tering</span><button type="button" class="wdsp" style="margin-left:auto" data-gp="say" aria-label="Eshitish">${WI.spk}</button></div><div class="gp-qtext">${esc(q.en)}</div></div>`;
     }else{
-      promptCard=`<div class="wpcard"><span class="gp-tag">${esc(stLabel)} · Eshitib yozing</span><div class="wplisten">
-        <div class="wpqq" aria-hidden="true"><svg viewBox="0 0 110 100" fill="none"><defs><linearGradient id="gqg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a594c9" stop-opacity=".75"/><stop offset="100%" stop-color="#6b5c8e" stop-opacity=".7"/></linearGradient><linearGradient id="gqg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e5d4ff"/><stop offset="100%" stop-color="#b99aff"/></linearGradient></defs><text x="4" y="76" font-family="Inter,sans-serif" font-size="76" font-weight="800" fill="url(#gqg1)">?</text><text x="34" y="88" font-family="Inter,sans-serif" font-size="94" font-weight="800" fill="url(#gqg2)">?</text></svg></div>
-        <button type="button" class="wpsay-blue" data-gp="say" aria-label="Eshitish" title="Yana eshitish">${WI.spk}</button>
+      promptCard=`<div class="wpcard"><span class="gp-tag">${esc(stLabel)} · Eshitib gap tuzish</span><div class="wplisten" style="justify-content:center">
+        <div class="gp-listen-row">
+          <button type="button" class="wpsay-blue" data-gp="say" aria-label="Tinglash" title="Tinglash">${WI.spk}</button>
+          <button type="button" class="wpsay" data-gp="sayslow" aria-label="Sekinroq tinglash" title="Sekinroq tinglash"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M5.5 18.2 L2.3 17.2 L5.2 19.6 Z" fill="currentColor"/><rect x="7.2" y="19" width="3.6" height="5.2" rx="1.8" fill="currentColor"/><rect x="17.2" y="19" width="3.6" height="5.2" rx="1.8" fill="currentColor"/><path d="M21.5 17.5 C23.2 17.5 23.8 15.8 24.5 14.8 C25.3 13.5 26.8 13.2 28.1 13.8 C29.4 14.4 29.8 16 29 17.2 C28.2 18.4 26.5 18.6 25.2 18.4 C24 18.3 23 19.2 21.5 19.2 Z" fill="currentColor"/><path d="M5 19.2 C5 12 9.2 8.2 14 8.2 C18.8 8.2 23 12 23 19.2 C18.5 20 9.5 20 5 19.2 Z" fill="currentColor"/></svg></button>
+        </div>
       </div></div>`;
     }
-    const ph=q.mode==='en2uz'?"O'zbekcha tarjimasini yozing…":"Inglizchasini yozing…";
-    const main=`${promptCard}
-      <div class="wpcard">
-        <input class="spg wpin" id="gpIn" placeholder="${ph}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
-        <div class="wpmsg" id="gpMsg"></div>
-        <div class="wpacts" style="margin-top:14px">
-          <button type="button" class="wpmini" data-gp="skip" style="flex:0 0 auto">Bilmayman</button>
-          <button type="button" class="wpbig" data-gp="check" style="flex:1;min-width:150px;padding:13px 18px;font-size:17px">Tekshirish</button>
+
+    const ansStateCls=GP.checkedStatus==='correct'?'ok':(GP.checkedStatus==='wrong'?'bad':'');
+    const answerHtml=GP.answerTiles.map((tile,idx)=>{
+      let tileCls='';
+      if(GP.checkedStatus==='correct')tileCls='ok';
+      else if(GP.checkedStatus==='wrong'){
+        tileCls=(gpNormTok(GP.expectedTokens[idx])===gpNormTok(tile.text))?'ok':'bad';
+      }
+      return `<button type="button" class="wpslot fill gp-word-slot ${tileCls}" data-gp="ans" data-idx="${idx}" ${GP.checkedStatus!==null?'disabled':''}>${esc(tile.text)}</button>`;
+    }).join('');
+
+    const bankHtml=GP.bankTiles.map(tile=>
+      `<button type="button" class="wptile gp-word-tile" data-gp="tile" data-id="${tile.id}" ${tile.used||GP.checkedStatus!==null?'disabled':''}>${esc(tile.text)}</button>`
+    ).join('');
+
+    const targetText=q.mode==='en2uz'?q.uz:q.en;
+    let msgHtml='';
+    if(GP.checkedStatus==='correct'){
+      msgHtml=`<div class="wpmsg s" id="gpMsg">To'g'ri! ${esc(targetText)}</div>`;
+    }else if(GP.checkedStatus==='wrong'){
+      msgHtml=`<div class="wpmsg e" id="gpMsg">To'g'ri javob: ${esc(targetText)}</div>`;
+    }else{
+      msgHtml=`<div class="wpmsg" id="gpMsg"></div>`;
+    }
+
+    const actionsHtml=GP.checkedStatus===null
+      ?`<div class="wpacts" style="margin:12px 0 10px">
+          <button type="button" class="wpmini" data-gp="undo" ${GP.answerTiles.length===0?'disabled':''}><span class="ico">${WI.backsp}</span> O'chirish</button>
+          <button type="button" class="wpmini" data-gp="skip">Bilmayman</button>
         </div>
+        <button type="button" class="wpbig" data-gp="check" style="min-height:50px;padding:13px 18px;font-size:17px" ${GP.answerTiles.length===0?'disabled':''}>Tekshirish</button>`
+      :`<button type="button" class="wpbig" data-gp="next" style="min-height:50px;padding:13px 18px;font-size:17px;margin-top:10px">Davom etish</button>`;
+
+    const main=`${mistakeBanner}${promptCard}
+      <div class="wpcard">
+        <div class="wpans gp-ans-box ${ansStateCls}" id="gpAns">${answerHtml}</div>
+        <div class="wptiles" id="gpBank">${bankHtml}</div>
+        ${msgHtml}
+        <div id="gpActions">${actionsHtml}</div>
       </div>`;
     root.innerHTML=`${head}<div class="wpmain" id="gpMain">${main}</div>`;
-    if(q.mode==='listen'||q.mode==='en2uz'){
-      setTimeout(()=>{if(GP&&!GP.done&&GP.qs[GP.i]===q)enSpeak(q.en)},200);
-    }
-    setTimeout(()=>{const f=$('#gpIn');if(f)f.focus()},250);
   }else{
+    const n=GP.res.length;
     const pass=GP.res.filter(r=>r.ok).length;
     const nextStage=GP.stage<4?GP.stage+1:null;
+    const summaryList=GP.initialQs||GP.qs;
     const main=`<div class="wpsum">${pass===n?"Ajoyib! Hamma savol to'g'ri bajarildi!":`${pass} / ${n} ta savol to'g'ri bajarildi`}</div>`+
-      GP.qs.map((q,i)=>{
-        const ok=GP.res[i].ok;
+      summaryList.map((item,i)=>{
+        const ok=GP.res[i]&&GP.res[i].ok;
         return `<div class="wprc" style="--i:${Math.min(i,8)}">
           <div class="wprh" style="cursor:default">
-            <b style="font-size:18px">${esc(q.en)}</b>
+            <b style="font-size:18px">${esc(item.en)}</b>
             <span class="wpbd ${ok?'':'bad'}">${ok?WI.ok:WI.no}</span>
           </div>
-          <div class="wprt" style="font-size:15px;margin-bottom:10px">${esc(q.uz)}</div>
+          <div class="wprt" style="font-size:15px;margin-bottom:10px">${esc(item.uz)}</div>
         </div>`;
       }).join('');
     const foot=`<div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -3466,49 +3984,74 @@ function gpRender(){
 }
 
 function gpCheck(){
-  if(!GP||GP.done||gpLock)return;
-  const el=$('#gpIn');if(!el||!el.value.trim())return;
-  const q=GP.qs[GP.i],r=GP.res[GP.i];r.n++;
-  const target=q.mode==='en2uz'?q.uz:q.en;
-  const ok=normGramAns(el.value)===normGramAns(target);
-  el.blur();
-  if(ok){
-    gpLock=true;r.ok=true;el.classList.remove('bad');el.classList.add('ok');snd.ok();
-    $('#gpMsg').className='wpmsg s';$('#gpMsg').textContent="To'g'ri!";
-    setTimeout(()=>{gpLock=false;gpNext()},800);
-  }else{
-    el.classList.remove('ok');el.classList.add('bad','shake');snd.err();
-    $('#gpMsg').className='wpmsg e';$('#gpMsg').textContent="Xato, qayta urinib ko'ring";
-    setTimeout(()=>{el.classList.remove('shake');el.focus();try{el.select()}catch(_){}},500);
+  if(!GP||GP.done||GP.checkedStatus!==null)return;
+  if(!GP.answerTiles.length)return;
+  const q=GP.qs[GP.i];
+  const userTokens=GP.answerTiles.map(t=>t.text);
+  const expected=GP.expectedTokens;
+  const isCorrect=userTokens.length===expected.length && userTokens.every((t,i)=>gpNormTok(t)===gpNormTok(expected[i]));
+
+  if(!GP.isMistakeReview){
+    if(!GP.initialQs)GP.initialQs=[...GP.qs];
+    const r=GP.res[GP.i];
+    if(r){r.n++;if(isCorrect)r.ok=true;else r.ok=false;}
   }
+
+  if(isCorrect){
+    GP.checkedStatus='correct';
+    if(!GP.isMistakeReview)GP.completedSteps++;
+    snd.ok();
+    if(q.mode!=='en2uz')setTimeout(()=>{if(GP&&!GP.done&&GP.qs[GP.i]===q)enSpeak(q.en,0.95)},120);
+  }else{
+    GP.checkedStatus='wrong';
+    GP.mistakesQueue.push({...q});
+    snd.err();
+  }
+  gpApplyCheckedDOM();
 }
 
 function gpSkip(){
-  if(!GP||GP.done||gpLock)return;
-  gpLock=true;
-  const q=GP.qs[GP.i];GP.res[GP.i].ok=false;
-  const target=q.mode==='en2uz'?q.uz:q.en;
-  const el=$('#gpIn');if(el){el.value=target;el.classList.add('bad');el.blur()}
-  $('#gpMsg').className='wpmsg e';$('#gpMsg').textContent="To'g'ri javob: "+target;
+  if(!GP||GP.done||GP.checkedStatus!==null)return;
+  const q=GP.qs[GP.i];
+  if(!GP.isMistakeReview){
+    if(!GP.initialQs)GP.initialQs=[...GP.qs];
+    const r=GP.res[GP.i];
+    if(r){r.n++;r.ok=false;}
+  }
+  GP.checkedStatus='wrong';
+  GP.mistakesQueue.push({...q});
   snd.err();
-  setTimeout(()=>{gpLock=false;gpNext()},1600);
+  gpApplyCheckedDOM();
 }
 
 function gpNext(){
   if(!GP)return;
-  GP.i++;
-  if(GP.i>=GP.qs.length){
-    GP.done=true;
-    if(GP.isBolt){
-      incrementGramBoltCount();
-      incrementGramDay();
-    }else if(GP.topic){
-      if(!GRAM_PROG[GP.topic.id])GRAM_PROG[GP.topic.id]={};
-      GRAM_PROG[GP.topic.id][GP.stage]=true;
-      incrementGramDay();
-    }
-    snd.ok();
+  if(GP.i+1<GP.qs.length){
+    GP.i++;
+    gpSetupCurrent();
+    gpRender();
+    return;
   }
+  if(GP.mistakesQueue.length>0){
+    GP.isMistakeReview=true;
+    GP.qs=[...GP.mistakesQueue];
+    GP.mistakesQueue=[];
+    GP.i=0;
+    gpSetupCurrent();
+    gpRender();
+    return;
+  }
+  GP.done=true;
+  if(GP.isBolt){
+    incrementGramBoltCount();
+    incrementGramDay();
+  }else if(GP.topic){
+    if(!GRAM_PROG[GP.topic.id])GRAM_PROG[GP.topic.id]={};
+    GRAM_PROG[GP.topic.id][GP.stage]=true;
+    markGramDailyDone(GP.topic.id);
+    incrementGramDay();
+  }
+  snd.ok();
   gpRender();
 }
 
@@ -3536,10 +4079,25 @@ document.addEventListener('click',e=>{
     if(act==='back'){snd.tap();renderHome();showScreen('s-home')}
     else if(act==='lesson'){e.stopPropagation();snd.pop();openGrammarLesson(gBtn.dataset.id)}
     else if(act==='stages'){snd.pop();openGrammarStages(gBtn.dataset.id)}
+    else if(act==='daily'){snd.pop();startGramDailyPractice()}
     else if(act==='add'){snd.pop();openGrammarAddModal()}
     else if(act==='bolt'){
       if(gramBoltLongFired){gramBoltLongFired=false;return}
       snd.pop();gpOpenBolt(null);
+    }
+    return;
+  }
+
+  const grlBtn=e.target.closest('[data-grl]');
+  if(grlBtn&&$('#s-gr-lesson')&&$('#s-gr-lesson').contains(grlBtn)){
+    ctx();const act=grlBtn.dataset.grl;
+    if(act==='back'){
+      snd.tap();
+      if(GRAM_LESSON_FROM==='s-gr-stages'&&ACTIVE_GRAM_TOPIC_ID!==null)openGrammarStages(ACTIVE_GRAM_TOPIC_ID);
+      else{renderGrammar();showScreen('s-grammar')}
+    }else if(act==='start'){
+      snd.pop();
+      if(grlBtn.dataset.id)openGrammarStages(grlBtn.dataset.id);
     }
     return;
   }
@@ -3569,9 +4127,14 @@ document.addEventListener('click',e=>{
   if(gpBtn&&$('#s-gp').contains(gpBtn)){
     ctx();const act=gpBtn.dataset.gp;
     if(act==='exit')gpExit();
-    else if(act==='say'){const q=GP&&GP.qs[GP.i];if(q)enSpeak(q.en)}
+    else if(act==='say'){const q=GP&&GP.qs[GP.i];if(q)enSpeak(q.en,0.95)}
+    else if(act==='sayslow'){const q=GP&&GP.qs[GP.i];if(q)enSpeak(q.en,0.62)}
+    else if(act==='tile')gpTapBankTile(+gpBtn.dataset.id);
+    else if(act==='ans')gpTapAnswerTile(+gpBtn.dataset.idx);
+    else if(act==='undo'){if(GP&&GP.answerTiles.length)gpTapAnswerTile(GP.answerTiles.length-1);}
     else if(act==='check')gpCheck();
     else if(act==='skip')gpSkip();
+    else if(act==='next')gpNext();
     else if(act==='nextstage'){snd.pop();gpOpen(GP.topic.id,+gpBtn.dataset.st)}
     else if(act==='rebolt'){snd.pop();gpOpenBolt(GP.selectedIds||null)}
     return;
