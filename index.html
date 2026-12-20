@@ -422,6 +422,255 @@ input,textarea,select{font-family:inherit}
 .opt-fields.show{display:block}
 .wdmsg{min-height:20px;margin:10px 0 6px;font-size:13.5px;font-weight:600;color:var(--bad);text-align:center}
 .wdmsg.ok{color:var(--ok)}
+/* AI Chatbot: ro'yxat/jadvaldan so'z qo'shish */
+.modal.wdchat{
+  width:min(600px,100%);
+  height:min(84dvh,760px);
+  max-height:90dvh;
+  padding:0!important;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  text-align:left;
+  border-radius:26px!important;
+}
+.wdc-head{
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 16px;
+  border-bottom:1px solid rgba(99,102,241,.14);
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(244,243,255,.88));
+}
+.wdc-av{
+  flex:none;
+  width:38px;
+  height:38px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  box-shadow:0 8px 18px -8px rgba(102,126,234,.7);
+}
+.wdc-av svg{width:20px;height:20px}
+.wdc-titles{flex:1;min-width:0}
+.wdc-titles h3{margin:0!important;font-size:16px!important;line-height:1.2!important;color:#17134a!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdc-titles p{margin:2px 0 0!important;font-size:12px!important;line-height:1.2!important;color:#64748b!important}
+.wdc-hacts{flex:none;display:flex;align-items:center;gap:6px}
+.wdc-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#eef0fb;
+  color:#312e81;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid rgba(99,102,241,.18);
+  transition:transform .15s,background .2s;
+  cursor:pointer;
+}
+.wdc-pill:active{transform:scale(.95)}
+.wdc-pill:hover{background:#e3e6f9}
+.wdc-pill i{width:7px;height:7px;border-radius:50%;background:#d98a0b;display:inline-block}
+.wdc-pill.ok i{background:#2f9e6e}
+.wdc-iconbtn{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#eef0fb;
+  color:#475569;
+  font-size:18px;
+  line-height:1;
+  border:1px solid rgba(99,102,241,.14);
+  cursor:pointer;
+}
+.wdc-iconbtn:hover{background:#e3e6f9;color:#17134a}
+.wdc-iconbtn svg{width:15px;height:15px}
+.wdc-msgs{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:14px 14px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:linear-gradient(180deg,#f5f6ff 0%,#fafbfe 100%);
+  -webkit-overflow-scrolling:touch;
+}
+.wdc-row{display:flex;flex-direction:column;gap:4px;max-width:92%}
+.wdc-row.u{align-self:flex-end;align-items:flex-end}
+.wdc-row.a{align-self:flex-start;align-items:flex-start;max-width:96%}
+.wdc-bub{
+  padding:10px 13px;
+  border-radius:18px;
+  font-size:13.5px;
+  line-height:1.48;
+  word-break:break-word;
+  white-space:pre-wrap;
+}
+.wdc-row.u .wdc-bub{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  border-bottom-right-radius:6px;
+  box-shadow:0 8px 18px -12px rgba(102,126,234,.75);
+}
+.wdc-row.u .wdc-bub.has-tbl{
+  padding:8px 10px;
+  background:#fff;
+  color:#1e293b;
+  border:1px solid rgba(99,102,241,.22);
+  box-shadow:0 6px 16px -12px rgba(23,19,74,.25);
+  white-space:normal;
+}
+.wdc-row.a .wdc-bub{
+  background:#fff;
+  color:#1e293b;
+  border:1px solid rgba(99,102,241,.16);
+  border-bottom-left-radius:6px;
+  box-shadow:0 4px 14px -10px rgba(23,19,74,.18);
+  white-space:normal;
+}
+.wdc-tblwrap{max-height:220px;overflow:auto;border-radius:10px;border:1px solid #e2e8f0}
+.wdc-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.wdc-tbl th,.wdc-tbl td{padding:5px 8px;border-bottom:1px solid #edf0f7;text-align:left;vertical-align:top}
+.wdc-tbl th{background:#f1f3fe;color:#312e81;font-weight:700;position:sticky;top:0}
+.wdc-tbl tr:last-child td{border-bottom:0}
+.wdc-tbl td:first-child{color:#64748b;font-weight:600;white-space:nowrap}
+.wdc-sum{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.wdc-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:700;
+  background:#e8f8f0;
+  color:#1f7a50;
+}
+.wdc-badge.dup{background:#f1f5f9;color:#475569}
+.wdc-badge.upd{background:#eef2ff;color:#4338ca}
+.wdc-cards{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.wdc-card{
+  padding:9px 11px;
+  border-radius:14px;
+  background:#f8f9ff;
+  border:1px solid #e4e8f8;
+}
+.wdc-ctop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wdc-cen{font-weight:800;font-size:13.5px;color:#17134a}
+.wdc-pos{font-size:11px;font-weight:700;color:#7a3ff0;background:rgba(122,63,240,.1);padding:1px 7px;border-radius:999px}
+.wdc-csay{
+  margin-left:auto;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#eceeff;
+  color:#5b46e8;
+  cursor:pointer;
+}
+.wdc-csay svg{width:13px;height:13px}
+.wdc-cuz{font-size:12.5px;color:#475569;margin-top:1px}
+.wdc-cnote{font-size:11px;color:#64748b;margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.wdc-cex{
+  margin-top:6px;
+  padding-top:6px;
+  border-top:1px dashed #dde2f5;
+  font-size:12.5px;
+  line-height:1.42;
+}
+.wdc-cex q{color:#1e293b;font-weight:600;quotes:none}
+.wdc-cex mark{background:rgba(122,63,240,.13);color:#5b21b6;padding:0 3px;border-radius:4px;font-weight:700}
+.wdc-cex small{display:block;color:#64748b;margin-top:2px;font-size:11.5px}
+.wdc-used{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:10.5px;color:#64748b}
+.wdc-used span{background:#eef0ff;color:#4f46e5;padding:1px 6px;border-radius:999px;font-weight:700}
+.wdc-inline-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.wdc-actbtn{
+  padding:7px 12px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+  background:#eef0fb;
+  color:#312e81;
+  border:1px solid #d5daf6;
+  cursor:pointer;
+}
+.wdc-actbtn.pri{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:0}
+.wdc-actbtn:disabled{opacity:.5}
+.wdc-typing{display:inline-flex;align-items:center;gap:4px;padding:4px 2px}
+.wdc-typing i{width:7px;height:7px;border-radius:50%;background:#7a3ff0;opacity:.4;animation:wdcDot 1.1s infinite ease-in-out}
+.wdc-typing i:nth-child(2){animation-delay:.18s}
+.wdc-typing i:nth-child(3){animation-delay:.36s}
+@keyframes wdcDot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-4px);opacity:1}}
+.wdc-err{color:#be123c;background:#fff1f2!important;border-color:#fecdd3!important}
+.wdc-foot{
+  flex:none;
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid rgba(99,102,241,.14);
+  background:#fff;
+}
+.wdc-inwrap{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+}
+.wdc-inwrap textarea{
+  flex:1;
+  min-height:44px;
+  max-height:132px;
+  resize:none;
+  margin:0!important;
+  padding:10px 12px!important;
+  border-radius:16px!important;
+  font-size:13.5px!important;
+  line-height:1.4!important;
+  background:#f4f6fc!important;
+  border:1px solid #dce1f5!important;
+  color:#17134a!important;
+  font-family:inherit;
+  outline:none;
+}
+.wdc-inwrap textarea:focus{border-color:var(--g1);box-shadow:0 0 0 3px rgba(102,126,234,.18)}
+.wdc-send{
+  flex:none;
+  width:44px;
+  height:44px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  box-shadow:0 8px 18px -8px rgba(102,126,234,.75);
+  transition:transform .16s var(--spring),opacity .2s;
+  cursor:pointer;
+}
+.wdc-send:active{transform:scale(.92)}
+.wdc-send:disabled{opacity:.45;cursor:not-allowed}
+.wdc-send svg{width:19px;height:19px}
+.wdc-hint{margin-top:5px;font-size:11px;color:#64748b;display:flex;justify-content:space-between;gap:8px}
+@media (max-width:480px){
+  .modal.wdchat{height:90dvh;border-radius:22px 22px 16px 16px!important}
+  .wdc-pill span.wdc-plbl{display:none}
+  .wdc-head{padding:12px}
+}
+
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .btn{padding:12px 18px;border-radius:14px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;--rim:rgba(255,255,255,.2)}
 .btn.ghost{background:#eef0fb;color:#312e81;border:1px solid #d9dcf6;--rim:rgba(49,46,129,.12)}
@@ -1700,7 +1949,7 @@ function wpRepaint(){
   if($('#s-grammar').classList.contains('active'))renderGrammar();
 }
 function wpDayCheck(){
-  if($('#s-vocab').classList.contains('active')&&wpDay!==wpToday()&&!document.querySelector('.wdform'))wpRepaint();
+  if($('#s-vocab').classList.contains('active')&&wpDay!==wpToday()&&!document.querySelector('.wdform,.wdchat'))wpRepaint();
 }
 setInterval(wpDayCheck,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wpDayCheck()});
@@ -1838,6 +2087,455 @@ function ftReadJson(data){
 async function wpAI(prompt){
   const data=await ftGenerate(ftKey(),{contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}});
   return ftReadJson(data);
+}
+
+
+/* ============ AI Word Chatbot (+ tugmasi) ============ */
+function wpChatKey(){
+  return 'en_wdchat@' + ((typeof ME !== 'undefined' && ME && ME.uid) ? ME.uid : 'guest');
+}
+function wpChatLoad(){
+  try {
+    const raw = localStorage.getItem(wpChatKey());
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.slice(-40) : [];
+  } catch (e) { return []; }
+}
+function wpChatSave(msgs){
+  try { localStorage.setItem(wpChatKey(), JSON.stringify((msgs || []).slice(-40))); } catch (e) {}
+}
+function wpChatDraftKey(){
+  return wpChatKey() + '_draft';
+}
+function wpChatDraftLoad(){
+  try { return localStorage.getItem(wpChatDraftKey()) || ''; } catch (e) { return ''; }
+}
+function wpChatDraftSave(val){
+  try {
+    const v = String(val ?? '');
+    if (v.length) localStorage.setItem(wpChatDraftKey(), v);
+    else localStorage.removeItem(wpChatDraftKey());
+  } catch (e) {}
+}
+function wpParseListText(text){
+  const lines = String(text || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
+  const items = [];
+  const seen = new Set();
+  const pushItem = (enRaw, uzRaw) => {
+    const enClean = String(enRaw || '').replace(/^[*_`~\s]+|[*_`~\s]+$/g, '').replace(/\s+/g, ' ').trim();
+    const uzClean = String(uzRaw || '').replace(/^[*_`~\s]+|[*_`~\s]+$/g, '').replace(/\s+/g, ' ').trim();
+    if (!enClean || !uzClean) return;
+    const lowEn = enClean.toLowerCase();
+    const lowUz = uzClean.toLowerCase();
+    if (/^(inglizcha|english|so['‘’]z|word)$/.test(lowEn) && /^(o['‘’]zbekcha|uzbek|tarjima|ma['‘’]nosi|translation)$/.test(lowUz)) return;
+    const k = lowEn + '|' + lowUz;
+    if (seen.has(k)) return;
+    seen.add(k);
+    items.push({ en: enClean, uz: uzClean, pos: '', note: '', ex: '', exUz: '' });
+  };
+  const tableRows = [];
+  for (const line of lines) {
+    if (line.includes('|')) {
+      const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      if (cells.length >= 2) {
+        if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+        if (cells.some(c => /^(inglizcha|english|word)$/i.test(c)) && cells.some(c => /^(o['‘’]zbekcha|uzbek|tarjima|translation)$/i.test(c))) {
+          tableRows.push({ header: true, cells });
+          continue;
+        }
+        tableRows.push({ header: false, cells });
+        if (cells.length >= 3 && /^\d+[.)]?$/.test(cells[0])) pushItem(cells[1], cells[2]);
+        else if (cells.length >= 2) pushItem(cells[0], cells[1]);
+        continue;
+      }
+    }
+    const cleaned = line.replace(/^\d+[.)]\s+/, '').replace(/^[-•*]\s+/, '');
+    const m = cleaned.match(/^(.+?)\s*(?:\t|\s+[-–—:]\s+|:\s+)\s*(.+)$/);
+    if (m && m[1].length <= 80 && m[2].length <= 160) {
+      pushItem(m[1], m[2]);
+    }
+  }
+  return { items, tableRows };
+}
+function wpChatWordPool(msgs, currentItems){
+  const map = new Map();
+  const add = (en, uz, src) => {
+    const clean = String(en || '').replace(/\s+/g, ' ').trim();
+    if (!clean || clean.length < 2) return;
+    const key = clean.toLowerCase();
+    if (!map.has(key)) map.set(key, { en: clean, uz: String(uz || '').trim(), src });
+  };
+  (currentItems || []).forEach(it => add(it.en, it.uz, 'chat'));
+  const prev = (msgs || []).slice(-18);
+  prev.forEach(m => {
+    if (Array.isArray(m.added)) m.added.forEach(w => add(w.en, w.uz, 'chat'));
+    if (m.role === 'user' && m.text) {
+      const p = wpParseListText(m.text);
+      p.items.forEach(it => add(it.en, it.uz, 'chat'));
+    }
+  });
+  getAllWords().slice(0, 50).forEach(w => add(w.en, w.uz, 'vocab'));
+  return [...map.values()].slice(0, 90);
+}
+function wpChatParseJson(data){
+  const raw = (data?.candidates?.[0]?.content?.parts || [])
+    .filter(p => !p.thought).map(p => p.text || '').join('').trim();
+  const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  return JSON.parse(cleaned);
+}
+function wpChatHighlight(sentence, usedWords){
+  let html = esc(sentence || '');
+  const list = (Array.isArray(usedWords) ? usedWords : [])
+    .map(w => String(w || '').trim())
+    .filter(w => w.length >= 2)
+    .sort((a, b) => b.length - a.length);
+  for (const w of list) {
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+      const re = new RegExp('(^|[\\s"\x27(])(' + escaped + '[a-z]*)', 'gi');
+      html = html.replace(re, (m, pre, tok) => pre + '<mark>' + tok + '</mark>');
+    } catch (e) {}
+  }
+  return html;
+}
+function wpChatCommitWords(list){
+  const isAdm = isAdminUser();
+  const added = [], updated = [], dupes = [];
+  let sharedChanged = false, personalChanged = false;
+  for (const raw of (Array.isArray(list) ? list : [])) {
+    if (!raw || !raw.en) continue;
+    const posRaw = String(raw.pos || '').replace(/\s+/g, ' ').trim();
+    const d = {
+      en: String(raw.en || '').replace(/\s+/g, ' ').trim(),
+      uz: String(raw.uz || '').replace(/\s+/g, ' ').trim(),
+      pos: POS_LIST.includes(posRaw) ? posRaw : '',
+      note: String(raw.note || '').replace(/\s+/g, ' ').trim(),
+      ex: String(raw.ex || raw.misol || '').replace(/\s+/g, ' ').trim(),
+      exUz: String(raw.exUz || raw.ex_uz || raw.misol_uz || '').replace(/\s+/g, ' ').trim()
+    };
+    if (!d.en || !d.uz) continue;
+    const used = Array.isArray(raw.used_words) ? raw.used_words.map(x => String(x || '').trim()).filter(Boolean).slice(0, 5) : [];
+    const existing = getAllWords().find(w => normEn(w.en) === normEn(d.en));
+    if (existing) {
+      const canEdit = existing.scope === 'personal' || (existing.scope === 'shared' && isAdm);
+      if (canEdit && !existing.ex && d.ex) {
+        const upd = { ex: d.ex, exUz: d.exUz };
+        if (!existing.pos && d.pos) upd.pos = d.pos;
+        if (!existing.note && d.note) upd.note = d.note;
+        if (existing.scope === 'shared' && isAdm) {
+          const idx = SHARED_WORDS.findIndex(w => w.id === existing.id);
+          if (idx >= 0) Object.assign(SHARED_WORDS[idx], upd);
+          if (FB && FB.db) FB.db.ref('en_vocab/sharedWords/' + existing.id).update(upd).catch(() => {});
+          sharedChanged = true;
+        } else {
+          const idx = PERSONAL_WORDS.findIndex(w => w.id === existing.id);
+          if (idx >= 0) Object.assign(PERSONAL_WORDS[idx], upd);
+          personalChanged = true;
+        }
+        updated.push(Object.assign({}, existing, upd, { used_words: used }));
+      } else {
+        dupes.push(existing.en);
+      }
+      continue;
+    }
+    const rec = Object.assign({ id: uid(), added: wpToday(), ts: Date.now() }, d);
+    if (isAdm) {
+      rec.scope = 'shared';
+      SHARED_WORDS.unshift(rec);
+      if (FB && FB.db) FB.db.ref('en_vocab/sharedWords/' + rec.id).set(rec).catch(() => {});
+      sharedChanged = true;
+    } else {
+      rec.scope = 'personal';
+      PERSONAL_WORDS.unshift(rec);
+      personalChanged = true;
+    }
+    added.push(Object.assign({}, rec, { used_words: used }));
+  }
+  if (sharedChanged) saveLocalAll();
+  if (personalChanged) pushUserPersonalToCloud();
+  if (added.length || updated.length) wpRepaint();
+  return { added, updated, dupes };
+}
+function wpChatModal(){
+  const msgs = wpChatLoad();
+  const m = modal(`
+    <div class="wdc-head">
+      <div class="wdc-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v3M3.5 18.5h3"/></svg></div>
+      <div class="wdc-titles">
+        <h3>AI So‘z Qo‘shish</h3>
+        <p>Jadval yoki ro‘yxat tashlang — gaplar bilan qo‘shaman</p>
+      </div>
+      <div class="wdc-hacts">
+        <button type="button" class="wdc-pill ${ftKey() ? 'ok' : ''}" id="wdcKey" title="Gemini API kalit"><i></i><span class="wdc-plbl">API</span></button>
+        <button type="button" class="wdc-pill" id="wdcManual" title="Qo‘lda bitta so‘z qo‘shish">Qo‘lda</button>
+        <button type="button" class="wdc-iconbtn" id="wdcClear" title="Chatni tozalash" aria-label="Chatni tozalash">${WI.trash}</button>
+        <button type="button" class="wdc-iconbtn" id="wdcClose" title="Yopish" aria-label="Yopish">×</button>
+      </div>
+    </div>
+    <div class="wdc-msgs" id="wdcMsgs"></div>
+    <div class="wdc-foot">
+      <div class="wdc-inwrap">
+        <textarea id="wdcIn" rows="1" placeholder="Jadval yoki so‘zlar ro‘yxatini shu yerga tashlang..."></textarea>
+        <button type="button" class="wdc-send" id="wdcSend" aria-label="Yuborish" title="Yuborish (Ctrl+Enter)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+      <div class="wdc-hint">
+        <span>Ctrl+Enter — yuborish · Enter — yangi qator</span>
+        <span id="wdcCount">${getAllWords().length} ta so‘z</span>
+      </div>
+    </div>
+  `, { cls: 'wdchat' });
+
+  const q = s => m.querySelector(s);
+  const box = q('#wdcMsgs');
+  const inp = q('#wdcIn');
+  const sendBtn = q('#wdcSend');
+  let busy = false;
+
+  const paintKey = () => {
+    const k = q('#wdcKey');
+    if (k) k.classList.toggle('ok', !!ftKey());
+  };
+  const updateCount = () => {
+    const c = q('#wdcCount');
+    if (c) c.textContent = getAllWords().length + " ta so‘z";
+  };
+  const scrollEnd = () => { box.scrollTop = box.scrollHeight; };
+  const autoResize = () => {
+    inp.style.height = 'auto';
+    inp.style.height = Math.min(132, Math.max(44, inp.scrollHeight)) + 'px';
+  };
+
+  function renderUserHtml(msg){
+    const parsed = wpParseListText(msg.text || '');
+    if (parsed.tableRows && parsed.tableRows.length >= 2) {
+      const tbl = '<div class="wdc-tblwrap"><table class="wdc-tbl">' + parsed.tableRows.map(r => {
+        const tag = r.header ? 'th' : 'td';
+        return '<tr>' + r.cells.slice(0, 3).map(c => `<${tag}>${esc(c)}</${tag}>`).join('') + '</tr>';
+      }).join('') + '</table></div>';
+      return `<div class="wdc-bub has-tbl">${tbl}</div>`;
+    }
+    return `<div class="wdc-bub">${esc(msg.text || '')}</div>`;
+  }
+
+  function renderCard(w){
+    const used = Array.isArray(w.used_words) && w.used_words.length
+      ? `<div class="wdc-used">Ishlatildi: ${w.used_words.map(u => `<span>${esc(u)}</span>`).join('')}</div>`
+      : '';
+    return `<div class="wdc-card">
+      <div class="wdc-ctop">
+        <div class="wdc-cen">${esc(w.en || '')}</div>
+        ${w.pos ? `<span class="wdc-pos">${esc(w.pos)}</span>` : ''}
+        <button type="button" class="wdc-csay" data-wdcsay="${esc(w.en || '')}" aria-label="${esc(w.en || '')} talaffuzi">${WI.spk}</button>
+      </div>
+      <div class="wdc-cuz">${esc(w.uz || '')}</div>
+      ${w.note ? `<div class="wdc-cnote">${esc(w.note)}</div>` : ''}
+      ${w.ex ? `<div class="wdc-cex"><q lang="en">${wpChatHighlight(w.ex, w.used_words)}</q>${w.exUz ? `<small>${esc(w.exUz)}</small>` : ''}${used}</div>` : ''}
+    </div>`;
+  }
+
+  function renderMsg(msg, idx){
+    const row = document.createElement('div');
+    row.className = 'wdc-row ' + (msg.role === 'user' ? 'u' : 'a');
+    if (msg.role === 'user') {
+      row.innerHTML = renderUserHtml(msg);
+      return row;
+    }
+    const added = Array.isArray(msg.added) ? msg.added : [];
+    const updated = Array.isArray(msg.updated) ? msg.updated : [];
+    const dupes = Array.isArray(msg.dupes) ? msg.dupes : [];
+    const badges = [];
+    if (added.length) badges.push(`<span class="wdc-badge">✓ ${added.length} ta qo‘shildi</span>`);
+    if (updated.length) badges.push(`<span class="wdc-badge upd">↻ ${updated.length} ta misol yangilandi</span>`);
+    if (dupes.length) badges.push(`<span class="wdc-badge dup">• ${dupes.length} tasi bor edi</span>`);
+    const cardsHtml = [...added, ...updated].map(renderCard).join('');
+    let extraBtns = '';
+    if (msg.pendingRaw && msg.pendingRaw.length) {
+      extraBtns = `<div class="wdc-inline-acts">
+        <button type="button" class="wdc-actbtn pri" data-wdc-act="key">API kalit kiritish</button>
+        <button type="button" class="wdc-actbtn" data-wdc-act="addraw" data-idx="${idx}">Misolsiz qo‘shish (${msg.pendingRaw.length})</button>
+      </div>`;
+    }
+    row.innerHTML = `<div class="wdc-bub ${msg.err ? 'wdc-err' : ''}">
+      <div>${esc(msg.text || '')}</div>
+      ${badges.length ? `<div class="wdc-sum">${badges.join('')}</div>` : ''}
+      ${cardsHtml ? `<div class="wdc-cards">${cardsHtml}</div>` : ''}
+      ${extraBtns}
+    </div>`;
+    return row;
+  }
+
+  function renderAll(){
+    box.innerHTML = '';
+    if (!msgs.length) {
+      const w = document.createElement('div');
+      w.className = 'wdc-row a';
+      w.innerHTML = `<div class="wdc-bub">
+        <div>Salom! Inglizcha–o‘zbekcha jadval yoki so‘zlar ro‘yxatini shu yerga tashlang. Har bir so‘zni tahlil qilib lug‘atingizga qo‘shaman va chatdagi <b>boshqa so‘zlarni aralashtirib</b> ma’noli misol gaplar yozib beraman.</div>
+      </div>`;
+      box.appendChild(w);
+    } else {
+      msgs.forEach((msg, i) => box.appendChild(renderMsg(msg, i)));
+    }
+    scrollEnd();
+  }
+
+  box.addEventListener('click', e => {
+    const say = e.target.closest('[data-wdcsay]');
+    if (say) { enSpeak(say.dataset.wdcsay); return; }
+    const act = e.target.closest('[data-wdc-act]');
+    if (!act) return;
+    const type = act.dataset.wdcAct;
+    if (type === 'key') {
+      ftKeyModal(() => paintKey());
+    } else if (type === 'addraw') {
+      const idx = +act.dataset.idx;
+      const msg = msgs[idx];
+      if (!msg || !msg.pendingRaw) return;
+      const res = wpChatCommitWords(msg.pendingRaw);
+      msg.pendingRaw = null;
+      msg.added = res.added;
+      msg.dupes = res.dupes;
+      msg.err = false;
+      msg.text = res.added.length
+        ? "So‘zlar misolsiz qo‘shildi. API kalit kiritganingizdan keyin misol gaplar ham yaratiladi."
+        : "Bu so‘zlar lug‘atda allaqachon mavjud.";
+      wpChatSave(msgs);
+      snd.ok();
+      updateCount();
+      renderAll();
+    }
+  });
+
+  async function send(){
+    const text = inp.value.trim();
+    if (!text || busy) return;
+    const parsed = wpParseListText(text);
+    const userMsg = { role: 'user', text };
+    msgs.push(userMsg);
+    wpChatSave(msgs);
+    inp.value = '';
+    wpChatDraftSave('');
+    autoResize();
+    renderAll();
+
+    if (!ftKey()) {
+      const reply = parsed.items.length
+        ? `${parsed.items.length} ta so‘z topildi. AI misol gaplar yaratishi uchun Gemini API kalitini kiriting yoki hozircha misolsiz qo‘shing.`
+        : 'AI tahlil qilishi va misol gaplar tuzishi uchun avval Gemini API kalitini kiriting.';
+      msgs.push({ role: 'ai', text: reply, err: false, pendingRaw: parsed.items.length ? parsed.items : null });
+      wpChatSave(msgs);
+      renderAll();
+      return;
+    }
+
+    busy = true;
+    sendBtn.disabled = true;
+    const typ = document.createElement('div');
+    typ.className = 'wdc-row a';
+    typ.innerHTML = '<div class="wdc-bub"><span class="wdc-typing"><i></i><i></i><i></i></span> Tahlil qilinyapti...</div>';
+    box.appendChild(typ);
+    scrollEnd();
+
+    try {
+      const pool = wpChatWordPool(msgs, parsed.items);
+      const poolLines = pool.map(p => `- ${p.en}${p.uz ? ' (' + p.uz + ')' : ''}`).join('\n');
+      const hintLine = parsed.items.length
+        ? `\nLocal parser topgan dastlabki ro‘yxat (${parsed.items.length} ta):\n` + JSON.stringify(parsed.items.map(x => ({ en: x.en, uz: x.uz })))
+        : '';
+
+      const prompt = [
+        "Sen Mening lug'atim ilovasidagi inglizcha-o‘zbekcha lug‘at yordamchisisan.",
+        "Foydalanuvchi senga so‘zlar jadvali (Markdown), oddiy ro‘yxat yoki xabar yuboradi.",
+        "Vazifang:",
+        "1) Agar foydalanuvchi so‘zlar ro‘yxati, jadvali yoki bitta so‘z yuborgan bo‘lsa, BARCHA so‘z va iboralarni ajratib ol (bitta ham tashlab ketma). Agar faqat inglizcha yozilgan bo‘lsa — o‘zbekcha tarjimasini o‘zing top; faqat o‘zbekcha yozilgan bo‘lsa — inglizcha so‘zini (ibora yoki so‘z) o‘zing top.",
+        "2) Har bir so‘z uchun 'pos' (faqat shulardan biri: Ot, Fe'l, Sifat, Ravish, Ibora yoki bo‘sh '') va 'note' (IPA transkripsiya, masalan /əˈtʃiːv/) maydonlarini to‘ldir.",
+        "3) ENG MUHIM QOIDA: Har bir so‘z uchun 'ex' (inglizcha, tabiiy A2-B1 gap) va 'exUz' (o‘zbekcha lotin tarjima) yoz. Misol gapda MAQSAD SO‘Z bilan birga quyidagi CHAT VA LUG‘AT SO‘ZLAR RO‘YXATIDAN 1 yoki 2 ta boshqa so‘zni tabiiy va ma’noli tarzda ishlat! Gap sun’iy bo‘lib qolmasin, haqiqiy hayotiy ma’noli gap bo‘lsin. Qaysi boshqa so‘zlarni ishlatganingni 'used_words' massivida qaytaring (maqsad so‘zning o‘zini emas).",
+        "4) Agar foydalanuvchi shunchaki savol bergan bo‘lsa (yangi so‘zlar ro‘yxati bo‘lmasa), 'words': [] qoldir va 'reply'da qisqa o‘zbekcha javob ber.",
+        "5) Faqat toza JSON qaytar, hech qanday qo‘shimcha matnsiz:",
+        '{"reply":"qisqa o‘zbekcha javob","words":[{"en":"...","uz":"...","pos":"Ot|Fe\x27l|Sifat|Ravish|Ibora|","note":"/IPA/","ex":"...","exUz":"...","used_words":["..."]}]}',
+        "",
+        "CHAT VA LUG‘ATDAGI BOSHQA SO‘ZLAR (misol gaplarda shulardan foydalan):",
+        poolLines || "(hozircha bo‘sh)",
+        hintLine,
+        "",
+        "FOYDALANUVCHI XABARI:",
+        text
+      ].join('\n');
+
+      const data = await ftGenerate(ftKey(), {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json' }
+      });
+      const res = wpChatParseJson(data);
+      const wordsOut = Array.isArray(res?.words) ? res.words : (Array.isArray(res) ? res : []);
+      const committed = wpChatCommitWords(wordsOut);
+      const replyText = (res && res.reply) ? String(res.reply) : (
+        committed.added.length
+          ? `${committed.added.length} ta so‘z chatdagi boshqa so‘zlar bilan misol gaplar tuzilib qo‘shildi.`
+          : 'Tahlil yakunlandi.'
+      );
+      msgs.push({
+        role: 'ai',
+        text: replyText,
+        added: committed.added,
+        updated: committed.updated,
+        dupes: committed.dupes
+      });
+      wpChatSave(msgs);
+      if (committed.added.length || committed.updated.length) snd.ok();
+      updateCount();
+    } catch (err) {
+      msgs.push({
+        role: 'ai',
+        text: 'Xatolik: ' + (err?.message || "Noma'lum xato"),
+        err: true,
+        pendingRaw: parsed.items.length ? parsed.items : null
+      });
+      wpChatSave(msgs);
+      snd.err();
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+      renderAll();
+    }
+  }
+
+  q('#wdcSend').onclick = send;
+  q('#wdcClose').onclick = () => closeModal(m);
+  q('#wdcManual').onclick = () => { closeModal(m, true); wpForm(); };
+  q('#wdcKey').onclick = () => ftKeyModal(() => paintKey());
+  q('#wdcClear').onclick = () => {
+    msgs.length = 0;
+    wpChatSave(msgs);
+    renderAll();
+    snd.pop();
+  };
+  inp.addEventListener('input', () => {
+    wpChatDraftSave(inp.value);
+    autoResize();
+  });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      send();
+    }
+  });
+
+  const savedDraft = wpChatDraftLoad();
+  if (savedDraft) {
+    inp.value = savedDraft;
+    autoResize();
+  }
+  renderAll();
+  setTimeout(() => {
+    inp.focus();
+    if (inp.value) {
+      const len = inp.value.length;
+      try { inp.setSelectionRange(len, len); } catch (e) {}
+    }
+  }, 250);
 }
 
 /* ============ + So'z qo'shish / Tahrirlash oynasi ============ */
@@ -2049,7 +2747,7 @@ document.addEventListener('click',e=>{
   if(act==='moremenu'){if(tm)tm.classList.toggle('open');snd.tap();return}
   if(tm)tm.classList.remove('open');
   if(act==='gohome'){renderHome();showScreen('s-home');return}
-  if(act==='wnew')wpForm();
+  if(act==='wnew')wpChatModal();
   else if(act==='gmail')openGmailAuthModal();
   else if(act==='admin')openAdminEntry();
   else if(act==='wpstart'){if(wpLongFired){wpLongFired=false;return}wpOpen()}
