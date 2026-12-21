@@ -300,7 +300,7 @@ input,textarea,select{font-family:inherit}
 .wdsent{display:flex;align-items:center;gap:12px;margin-top:10px}
 .wdsent>div{flex:1;min-width:0;overflow-wrap:anywhere}
 .wdsent q{display:block;font-style:italic;font-weight:600;font-size:16px;color:rgba(255,255,255,.92);quotes:'"' '"'}
-.wdsent q .wdref{color:#60a5fa;font-weight:700}
+.wdsent q .wdref,.wdsent small .wdref{color:#60a5fa;font-weight:700}
 .btn-fav-bolt .bolt-badge,.btn-mistake-bolt .bolt-badge{top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;font-size:10.5px;line-height:17px}
 .wdsent small{display:none;margin-top:4px;font-size:14px;font-weight:500;color:rgba(255,255,255,.65)}
 .wdsent.tr small{display:block}
@@ -354,6 +354,24 @@ input,textarea,select{font-family:inherit}
 .wpcard .wdsent q{font-size:20px}.wpcard .wdsent small{font-size:16px}
 .wpfoot{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));width:100%;max-width:640px;margin:0 auto}
 .wpbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 20px;border-radius:18px;background:#07a6ff;color:#fff;font-weight:700;font-size:18px;--rim:rgba(255,255,255,.22)}
+.wpnav{display:flex;align-items:center;position:relative;width:100%}
+.wpback-prev{
+  flex:none;width:56px;height:56px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#07a6ff;color:#fff;--rim:rgba(255,255,255,.24);
+  z-index:2;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -12px rgba(7,10,30,.48);
+  transition:transform .24s var(--spring),filter .18s ease,opacity .2s;
+}
+.wpback-prev:active{transform:scale(.93);filter:brightness(.95)}
+.wpback-prev:hover{filter:brightness(1.06)}
+.wpback-prev svg{width:24px;height:24px;transform:translateX(-1px)}
+.wpbig.notched{
+  flex:1;width:auto;height:56px;padding:0 24px 0 38px;
+  margin-left:-17px;border-radius:0 18px 18px 0;
+  -webkit-mask-image:radial-gradient(circle 35px at -11px 50%,transparent 34.5px,#000 35.5px);
+  mask-image:radial-gradient(circle 35px at -11px 50%,transparent 34.5px,#000 35.5px);
+}
 .wplbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd96a}
 .wpprompt{display:flex;flex-direction:column;gap:6px}
 .wpans{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:52px;margin:6px 0}
@@ -1815,7 +1833,73 @@ function wpHighlightDictWords(sentence,curWord){
   if(last<txt.length)out+=esc(txt.slice(last));
   return out;
 }
-const wpSentHTML=w=>`<div class="wdsent"><div><q lang="en">${wpHighlightDictWords(w.ex,w)}</q>${w.exUz?`<small>${esc(w.exUz)}</small>`:''}</div>${w.exUz?`<button type="button" class="wdtrbtn" data-act="wtr" aria-label="Misol tarjimasi" title="Tarjimasini ko'rish">${WI.tr}</button>`:''}</div>`;
+let _uzHighlightCache={sig:'',items:[]};
+const _normUzApos=s=>String(s||'').replace(/[’`ʻʼ‘]/g,"'");
+const _normUzTerm=s=>_normUzApos(s).toLowerCase().replace(/[.,!?;:"()\[\]]/g,'').replace(/\s+/g,' ').trim();
+function _splitUzMeanings(uz){
+  return String(uz||'').split(/[,;/]+/).map(s=>_normUzTerm(s)).filter(s=>s.length>=3);
+}
+function _buildUzPattern(term){
+  const escRe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const parts=term.split(' ').filter(Boolean);
+  if(parts.length>1){
+    const last=parts[parts.length-1];
+    const head=parts.slice(0,-1).map(escRe).join('\\s+');
+    if(last.endsWith('moq')&&last.length>=6){
+      return head+'\\s+'+escRe(last.slice(0,-3))+"[a-z']{0,10}";
+    }
+    return head+'\\s+'+escRe(last)+"[a-z']{0,8}";
+  }
+  if(term.endsWith('moq')&&term.length>=6){
+    const stem=term.slice(0,-3);
+    if(stem.length>=4)return escRe(stem)+"[a-z']{0,10}";
+    return escRe(stem)+"(?:moq|ish|adi|ydi|gan|sa|di|ma|ib|a|y|sh)?";
+  }
+  if(term.length>=4)return escRe(term)+"[a-z']{0,10}";
+  return escRe(term)+"(?:lar|ni|ga|da|dan|ning|miz|ngiz|dir|im|ing|si|i)?";
+}
+function getUzHighlightItems(){
+  const all=getAllWords();
+  const sig=all.length+'|'+all.map(x=>x.id+':'+(x.uz||'')).join('\x01');
+  if(_uzHighlightCache.sig===sig)return _uzHighlightCache.items;
+  const seen=new Set();
+  const items=[];
+  for(const x of all){
+    for(const term of _splitUzMeanings(x.uz)){
+      if(seen.has(term))continue;
+      seen.add(term);
+      items.push({term,pat:_buildUzPattern(term)});
+    }
+  }
+  items.sort((a,b)=>b.term.length-a.term.length);
+  _uzHighlightCache={sig,items};
+  return items;
+}
+function wpHighlightUzDictWords(sentence,curWord){
+  const rawTxt=String(sentence||'');
+  if(!rawTxt)return '';
+  const items=getUzHighlightItems();
+  if(!items.length)return esc(rawTxt);
+  const curTerms=new Set(_splitUzMeanings(curWord&&curWord.uz?curWord.uz:''));
+  const filtered=items.filter(it=>!curTerms.has(it.term));
+  if(!filtered.length)return esc(rawTxt);
+  const normTxt=_normUzApos(rawTxt);
+  let re=null;
+  try{
+    re=new RegExp("(?<![A-Za-z0-9'])("+filtered.map(it=>it.pat).join('|')+")(?![A-Za-z0-9'])",'gi');
+  }catch(_){return esc(rawTxt)}
+  let out='',last=0,m;
+  while((m=re.exec(normTxt))!==null){
+    const tok=m[0];
+    if(m.index>last)out+=esc(rawTxt.slice(last,m.index));
+    out+=`<span class="wdref">${esc(rawTxt.slice(m.index,m.index+tok.length))}</span>`;
+    last=m.index+tok.length;
+    if(!tok.length)re.lastIndex++;
+  }
+  if(last<rawTxt.length)out+=esc(rawTxt.slice(last));
+  return out;
+}
+const wpSentHTML=w=>`<div class="wdsent"><div><q lang="en">${wpHighlightDictWords(w.ex,w)}</q>${w.exUz?`<small>${wpHighlightUzDictWords(w.exUz,w)}</small>`:''}</div>${w.exUz?`<button type="button" class="wdtrbtn" data-act="wtr" aria-label="Misol tarjimasi" title="Tarjimasini ko'rish">${WI.tr}</button>`:''}</div>`;
 const wpExHTML=w=>w.ex?wpSentHTML(w):`<button type="button" class="wdaddex" data-act="wex" data-id="${esc(w.id)}">+ Misol gap qo'shish</button>`;
 
 function getMistakeInfo(id){
@@ -3105,7 +3189,8 @@ function wpOpen(customList,opts={}){
     snd.err();return false;
   }
   const boltScope=opts.boltScope||(opts.favs?'favs':opts.mistakes?'mistakes':'main');
-  WP={list:wpShuf(list),phase:opts.skipLearn?'construct':'learn',i:0,res:{},cur:null,custom:Boolean(opts.custom),bolt:Boolean(opts.bolt),boltScope,mistakes:Boolean(opts.mistakes)};
+  const _shufList=wpShuf(list);
+  WP={baseList:_shufList.slice(),list:_shufList,phase:opts.skipLearn?'construct':'learn',i:0,res:{},cur:null,skipShown:false,custom:Boolean(opts.custom),bolt:Boolean(opts.bolt),boltScope,mistakes:Boolean(opts.mistakes)};
   list.forEach(w=>WP.res[w.id]={c:{n:0,ok:null},w:{n:0,ok:null},pass:false});
   wpLock=false;showScreen('s-wp');wpRender();return true;
 }
@@ -3135,7 +3220,9 @@ function wpRender(){
       <div class="wpkind"><span class="wpflag uz"></span><span>O'zbekcha ma'nosi</span></div>
       <div class="wpword uz">${esc(w.uz||'—')}</div>
     </div>`;
-    foot=`<button type="button" class="wpbig" data-wp="next">${last?"Mashqni boshlash":'Keyingi'}</button>`;
+    foot=WP.i>0
+      ?`<div class="wpnav"><button type="button" class="wpback-prev" data-wp="prev" aria-label="Oldingi so'z" title="Oldingi so'z">${WI.left}</button><button type="button" class="wpbig notched" data-wp="next">${last?"Mashqni boshlash":'Keyingi'}</button></div>`
+      :`<button type="button" class="wpbig" data-wp="next">${last?"Mashqni boshlash":'Keyingi'}</button>`;
   }else if(WP.phase==='construct'){
     const w=WP.list[WP.i],t=w.en;
     if(!WP.cur||WP.cur.id!==w.id){
@@ -3158,8 +3245,9 @@ function wpRender(){
       <div class="wpcard"><input class="spg wpin" id="wpIn" placeholder="Inglizchasini yozing…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="wpmsg" id="wpMsg"></div>
       <div class="wpacts" style="margin-top:14px"><button type="button" class="wpmini" data-wp="skip" style="flex:0 0 auto">Bilmayman</button><button type="button" class="wpbig" data-wp="check" style="flex:1;min-width:150px;padding:13px 18px;font-size:17px">Tekshirish</button></div></div>`;
   }else{
-    const rs=WP.list.map(w=>({w,r:WP.res[w.id]})),pass=rs.filter(x=>x.r.pass).length;
-    head=wpHead('Natijalar',pass+' / '+n);
+    const base=WP.baseList||WP.list;
+    const rs=base.map(w=>({w,r:WP.res[w.id]})),pass=rs.filter(x=>x.r.pass).length;
+    head=wpHead('Natijalar',pass+' / '+base.length);
     const row=(lbl,x)=>`<div class="wprx"><div>${lbl}${x.ok===false?`<small>O'tkazildi</small>`:x.n>1?`<small>${x.n}-urinish</small>`:''}</div><span class="wpbd ${x.ok?'':'bad'}">${x.ok?WI.ok:WI.no}</span></div>`;
     main=`<div class="wpsum">${pass===n?"Ajoyib! Hamma so'z to'g'ri bajarildi":pass+" ta so'z to'liq bajarildi"}</div>`+rs.map((x,i)=>`<div class="wprc" style="--i:${Math.min(i,10)}"><div class="wprh" data-wp="tgl"><span class="wpchev">${WI.chev}</span><b>${esc(x.w.en)}</b><span class="wpbd ${x.r.pass?'':'bad'}">${x.r.pass?WI.ok:WI.no}</span></div>
       <div class="wprdet"><div class="wprt">${esc(x.w.uz||'')}</div><div class="wprn">${WP.mistakes?(isMistakeWord(x.w)?`Xatolarim: ${getMistakeInfo(x.w.id).okStreak|0} / 3 ketma-ket to'g'ri`:"Xatolarim bo'limidan chiqdi!"):(x.r.pass?'Keyingi mashq: '+wpNextTxt(x.w):"Bu so'z keyingi mashqda yana chiqadi")}</div>${row("SO'Z TERISH",x.r.c)}${row("SO'Z YOZISH",x.r.w)}</div></div>`).join('');
@@ -3213,25 +3301,65 @@ function wpConCheck(){
 }
 function wpNextCon(){
   if(!WP||WP.phase!=='construct')return;
-  WP.cur=null;WP.i++;
-  if(WP.i>=WP.list.length){WP.phase='write';WP.i=0;WP.list=wpShuf(WP.list)}
+  WP.skipShown=false;WP.cur=null;WP.i++;
+  if(WP.i>=WP.list.length){WP.phase='write';WP.i=0;WP.list=wpShuf(WP.baseList||WP.list)}
   wpRender();
 }
+function wpShowSkipNextBtn(){
+  const root=$('#s-wp');if(!root)return;
+  let foot=root.querySelector('.wpfoot');
+  if(!foot){
+    foot=document.createElement('div');
+    foot.className='wpfoot';
+    root.appendChild(foot);
+  }
+  foot.innerHTML='<button type="button" class="wpbig" data-wp="skipnext">Keyingi</button>';
+}
 function wpSkip(){
-  if(!WP||wpLock)return;
-  const w=WP.list[WP.i];wpLock=true;
+  if(!WP||wpLock||WP.skipShown)return;
+  const w=WP.list[WP.i];
+  wpLock=true;
+  WP.skipShown=true;
+  WP.list.push(w);
   if(WP.phase==='construct'){
-    const c=WP.cur;WP.res[w.id].c.ok=false;c.st='bad';
+    const c=WP.cur,r=WP.res[w.id].c;
+    r.n++;r.ok=false;c.st='bad';
     c.ans=[...w.en].map((ch,k)=>ch===' '?' ':{c:ch,k});
     c.tiles.forEach(t=>t.used=true);wpPaint();
-    $('#wpMsg').className='wpmsg e';$('#wpMsg').textContent="To'g'ri javob: "+w.en;
-    setTimeout(()=>{wpLock=false;wpNextCon()},1600);
+    const m=$('#wpMsg');if(m){m.className='wpmsg e';m.textContent="To'g'ri javob: "+w.en+" (oxirida qayta so'raladi)"}
+    const acts=$('#s-wp .wpacts');if(acts)acts.querySelectorAll('button').forEach(b=>b.disabled=true);
+    const cnt=$('#s-wp .wpcnt');if(cnt)cnt.textContent=(WP.i+1)+' / '+WP.list.length;
+    snd.err();
+    wpShowSkipNextBtn();
   }else if(WP.phase==='write'){
-    WP.res[w.id].w.ok=false;const el=$('#wpIn');
-    if(el){el.value=w.en;el.classList.add('bad');el.blur()}
-    $('#wpMsg').className='wpmsg e';$('#wpMsg').textContent="To'g'ri javob: "+w.en;snd.err();
-    setTimeout(()=>{wpLock=false;wpWriteDone(w)},1600);
-  }else wpLock=false;
+    const r=WP.res[w.id].w;
+    r.n++;r.ok=false;
+    const el=$('#wpIn');
+    if(el){el.value=w.en;el.readOnly=true;el.classList.remove('ok');el.classList.add('bad');el.blur()}
+    const m=$('#wpMsg');if(m){m.className='wpmsg e';m.textContent="To'g'ri javob: "+w.en+" (oxirida qayta so'raladi)"}
+    const acts=$('#s-wp .wpacts');if(acts)acts.querySelectorAll('button').forEach(b=>b.disabled=true);
+    const cnt=$('#s-wp .wpcnt');if(cnt)cnt.textContent=(WP.i+1)+' / '+WP.list.length;
+    snd.err();
+    wpShowSkipNextBtn();
+  }else{
+    WP.skipShown=false;wpLock=false;
+  }
+}
+function wpSkipNext(){
+  if(!WP||!WP.skipShown)return;
+  WP.skipShown=false;
+  wpLock=false;
+  snd.pop();
+  if(WP.phase==='construct'){
+    wpNextCon();
+  }else if(WP.phase==='write'){
+    WP.i++;
+    if(WP.i>=WP.list.length){
+      WP.phase='result';
+      if(WP.bolt)incrementBoltCount(WP.boltScope||'main');
+    }
+    wpRender();
+  }
 }
 function wpWriteCheck(){
   if(!WP||WP.phase!=='write'||wpLock)return;
@@ -3280,6 +3408,11 @@ document.addEventListener('click',e=>{
   ctx();const act=a.dataset.wp;
   if(act==='exit')wpExit();
   else if(act==='say'){const w=WP.list[WP.i];if(w)enSpeak(w.en)}
+  else if(act==='prev'){
+    if(WP.phase==='learn'&&WP.i>0){
+      sayStop();WP.i--;snd.tap();wpRender();
+    }
+  }
   else if(act==='next'){
     if(WP.i>=WP.list.length-1){WP.phase='construct';WP.i=0;WP.cur=null;WP.list=wpShuf(WP.list)}
     else WP.i++;
@@ -3289,11 +3422,13 @@ document.addEventListener('click',e=>{
   else if(act==='rm')wpRm(+a.dataset.k);
   else if(act==='undo')wpUndo();
   else if(act==='skip')wpSkip();
+  else if(act==='skipnext')wpSkipNext();
   else if(act==='concheck')wpConCheck();
   else if(act==='check')wpWriteCheck();
   else if(act==='tgl'){const c=a.closest('.wprc');if(c)c.classList.toggle('col')}
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&WP&&WP.skipShown){e.preventDefault();wpSkipNext();return}
   if(e.key==='Enter'&&e.target&&e.target.id==='wpIn'){e.preventDefault();wpWriteCheck()}
 });
 document.addEventListener('input',e=>{
