@@ -190,7 +190,7 @@ input,textarea,select{font-family:inherit}
 .btn-fav-go.hold{transform:scale(.93)!important;filter:brightness(1.08)}
 .btn-fav-go svg{width:15px;height:15px}
 .btn-fav-bolt{
-  flex:none;width:42px;height:42px;padding:0;border-radius:50%;
+  position:relative;flex:none;width:42px;height:42px;padding:0;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;color:#1b2437;
   background:linear-gradient(145deg,#fde047,#f59e0b);--rim:rgba(255,255,255,.34);
   -webkit-user-select:none;user-select:none;
@@ -218,7 +218,7 @@ input,textarea,select{font-family:inherit}
 .btn-mistake-go svg{width:15px;height:15px}
 .mistake-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
 .btn-mistake-bolt{
-  flex:none;width:42px;height:42px;padding:0;border-radius:50%;
+  position:relative;flex:none;width:42px;height:42px;padding:0;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;color:#1b2437;
   background:linear-gradient(145deg,#fde047,#f59e0b);--rim:rgba(255,255,255,.34);
   -webkit-user-select:none;user-select:none;
@@ -300,6 +300,8 @@ input,textarea,select{font-family:inherit}
 .wdsent{display:flex;align-items:center;gap:12px;margin-top:10px}
 .wdsent>div{flex:1;min-width:0;overflow-wrap:anywhere}
 .wdsent q{display:block;font-style:italic;font-weight:600;font-size:16px;color:rgba(255,255,255,.92);quotes:'"' '"'}
+.wdsent q .wdref{color:#60a5fa;font-weight:700}
+.btn-fav-bolt .bolt-badge,.btn-mistake-bolt .bolt-badge{top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;font-size:10.5px;line-height:17px}
 .wdsent small{display:none;margin-top:4px;font-size:14px;font-weight:500;color:rgba(255,255,255,.65)}
 .wdsent.tr small{display:block}
 .wdtrbtn{flex:none;width:36px;height:36px;border-radius:12px;background:#46509a;color:#fff;--rim:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
@@ -1026,6 +1028,7 @@ const K_PROG='en_vocab_prog_v1';
 const K_ADMINS='en_vocab_admins_v1';
 const K_BOLT_SEEN='en_vocab_bolt_seen_v1';
 const K_BOLT_COUNT='en_vocab_bolt_count_v1';
+const K_BOLT_SECTION_COUNTS='en_vocab_bolt_section_counts_v1';
 const K_MISTAKES='en_vocab_mistakes_v1';
 const K_MISTAKES_SEEN='en_vocab_mistakes_seen_v1';
 const K_FAVS='en_vocab_favs_v1';
@@ -1194,6 +1197,10 @@ let BOLT_DAILY=lsGet(K_BOLT_COUNT,null);
 if(!BOLT_DAILY||typeof BOLT_DAILY!=='object'||Array.isArray(BOLT_DAILY)){
   BOLT_DAILY={day:wpToday(),count:0};
 }
+let BOLT_SECTION_DAILY=lsGet(K_BOLT_SECTION_COUNTS,null);
+if(!BOLT_SECTION_DAILY||typeof BOLT_SECTION_DAILY!=='object'||Array.isArray(BOLT_SECTION_DAILY)){
+  BOLT_SECTION_DAILY={day:wpToday(),favs:0,mistakes:0};
+}
 function syncBoltDay(){
   const t=wpToday();
   if(BOLT_DAILY.day!==t){
@@ -1201,6 +1208,15 @@ function syncBoltDay(){
     lsSet(K_BOLT_COUNT,BOLT_DAILY);
   }
   return Math.max(0,BOLT_DAILY.count|0);
+}
+function syncBoltSectionDay(sec){
+  const t=wpToday();
+  if(BOLT_SECTION_DAILY.day!==t){
+    BOLT_SECTION_DAILY={day:t,favs:0,mistakes:0};
+    lsSet(K_BOLT_SECTION_COUNTS,BOLT_SECTION_DAILY);
+  }
+  if(!sec)return BOLT_SECTION_DAILY;
+  return Math.max(0,BOLT_SECTION_DAILY[sec]|0);
 }
 
 let ME=null; // {uid, email, name}
@@ -1234,6 +1250,7 @@ function saveLocalAll(){
   lsSet(K_ADMINS,ADMIN_EMAILS);
   lsSet(K_BOLT_SEEN,BOLT_SEEN);
   lsSet(K_BOLT_COUNT,BOLT_DAILY);
+  lsSet(K_BOLT_SECTION_COUNTS,BOLT_SECTION_DAILY);
   lsSet(K_MISTAKES,MISTAKES);
   lsSet(K_MISTAKES_SEEN,MISTAKES_SEEN);
   lsSet(K_FAVS,FAVS);
@@ -1408,6 +1425,12 @@ async function syncUserPersonalFromCloud(uidVal){
         BOLT_DAILY.count=Math.max(BOLT_DAILY.count|0,Number(val.boltDaily.count)||0);
         lsSet(K_BOLT_COUNT,BOLT_DAILY);
       }
+      if(val.boltSectionDaily&&typeof val.boltSectionDaily==='object'&&val.boltSectionDaily.day===wpToday()){
+        syncBoltSectionDay();
+        BOLT_SECTION_DAILY.favs=Math.max(BOLT_SECTION_DAILY.favs|0,Number(val.boltSectionDaily.favs)||0);
+        BOLT_SECTION_DAILY.mistakes=Math.max(BOLT_SECTION_DAILY.mistakes|0,Number(val.boltSectionDaily.mistakes)||0);
+        lsSet(K_BOLT_SECTION_COUNTS,BOLT_SECTION_DAILY);
+      }
       if(val.grammarProg&&typeof val.grammarProg==='object'){GRAM_PROG=Object.assign({},GRAM_PROG,val.grammarProg);lsSet(K_GRAM_PROG,GRAM_PROG)}
       if(val.grammarDaily&&typeof val.grammarDaily==='object'&&val.grammarDaily.day===wpToday()){
         syncGramDay();
@@ -1439,6 +1462,7 @@ function pushUserPersonalToCloud(){
     progress:PROG,
     boltSeen:BOLT_SEEN,
     boltDaily:BOLT_DAILY,
+    boltSectionDaily:BOLT_SECTION_DAILY,
     mistakes:MISTAKES,
     mistakesSeen:MISTAKES_SEEN,
     favs:FAVS,
@@ -1717,7 +1741,81 @@ const WI={
 /* ============ Ro'yxat ekrani ============ */
 let FILTER='all', QUERY='', wpDay='', SELECT_MODE=false, SELECTED_IDS=new Set();
 
-const wpSentHTML=w=>`<div class="wdsent"><div><q lang="en">${esc(w.ex)}</q>${w.exUz?`<small>${esc(w.exUz)}</small>`:''}</div>${w.exUz?`<button type="button" class="wdtrbtn" data-act="wtr" aria-label="Misol tarjimasi" title="Tarjimasini ko'rish">${WI.tr}</button>`:''}</div>`;
+let _dictHighlightCache={sig:'',re:null,norms:new Map(),items:[]};
+function _buildWordPattern(raw){
+  const w=String(raw||'').toLowerCase().trim();
+  const e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  if(w.includes(' ')||w.length<4)return e+"(?:'s)?";
+  if(w.endsWith('y')&&!/[aeiou]y$/.test(w))return e.slice(0,-1)+"(?:y|ies|ied)(?:'s)?";
+  if(w.endsWith('e'))return e.slice(0,-1)+"(?:e|es|ed|ing|er|est)(?:'s)?";
+  return e+"(?:s|es|ed|ing|er|est)?(?:'s)?";
+}
+function getDictHighlightMatcher(){
+  const all=getAllWords();
+  const sig=all.length+'|'+all.map(x=>x.id+':'+(x.en||'')).join('\x01');
+  if(_dictHighlightCache.sig===sig)return _dictHighlightCache;
+  const norms=new Map();
+  const seen=new Set();
+  const items=[];
+  for(const x of all){
+    const raw=String(x.en||'').trim();
+    const nm=normEn(raw);
+    if(!nm||nm.length<2||seen.has(nm))continue;
+    seen.add(nm);
+    items.push({raw,nm});
+    norms.set(nm,raw);
+  }
+  items.sort((a,b)=>b.raw.length-a.raw.length);
+  let re=null;
+  if(items.length){
+    try{
+      const pat=items.map(it=>_buildWordPattern(it.raw)).join('|');
+      re=new RegExp("(?<![A-Za-z0-9'])("+pat+")(?![A-Za-z0-9'])",'gi');
+    }catch(_){re=null}
+  }
+  _dictHighlightCache={sig,re,norms,items};
+  return _dictHighlightCache;
+}
+function _matchRefKey(tok,curNorm,items,norms){
+  const t=normEn(tok);
+  if(!t||t===curNorm)return false;
+  if(norms.has(t))return true;
+  for(const it of items){
+    if(it.nm===curNorm)continue;
+    const w=it.nm;
+    if(w.includes(' ')||w.length<4)continue;
+    if(w.endsWith('y')&&!/[aeiou]y$/.test(w)){
+      const stem=w.slice(0,-1);
+      if(t===stem+'ies'||t===stem+'ied')return true;
+    }else if(w.endsWith('e')){
+      const stem=w.slice(0,-1);
+      if(t===stem+'es'||t===stem+'ed'||t===stem+'ing'||t===stem+'er'||t===stem+'est')return true;
+    }else{
+      if(t===w+'s'||t===w+'es'||t===w+'ed'||t===w+'ing'||t===w+'er'||t===w+'est')return true;
+    }
+  }
+  return false;
+}
+function wpHighlightDictWords(sentence,curWord){
+  const txt=String(sentence||'');
+  if(!txt)return '';
+  const {re,items,norms}=getDictHighlightMatcher();
+  if(!re)return esc(txt);
+  const curNorm=normEn(curWord&&curWord.en?curWord.en:'');
+  re.lastIndex=0;
+  let out='',last=0,m;
+  while((m=re.exec(txt))!==null){
+    const tok=m[0];
+    if(m.index>last)out+=esc(txt.slice(last,m.index));
+    const isRef=_matchRefKey(tok,curNorm,items,norms);
+    out+=isRef?`<span class="wdref">${esc(tok)}</span>`:esc(tok);
+    last=m.index+tok.length;
+    if(!tok.length)re.lastIndex++;
+  }
+  if(last<txt.length)out+=esc(txt.slice(last));
+  return out;
+}
+const wpSentHTML=w=>`<div class="wdsent"><div><q lang="en">${wpHighlightDictWords(w.ex,w)}</q>${w.exUz?`<small>${esc(w.exUz)}</small>`:''}</div>${w.exUz?`<button type="button" class="wdtrbtn" data-act="wtr" aria-label="Misol tarjimasi" title="Tarjimasini ko'rish">${WI.tr}</button>`:''}</div>`;
 const wpExHTML=w=>w.ex?wpSentHTML(w):`<button type="button" class="wdaddex" data-act="wex" data-id="${esc(w.id)}">+ Misol gap qo'shish</button>`;
 
 function getMistakeInfo(id){
@@ -1855,6 +1953,8 @@ function renderVocab(keepSearchFocus=false){
   const mistakesN=all.filter(isMistakeWord).length;
   wpDay=wpToday();
   const boltN=syncBoltDay();
+  const favBoltN=syncBoltSectionDay('favs');
+  const mistakeBoltN=syncBoltSectionDay('mistakes');
   const list=getFilteredWords();
   const isAdm=isAdminUser();
 
@@ -1903,14 +2003,14 @@ function renderVocab(keepSearchFocus=false){
         <div class="fav-info">${WI.star}<span>Tanlanganlar bo'limi (${favsN} ta so'z)</span></div>
         <div class="fav-acts">
           <button type="button" class="btn-fav-go press" data-act="startfavs" title="Tanlanganlarni mashq qilish (ezib tursangiz — darhol mashq)">${WI.play} <span>Mashq (${favsN})</span></button>
-          <button type="button" class="btn-fav-bolt press" data-act="favsbolt" aria-label="Tanlanganlar chaqmoq mashqi" title="Tanlanganlar chaqmoq (ezib tursangiz — darhol mashq)">${WI.bolt}</button>
+          <button type="button" class="btn-fav-bolt press" data-act="favsbolt" aria-label="Tanlanganlar chaqmoq mashqi" title="Tanlanganlar chaqmoq (ezib tursangiz — darhol mashq)">${WI.bolt}${favBoltN?`<span class="bolt-badge">${favBoltN}</span>`:''}</button>
         </div>
       </div>`:''}
       ${FILTER==='mistakes'&&mistakesN?`<div class="mistake-bar">
         <div class="mistake-info">${WI.warn}<span>Ikkala qismni 3 marta ketma-ket to'g'ri bajarsangiz ro'yxatdan chiqadi</span></div>
         <div class="mistake-acts">
           <button type="button" class="btn-mistake-go press" data-act="startmistakes" title="Xatolarni mashq qilish (ezib tursangiz — darhol mashq)">${WI.play} <span>Mashq (${mistakesN})</span></button>
-          <button type="button" class="btn-mistake-bolt press" data-act="mistakesbolt" aria-label="Xatolarim chaqmoq mashqi" title="Xatolarim chaqmoq (ezib tursangiz — darhol mashq)">${WI.bolt}</button>
+          <button type="button" class="btn-mistake-bolt press" data-act="mistakesbolt" aria-label="Xatolarim chaqmoq mashqi" title="Xatolarim chaqmoq (ezib tursangiz — darhol mashq)">${WI.bolt}${mistakeBoltN?`<span class="bolt-badge">${mistakeBoltN}</span>`:''}</button>
         </div>
       </div>`:''}
       <div class="wdnote" id="wdNote"></div>
@@ -2826,7 +2926,16 @@ function saveSeenMap(lsKey,fbField,seenMap){
     FB.db.ref('en_vocab/users/'+ME.uid+'/'+fbField).set(seenMap).catch(()=>{});
   }
 }
-function incrementBoltCount(){
+function incrementBoltCount(scope='main'){
+  if(scope==='favs'||scope==='mistakes'){
+    syncBoltSectionDay();
+    BOLT_SECTION_DAILY[scope]=Math.max(0,BOLT_SECTION_DAILY[scope]|0)+1;
+    lsSet(K_BOLT_SECTION_COUNTS,BOLT_SECTION_DAILY);
+    if(FB&&FB.db&&ME&&ME.uid){
+      FB.db.ref('en_vocab/users/'+ME.uid+'/boltSectionDaily').set(BOLT_SECTION_DAILY).catch(()=>{});
+    }
+    return;
+  }
   syncBoltDay();
   BOLT_DAILY.count=Math.max(0,BOLT_DAILY.count|0)+1;
   lsSet(K_BOLT_COUNT,BOLT_DAILY);
@@ -2846,7 +2955,7 @@ function startMistakesBolt(skipLearn){
   if(!list.length){toast("Xatolarim bo'limida so'z yo'q.");snd.err();return false}
   const {chosen,reset}=pickBoltCycleWords(list,MISTAKES_SEEN,MAX_CUSTOM_SEL);
   SELECT_MODE=false;SELECTED_IDS.clear();
-  if(wpOpen(chosen,{custom:true,mistakes:true,skipLearn:Boolean(skipLearn),bolt:true})){
+  if(wpOpen(chosen,{custom:true,mistakes:true,skipLearn:Boolean(skipLearn),bolt:true,boltScope:'mistakes'})){
     saveSeenMap(K_MISTAKES_SEEN,'mistakesSeen',MISTAKES_SEEN);
     if(reset)toast("Xatolarim bo'limidagi barcha so'zlar chiqib bo'ldi — yangi davra boshlandi!");
     return true;
@@ -2864,7 +2973,7 @@ function startFavsBolt(skipLearn){
   if(!list.length){toast("Tanlanganlar bo'limida so'z yo'q.");snd.err();return false}
   const {chosen,reset}=pickBoltCycleWords(list,FAVS_SEEN,MAX_CUSTOM_SEL);
   SELECT_MODE=false;SELECTED_IDS.clear();
-  if(wpOpen(chosen,{custom:true,favs:true,skipLearn:Boolean(skipLearn),bolt:true})){
+  if(wpOpen(chosen,{custom:true,favs:true,skipLearn:Boolean(skipLearn),bolt:true,boltScope:'favs'})){
     saveSeenMap(K_FAVS_SEEN,'favsSeen',FAVS_SEEN);
     if(reset)toast("Tanlanganlar bo'limidagi barcha so'zlar chiqib bo'ldi — yangi davra boshlandi!");
     return true;
@@ -2876,7 +2985,7 @@ function startRandom8(skipLearn){
   if(!all.length)return false;
   const {chosen,reset}=pickBoltCycleWords(all,BOLT_SEEN,MAX_CUSTOM_SEL);
   SELECT_MODE=false;SELECTED_IDS.clear();
-  if(wpOpen(chosen,{custom:true,skipLearn:Boolean(skipLearn),bolt:true})){
+  if(wpOpen(chosen,{custom:true,skipLearn:Boolean(skipLearn),bolt:true,boltScope:'main'})){
     saveSeenMap(K_BOLT_SEEN,'boltSeen',BOLT_SEEN);
     if(reset)toast("Barcha so'zlar chiqib bo'ldi — yangi davra boshlandi!");
     return true;
@@ -2995,7 +3104,8 @@ function wpOpen(customList,opts={}){
     if(n)n.textContent=rest.length?"Bugun mashq yo'q (keyingisi "+Math.min(...rest)+" kundan keyin). Qo'shimcha mashq uchun belgilash yoki chaqmoq tugmasini bosing.":"Hamma so'zlar o'zlashtirilgan! Qo'shimcha mashq uchun belgilash yoki chaqmoq tugmasini bosing.";
     snd.err();return false;
   }
-  WP={list:wpShuf(list),phase:opts.skipLearn?'construct':'learn',i:0,res:{},cur:null,custom:Boolean(opts.custom),bolt:Boolean(opts.bolt),mistakes:Boolean(opts.mistakes)};
+  const boltScope=opts.boltScope||(opts.favs?'favs':opts.mistakes?'mistakes':'main');
+  WP={list:wpShuf(list),phase:opts.skipLearn?'construct':'learn',i:0,res:{},cur:null,custom:Boolean(opts.custom),bolt:Boolean(opts.bolt),boltScope,mistakes:Boolean(opts.mistakes)};
   list.forEach(w=>WP.res[w.id]={c:{n:0,ok:null},w:{n:0,ok:null},pass:false});
   wpLock=false;showScreen('s-wp');wpRender();return true;
 }
@@ -3147,7 +3257,7 @@ function wpWriteDone(w){
   WP.i++;
   if(WP.i>=WP.list.length){
     WP.phase='result';
-    if(WP.bolt)incrementBoltCount();
+    if(WP.bolt)incrementBoltCount(WP.boltScope||'main');
   }
   wpRender();
 }
